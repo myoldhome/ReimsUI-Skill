@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reims UI Kit · 样张</title>
+<link rel="stylesheet" href="styles/reims-ui.css">
+<style>
+  /* 仅样张使用的胶水样式，不属于套件本身 */
+  .pane { display: none; }
+  .pane.is-active { display: block; }
+  .chat.pane.is-active { display: flex; }
+  .card .kv-list { background: var(--surface-card-elevated); padding-inline: 12px 16px; }
+  .swatch-row { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+  .demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--sp-4); align-items: start; }
+  .demo-inline .dialog { position: relative; left: auto; top: auto; transform: none; width: 100%; max-width: 420px; max-height: none; animation: none; }
+  .demo-inline .menu { position: static; width: 232px; animation: none; }
+  .demo-inline .toast { width: 100%; max-width: 380px; animation: none; }
+  .demo-stack { display: flex; flex-direction: column; gap: var(--sp-3); }
+  .status-inline { display: inline-block; vertical-align: -1px; margin-inline-end: 6px; }
+</style>
+</head>
+<body>
+
+<!-- 图标雪碧：lucide 风格线性图标（24 网格，1.75 描边） -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-panel-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></symbol>
+  <symbol id="i-square" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="5" y="5" rx="1.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4h-7"/><path d="M10 4H3"/><path d="M21 12h-9"/><path d="M8 12H3"/><path d="M21 20h-5"/><path d="M12 20H3"/><path d="M14 2v4"/><path d="M8 10v4"/><path d="M16 18v4"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></symbol>
+  <symbol id="i-paperclip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-loader" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></symbol>
+</svg>
+
+<div class="app-shell">
+
+  <!-- ── 标题栏 ─────────────────────────────────────────── -->
+  <header class="titlebar">
+    <div class="titlebar-left-zone">
+      <button class="titlebar-icon" type="button" aria-label="折叠侧栏"><svg class="icon"><use href="#i-panel-left"/></svg></button>
+      <span class="titlebar-sep"></span>
+      <span class="brand">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6.5" fill="var(--accent)"/><path d="M8 17V7h4.6a3.2 3.2 0 0 1 1 6.2L16.6 17h-2.5l-2.4-3.6H10.2V17H8Zm2.2-5.4h2.2a1.4 1.4 0 0 0 0-2.8h-2.2v2.8Z" fill="#fff"/></svg>
+        Reims UI
+      </span>
+    </div>
+    <div class="titlebar-center-zone">
+      <button class="cmd-trigger" type="button" aria-label="搜索或跳转 (Ctrl+K)">
+        <span class="cmd-trigger-left"><svg class="icon" style="width:13px;height:13px"><use href="#i-search"/></svg><span>搜索或跳转</span></span>
+        <kbd class="cmd-trigger-kbd">Ctrl K</kbd>
+      </button>
+    </div>
+    <div class="titlebar-right">
+      <button class="theme-toggle" id="themeBtn" type="button" aria-label="切换深浅色"><svg class="icon" style="width:14px;height:14px"><use id="themeIcon" href="#i-moon"/></svg></button>
+      <div class="win-controls">
+        <button class="win-btn" type="button" aria-label="最小化"><svg class="icon" style="width:14px;height:14px"><use href="#i-minus"/></svg></button>
+        <button class="win-btn" type="button" aria-label="最大化"><svg class="icon" style="width:12px;height:12px"><use href="#i-square"/></svg></button>
+        <button class="win-btn close" type="button" aria-label="关闭"><svg class="icon" style="width:15px;height:15px"><use href="#i-x"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="workspace">
+
+    <!-- ── 侧栏 ─────────────────────────────────────────── -->
+    <div class="sidebar-wrap">
+      <aside class="sidebar">
+        <div class="sidebar-head">
+          <span>工作区</span>
+          <button class="icon-btn sm" type="button" aria-label="新建会话"><svg class="icon" style="width:15px;height:15px"><use href="#i-plus"/></svg></button>
+        </div>
+        <nav class="nav" aria-label="主导航">
+          <div class="nav-group nav-scroll">
+            <div class="nav-section-heading">功能</div>
+            <button class="nav-item is-parent" type="button" aria-current="page" data-target="chat">
+              <span class="nav-icon-slot"><svg class="icon"><use href="#i-chat"/></svg></span>
+              <span class="nav-label">对话</span>
+              <span class="nav-count-pill">3</span>
+            </button>
+            <button class="nav-item" type="button" data-target="models">
+              <span class="nav-icon-slot"><svg class="icon"><use href="#i-box"/></svg></span>
+              <span class="nav-label">模型服务</span>
+            </button>
+            <div class="nav-section-heading">最近会话</div>
+            <button class="nav-item conv-item" type="button" data-target="chat" data-title="重构导出模块的单元测试">
+              <span class="nav-label"><span class="conv-title">重构导出模块的单元测试</span><span class="conv-sub">今天 14:20 · 12 条</span></span>
+            </button>
+            <button class="nav-item conv-item" type="button" data-target="chat" data-title="整理 Q4 客户回访纪要">
+              <span class="nav-label"><span class="conv-title">整理 Q4 客户回访纪要</span><span class="conv-sub">昨天 09:41 · 8 条</span></span>
+            </button>
+            <button class="nav-item conv-item" type="button" data-target="chat" data-title="把接口文档改成 OpenAPI 3.1">
+              <span class="nav-label"><span class="conv-title">把接口文档改成 OpenAPI 3.1</span><span class="conv-sub">12-28 · 21 条</span></span>
+            </button>
+          </div>
+          <div class="nav-spacer"></div>
+          <div class="nav-group nav-footer-group">
+            <button class="nav-item" type="button" data-target="settings">
+              <span class="nav-icon-slot"><svg class="icon"><use href="#i-sliders"/></svg></span>
+              <span class="nav-label">设置</span>
+            </button>
+            <button class="nav-item" type="button" data-target="components">
+              <span class="nav-icon-slot"><svg class="icon"><use href="#i-grid"/></svg></span>
+              <span class="nav-label">组件与状态</span>
+            </button>
+          </div>
+        </nav>
+      </aside>
+    </div>
+
+    <!-- ── 主列 ─────────────────────────────────────────── -->
+    <main class="main">
+
+      <!-- 1. 对话 -->
+      <section class="chat pane is-active" data-pane="chat" aria-label="对话">
+        <header class="chat-head">
+          <div class="chat-head-title">
+            <h1 id="chatTitle">重构导出模块的单元测试</h1>
+            <span class="badge badge-accent">deepseek-v4</span>
+          </div>
+          <div class="chat-head-meta hstack">
+            <span class="badge badge-ok"><span class="badge-dot"></span>在线</span>
+            <button class="icon-btn sm" type="button" aria-label="分享会话"><svg class="icon" style="width:15px;height:15px"><use href="#i-copy"/></svg></button>
+          </div>
+        </header>
+
+        <div class="chat-scroll">
+          <div class="chat-thread">
+
+            <!-- 用户消息 -->
+            <article class="msg is-user">
+              <header class="msg-head">
+                <span class="msg-role">你</span>
+                <span class="msg-time">14:20</span>
+                <span class="msg-actions">
+                  <button class="icon-btn sm" type="button" aria-label="复制"><svg class="icon" style="width:14px;height:14px"><use href="#i-copy"/></svg></button>
+                </span>
+              </header>
+              <div class="msg-body">
+                <p>帮我排查 <code>exportCsv</code> 的单元测试为什么在 Windows 上失败，把日志里的关键报错贴出来。</p>
+              </div>
+            </article>
+
+            <!-- 助手消息 -->
+            <article class="msg is-assistant">
+              <header class="msg-head">
+                <span class="msg-role">助手</span>
+                <span class="msg-time">14:20</span>
+                <span class="msg-actions">
+                  <button class="icon-btn sm" type="button" aria-label="复制回复"><svg class="icon" style="width:14px;height:14px"><use href="#i-copy"/></svg></button>
+                  <button class="icon-btn sm" type="button" aria-label="重新生成"><svg class="icon" style="width:14px;height:14px"><use href="#i-refresh"/></svg></button>
+                </span>
+              </header>
+              <div class="msg-body">
+                <details class="reasoning">
+                  <summary><svg class="icon" style="width:13px;height:13px"><use href="#i-chevron-right"/></svg>已思考 3 秒</summary>
+                  <div class="reasoning-body">先确认 Linux 上是否通过，再对比 Windows 的路径分隔符与临时目录清理行为。</div>
+                </details>
+
+                <p>失败的是第 3 个用例：Windows 下 <code>path.join</code> 输出反斜杠，而断言里写死了正斜杠。另外临时目录没有清理，会在 CI 上留下残留。</p>
+                <ul>
+                  <li>第 41 行断言 <code>toBe('out/export.csv')</code>，Windows 实际得到 <code>out\export.csv</code></li>
+                  <li><code>fs.mkdtemp</code> 不会自动删除，需要在 <code>afterEach</code> 里显式清理</li>
+                  <li>其余 11 个用例在两种系统上都通过</li>
+                </ul>
+
+                <div class="codeblock">
+                  <div class="codeblock-head">
+                    <span class="codeblock-lang">ts · export.test.ts</span>
+                    <button class="icon-btn sm" type="button" aria-label="复制代码"><svg class="icon" style="width:14px;height:14px"><use href="#i-copy"/></svg></button>
+                  </div>
+<pre><code>const out = path.join(tmp, 'out', 'export.csv')
+await exportCsv(rows, out)
+expect(toPosix(out)).toBe('out/export.csv')   // 断言前统一成 POSIX 分隔符</code></pre>
+                </div>
+
+                <details class="tool-call" open>
+                  <summary>
+                    <span class="status status-running"></span>
+                    <span class="tool-call-name">运行测试</span>
+                    <span class="tool-call-args">pnpm vitest run export.test.ts</span>
+                    <span class="tool-call-dur">1.8 s</span>
+                    <svg class="icon tool-call-chevron" style="width:14px;height:14px"><use href="#i-chevron-right"/></svg>
+                  </summary>
+                  <div class="tool-call-body">✓ export.test.ts (12)
+  ✓ 写入表头与转义字段 4ms
+  ✓ Windows 下使用 POSIX 断言 6ms
+  ✓ 清理临时目录 2ms
+Test Files  1 passed (1)</div>
+                </details>
+
+                <p>改完后可以直接合入。需要我把 <code>toPosix</code> 抽到 <code>test/helpers.ts</code> 里复用吗？<span class="stream-caret"></span></p>
+                <div class="stream-status"><svg class="icon spin"><use href="#i-loader"/></svg>正在生成 · 42 tok/s</div>
+              </div>
+            </article>
+
+            <!-- 用户消息 -->
+            <article class="msg is-user">
+              <header class="msg-head">
+                <span class="msg-role">你</span>
+                <span class="msg-time">14:22</span>
+              </header>
+              <div class="msg-body">
+                <p>好，按这个改。</p>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <div class="composer-wrap">
+          <form class="composer" onsubmit="return false">
+            <div class="composer-box">
+              <div class="composer-attachments">
+                <span class="attachment-chip"><svg class="icon" style="width:13px;height:13px"><use href="#i-file"/></svg><span>export.test.ts</span><button class="attachment-x" type="button" aria-label="移除附件"><svg class="icon" style="width:11px;height:11px"><use href="#i-x"/></svg></button></span>
+              </div>
+              <textarea class="composer-input" rows="1" placeholder="给助手发消息，Enter 发送，Shift+Enter 换行"></textarea>
+              <div class="composer-row">
+                <button class="icon-btn sm" type="button" aria-label="添加附件"><svg class="icon"><use href="#i-paperclip"/></svg></button>
+                <button class="popup-btn" type="button" aria-haspopup="menu">
+                  <span class="popup-value">deepseek-v4 <span class="popup-detail">128K</span></span>
+                  <svg class="icon popup-chevron" style="width:13px;height:13px"><use href="#i-chevron-down"/></svg>
+                </button>
+                <button class="btn btn-primary composer-send" type="submit" aria-label="发送"><svg class="icon"><use href="#i-arrow-up"/></svg></button>
+              </div>
+            </div>
+            <p class="composer-hint">内容由 AI 生成，请核对重要信息</p>
+          </form>
+        </div>
+      </section>
+
+      <!-- 2. 模型服务 -->
+      <div class="scroll pane" data-pane="models">
+        <div class="page page-wide">
+
+          <div class="page-head">
+            <div class="page-title"><h1>模型服务</h1></div>
+            <div class="actions">
+              <button class="btn" type="button"><svg class="icon" style="width:14px;height:14px"><use href="#i-refresh"/></svg>检测延迟</button>
+              <button class="btn btn-primary" type="button"><svg class="icon" style="width:14px;height:14px"><use href="#i-plus"/></svg>添加服务商</button>
+            </div>
+          </div>
+
+          <div class="card-grid">
+            <div class="card">
+              <div class="card-title">
+                <span class="tile-badge is-sky"><svg class="icon"><use href="#i-box"/></svg></span>
+                DeepSeek
+                <span class="badge badge-ok">正常</span>
+              </div>
+              <p class="card-desc">默认对话服务商，负责主对话、工具调用与标题生成。</p>
+              <dl class="kv-list">
+                <dt>接口地址</dt><dd class="mono">https://api.deepseek.com/v1</dd>
+                <dt>默认模型</dt><dd>deepseek-v4</dd>
+                <dt>密钥</dt><dd>已保存于系统凭据库 ········7f2a</dd>
+              </dl>
+              <div class="card-foot">
+                <button class="btn btn-sm" type="button">编辑</button>
+                <button class="btn btn-sm btn-soft" type="button">设为默认</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">
+                <span class="tile-badge is-slate"><svg class="icon"><use href="#i-box"/></svg></span>
+                Ollama 本地
+                <span class="badge">未连接</span>
+              </div>
+              <p class="card-desc">本机推理，断网可用。启动服务后自动发现已下载模型。</p>
+              <dl class="kv-list">
+                <dt>接口地址</dt><dd class="mono">http://127.0.0.1:11434/v1</dd>
+                <dt>已发现模型</dt><dd>2 个</dd>
+                <dt>最近响应</dt><dd>—</dd>
+              </dl>
+              <div class="card-foot">
+                <button class="btn btn-sm" type="button">编辑</button>
+                <button class="btn btn-sm btn-soft" type="button">启动服务</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="notice notice-info">
+            <div class="notice-main">
+              <svg class="icon notice-icon" style="width:16px;height:16px"><use href="#i-info"/></svg>
+              <div class="notice-text">
+                <span class="notice-title">密钥不写入配置文件</span>
+                <span class="notice-sub">统一存放在系统凭据库，按服务商隔离读取。</span>
+              </div>
+            </div>
+            <button class="link-btn" type="button">查看文档</button>
+          </div>
+
+          <div class="section">
+            <div class="section-title">模型清单 <span class="section-count">4</span></div>
+            <div class="table-toolbar">
+              <label class="search-box">
+                <svg class="icon" style="width:14px;height:14px"><use href="#i-search"/></svg>
+                <input type="search" placeholder="筛选模型或服务商">
+              </label>
+              <div class="seg">
+                <span class="seg-thumb"></span>
+                <button type="button" role="radio" aria-checked="true">全部</button>
+                <button type="button" role="radio" aria-checked="false">已启用</button>
+                <button type="button" role="radio" aria-checked="false">本地</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <div class="table-scroll">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>模型</th>
+                      <th>服务商</th>
+                      <th class="num">上下文</th>
+                      <th class="num">输入 / 百万 tokens</th>
+                      <th class="num">输出 / 百万 tokens</th>
+                      <th>状态</th>
+                      <th class="actions-cell">操作</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="primary">deepseek-v4 <span class="badge badge-accent" style="margin-inline-start:4px">默认</span></td>
+                      <td>DeepSeek</td>
+                      <td class="num">128K</td>
+                      <td class="num">¥2.00</td>
+                      <td class="num">¥8.00</td>
+                      <td><span class="badge badge-ok"><span class="badge-dot"></span>已启用</span></td>
+                      <td class="actions-cell"><button class="icon-btn sm" type="button" aria-label="复制模型名"><svg class="icon" style="width:14px;height:14px"><use href="#i-copy"/></svg></button></td>
+                    </tr>
+                    <tr>
+                      <td class="primary">deepseek-lite</td>
+                      <td>DeepSeek</td>
+                      <td class="num">64K</td>
+                      <td class="num">¥1.00</td>
+                      <td class="num">¥4.00</td>
+                      <td><span class="badge badge-ok"><span class="badge-dot"></span>已启用</span></td>
+                      <td class="actions-cell"><button class="icon-btn sm" type="button" aria-label="复制模型名"><svg class="icon" style="width:14px;height:14px"><use href="#i-copy"/></svg></button></td>
+                    </tr>
+                    <tr>
+                      <td class="primary">qwen3-32b</td>
+                      <td>Ollama 本地</td>
+                      <td class="num">32K</td>
+                      <td class="num">—</td>
+                      <td class="num">—</td>
+                      <td><span class="badge badge-ok"><span class="badge-dot"></span>已启用</span></td>
+                      <td class="actions-cell"><button class="icon-btn sm" type="button" aria-label="复制模型名"><svg class="icon" style="width:14px;height:14px"><use href="#i-copy"/></svg></button></td>
+                    </tr>
+                    <tr data-selected>
+                      <td class="primary">glm-5-air</td>
+                      <td>智谱</td>
+                      <td class="num">128K</td>
+                      <td class="num">¥1.00</td>
+                      <td class="num">¥4.00</td>
+                      <td><span class="badge">未启用</span></td>
+                      <td class="actions-cell"><button class="btn btn-sm btn-ghost" type="button">启用</button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="table-foot">
+                <span>共 4 个模型 · 已启用 3 个</span>
+                <div class="hstack">
+                  <button class="btn btn-sm btn-ghost" type="button" disabled>上一页</button>
+                  <button class="btn btn-sm btn-ghost" type="button" disabled>下一页</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 3. 设置 -->
+      <div class="scroll pane" data-pane="settings">
+        <div class="page">
+
+          <div class="page-head"><div class="page-title"><h1>设置</h1></div></div>
+
+          <div class="sgroup">
+            <h2 class="sgroup-title">对话</h2>
+            <div class="sgroup-list">
+              <div class="srow">
+                <div class="srow-head">
+                  <div class="srow-text">
+                    <span class="srow-title">流式输出</span>
+                    <span class="srow-desc">逐字显示回复，长回答首字更快出现。</span>
+                  </div>
+                  <div class="srow-ctrl">
+                    <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+                  </div>
+                </div>
+              </div>
+              <div class="srow">
+                <div class="srow-head">
+                  <div class="srow-text">
+                    <span class="srow-title">发送方式</span>
+                    <span class="srow-desc">多行输入时建议用 Ctrl+Enter 发送。</span>
+                  </div>
+                  <div class="srow-ctrl">
+                    <div class="seg">
+                      <span class="seg-thumb"></span>
+                      <button type="button" role="radio" aria-checked="true">Enter</button>
+                      <button type="button" role="radio" aria-checked="false">Ctrl+Enter</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="srow">
+                <div class="srow-head">
+                  <div class="srow-text">
+                    <span class="srow-title">默认模型</span>
+                    <span class="srow-desc">新会话使用的模型，可在输入框随时切换。</span>
+                  </div>
+                  <div class="srow-ctrl">
+                    <button class="popup-btn" type="button" aria-haspopup="menu">
+                      <span class="popup-value">deepseek-v4</span>
+                      <svg class="icon popup-chevron" style="width:13px;height:13px"><use href="#i-chevron-down"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="srow">
+                <div class="srow-head">
+                  <div class="srow-text">
+                    <span class="srow-title">回答风格</span>
+                    <span class="srow-desc">影响措辞的保守程度，不改变模型本身。</span>
+                  </div>
+                </div>
+                <div class="presets">
+                  <button class="preset" type="button" aria-pressed="false">严谨 0.2</button>
+                  <button class="preset" type="button" aria-pressed="true">均衡 0.7</button>
+                  <button class="preset" type="button" aria-pressed="false">发散 1.0</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sgroup">
+            <h2 class="sgroup-title">外观</h2>
+            <div class="sgroup-list">
+              <div class="srow">
+                <div class="srow-head">
+                  <div class="srow-text">
+                    <span class="srow-title">主题</span>
+                    <span class="srow-desc">跟随系统时，系统切换深浅色会立即生效。</span>
+                  </div>
+                  <div class="srow-ctrl">
+                    <div class="seg" data-theme-seg>
+                      <span class="seg-thumb"></span>
+                      <button type="button" role="radio" aria-checked="true" data-theme="light">浅色</button>
+                      <button type="button" role="radio" aria-checked="false" data-theme="dark">深色</button>
+                      <button type="button" role="radio" aria-checked="false" data-theme="system">跟随系统</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="srow">
+                <div class="srow-head">
+                  <div class="srow-text">
+                    <span class="srow-title">界面密度</span>
+                    <span class="srow-desc">紧凑模式会压缩列表行高，适合小屏。</span>
+                  </div>
+                  <div class="srow-ctrl">
+                    <div class="seg">
+                      <span class="seg-thumb"></span>
+                      <button type="button" role="radio" aria-checked="false">紧凑</button>
+                      <button type="button" role="radio" aria-checked="true">标准</button>
+                      <button type="button" role="radio" aria-checked="false">舒适</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="srow">
+                <div class="srow-head">
+                  <div class="srow-text">
+                    <span class="srow-title">字体</span>
+                    <span class="srow-desc">拉丁字符用 Inter，中文按系统可用字体回退。</span>
+                  </div>
+                  <div class="srow-ctrl"><span class="srow-value">Inter · 苹方 / MiSans</span></div>
+                </div>
+              </div>
+            </div>
+            <p class="sgroup-note">样张里切换"深色"可直接预览整套深色令牌的效果。</p>
+          </div>
+
+          <div class="sgroup">
+            <h2 class="sgroup-title">数据</h2>
+            <div class="sgroup-list">
+              <div class="srow">
+                <div class="srow-head">
+                  <div class="srow-text">
+                    <span class="srow-title">会话保留</span>
+                    <span class="srow-desc">超期的本地会话会被自动清理。</span>
+                  </div>
+                  <div class="srow-ctrl">
+                    <select class="select" style="width:140px">
+                      <option>30 天</option>
+                      <option selected>90 天</option>
+                      <option>永久保留</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <div class="srow">
+                <div class="srow-head">
+                  <div class="srow-text">
+                    <span class="srow-title">清空全部会话</span>
+                    <span class="srow-desc">删除本机保存的消息、附件与导出记录，不可恢复。</span>
+                  </div>
+                  <div class="srow-ctrl">
+                    <button class="btn btn-danger-outline" type="button">清空…</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 4. 组件与状态 -->
+      <div class="scroll pane" data-pane="components">
+        <div class="page page-wide">
+
+          <div class="page-head"><div class="page-title"><h1>组件与状态</h1></div></div>
+
+          <div class="section">
+            <div class="section-title">按钮</div>
+            <div class="card">
+              <div class="swatch-row">
+                <button class="btn btn-primary" type="button">主要操作</button>
+                <button class="btn" type="button">次要操作</button>
+                <button class="btn btn-soft" type="button">浅蓝</button>
+                <button class="btn btn-soft-outline" type="button">浅蓝描边</button>
+                <button class="btn btn-danger" type="button">危险</button>
+                <button class="btn btn-danger-outline" type="button">危险描边</button>
+                <button class="btn btn-ghost" type="button">幽灵</button>
+                <button class="btn" type="button" disabled>禁用</button>
+                <button class="icon-btn" type="button" aria-label="刷新"><svg class="icon"><use href="#i-refresh"/></svg></button>
+                <button class="icon-btn sm" type="button" aria-label="更多"><svg class="icon"><use href="#i-chevron-down"/></svg></button>
+              </div>
+              <div class="swatch-row">
+                <span class="badge">默认</span>
+                <span class="badge badge-accent">强调</span>
+                <span class="badge badge-ok"><span class="badge-dot"></span>正常</span>
+                <span class="badge badge-warn">注意</span>
+                <span class="badge badge-danger">异常</span>
+                <span class="badge badge-error">3</span>
+                <span class="status status-running"></span>
+                <span class="status status-stopped"></span>
+                <span class="status status-busy"></span>
+                <span class="status status-suspended"></span>
+                <span class="status status-warn"></span>
+                <span class="status status-broken"></span>
+              </div>
+              <div class="swatch-row">
+                <span class="tile-badge is-indigo"><svg class="icon"><use href="#i-chat"/></svg></span>
+                <span class="tile-badge is-sky"><svg class="icon"><use href="#i-box"/></svg></span>
+                <span class="tile-badge is-amber"><svg class="icon"><use href="#i-terminal"/></svg></span>
+                <span class="tile-badge is-slate"><svg class="icon"><use href="#i-file"/></svg></span>
+                <span class="tile-badge is-violet"><svg class="icon"><use href="#i-grid"/></svg></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">提示条</div>
+            <div class="demo-stack">
+              <div class="notice notice-info">
+                <div class="notice-main"><svg class="icon notice-icon" style="width:16px;height:16px"><use href="#i-info"/></svg><div class="notice-text"><span class="notice-title">发现新版本 0.4.2</span><span class="notice-sub">更新包含对话导出与更低的空闲内存占用。</span></div></div>
+                <button class="btn btn-sm" type="button">查看更新</button>
+              </div>
+              <div class="notice notice-warn">
+                <div class="notice-main"><svg class="icon notice-icon" style="width:16px;height:16px"><use href="#i-alert"/></svg><div class="notice-text"><span class="notice-title">Ollama 本地服务未启动</span></div></div>
+              </div>
+              <div class="notice notice-ok">
+                <div class="notice-main"><svg class="icon notice-icon" style="width:16px;height:16px"><use href="#i-check-circle"/></svg><div class="notice-text"><span class="notice-title">已导出 1 个会话到 exports/</span></div></div>
+              </div>
+              <div class="notice notice-error">
+                <div class="notice-main"><svg class="icon notice-icon" style="width:16px;height:16px"><use href="#i-alert"/></svg><div class="notice-text"><span class="notice-title">请求被拒绝（401）：密钥已失效，请到模型服务页更新。</span></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">浮层</div>
+            <div class="demo-grid demo-inline">
+
+              <div class="dialog sm" role="alertdialog" aria-label="删除会话确认">
+                <div class="dialog-head">
+                  <div>
+                    <div class="dialog-title">删除这个会话？</div>
+                    <div class="dialog-desc">消息、附件与导出记录会一并删除，无法恢复。</div>
+                  </div>
+                  <button class="icon-btn sm" type="button" aria-label="关闭"><svg class="icon"><use href="#i-x"/></svg></button>
+                </div>
+                <div class="dialog-body">
+                  <p class="hint">"重构导出模块的单元测试" · 12 条消息 · 2 个附件</p>
+                </div>
+                <div class="dialog-foot">
+                  <button class="btn" type="button">取消</button>
+                  <button class="btn btn-danger" type="button">删除会话</button>
+                </div>
+              </div>
+
+              <div class="menu is-open" role="menu">
+                <div class="menu-group-label">会话</div>
+                <div class="menu-item" role="menuitem"><svg class="icon" style="width:15px;height:15px"><use href="#i-refresh"/></svg><span class="menu-label">重新生成标题</span><span class="menu-shortcut">F2</span></div>
+                <div class="menu-item" role="menuitem" data-highlighted><svg class="icon" style="width:15px;height:15px"><use href="#i-copy"/></svg><span class="menu-label">复制为 Markdown</span><span class="menu-shortcut">Ctrl C</span></div>
+                <div class="menu-item" role="menuitem"><svg class="icon" style="width:15px;height:15px"><use href="#i-file"/></svg><span class="menu-label">导出会话…</span><span class="menu-shortcut">Ctrl E</span></div>
+                <div class="menu-sep"></div>
+                <div class="menu-item danger" role="menuitem"><svg class="icon" style="width:15px;height:15px"><use href="#i-trash"/></svg><span class="menu-label">删除会话</span><span class="menu-shortcut">Del</span></div>
+              </div>
+
+              <div class="demo-stack">
+                <div class="toast ok is-open" role="status">
+                  <div class="toast-main-row">
+                    <svg class="icon" style="width:16px;height:16px"><use href="#i-check-circle"/></svg>
+                    <div class="toast-text">
+                      <div class="toast-title-row"><span class="toast-title">已导出会话</span></div>
+                      <span class="toast-desc">exports/2026-12-30-session.md · 218 KB</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="toast error is-open" role="alert">
+                  <div class="toast-main-row">
+                    <svg class="icon" style="width:16px;height:16px"><use href="#i-alert"/></svg>
+                    <div class="toast-text">
+                      <div class="toast-title-row"><span class="toast-title">连接中断</span><span class="toast-code">ECONNRESET</span></div>
+                      <span class="toast-desc">上游服务在流式输出时断开，已保留已生成内容。</span>
+                    </div>
+                  </div>
+                  <div class="toast-footer"><button class="btn btn-sm toast-action-btn" type="button">重试</button></div>
+                </div>
+                <div class="tooltip" data-state="delayed-open" role="tooltip">切换深浅色 <kbd>Ctrl Shift L</kbd></div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">空状态、骨架与表单</div>
+            <div class="demo-grid">
+              <div class="empty-panel">
+                <svg class="icon" style="width:22px;height:22px"><use href="#i-chat"/></svg>
+                <span>还没有会话，点击左上角 ＋ 开始第一个任务。</span>
+              </div>
+              <div class="skeleton-list">
+                <div class="skeleton-row"><div class="skeleton-stack"><div class="skeleton-bar w-title"></div><div class="skeleton-bar w-sub"></div></div><div class="skeleton-bar w-btn"></div></div>
+                <div class="skeleton-row"><div class="skeleton-stack"><div class="skeleton-bar w-title"></div><div class="skeleton-bar w-sub"></div></div><div class="skeleton-bar w-btn"></div></div>
+              </div>
+              <div class="card">
+                <div class="field">
+                  <label class="field-label" for="demo-endpoint">接口地址</label>
+                  <input class="input mono" id="demo-endpoint" type="text" value="https://api.deepseek.com/v1">
+                  <span class="hint">需要以 /v1 结尾，保存前会做一次连通性检查。</span>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="demo-key">API Key</label>
+                  <input class="input" id="demo-key" type="password" value="sk-7f2a0000000000" placeholder="粘贴密钥">
+                  <span class="hint error">密钥格式不匹配：应以 sk- 开头且长度大于 20。</span>
+                </div>
+                <div class="opt-cards">
+                  <label class="opt-card" data-selected><input type="radio" name="tier" checked><span class="opt-card-title">标准</span><span class="opt-card-sub">8 并发</span></label>
+                  <label class="opt-card"><input type="radio" name="tier"><span class="opt-card-title">高速</span><span class="opt-card-sub">32 并发</span></label>
+                  <label class="opt-card" data-disabled><input type="radio" name="tier" disabled><span class="opt-card-title">独享</span><span class="opt-card-sub">需企业认证</span></label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">命令面板（静态示意）</div>
+            <div class="dialog cmdk-dialog demo-inline" style="position:relative;left:auto;top:auto;transform:none;width:560px;animation:none">
+              <div class="cmdk-search-bar">
+                <svg class="icon cmdk-search-ic" style="width:15px;height:15px"><use href="#i-search"/></svg>
+                <input class="cmdk-input" type="text" placeholder="搜索会话、模型或命令">
+                <kbd class="cmdk-kbd">Esc</kbd>
+              </div>
+              <div class="cmdk-list">
+                <div class="cmdk-group">
+                  <div class="cmdk-group-title">会话</div>
+                  <div class="cmdk-row is-active"><span class="cmdk-row-left"><svg class="icon" style="width:15px;height:15px"><use href="#i-chat"/></svg>重构导出模块的单元测试</span><span class="cmdk-row-hint">今天 14:20</span></div>
+                  <div class="cmdk-row"><span class="cmdk-row-left"><svg class="icon" style="width:15px;height:15px"><use href="#i-chat"/></svg>整理 Q4 客户回访纪要</span><span class="cmdk-row-hint">昨天 09:41</span></div>
+                </div>
+                <div class="cmdk-group has-sep">
+                  <div class="cmdk-group-title">命令</div>
+                  <div class="cmdk-row"><span class="cmdk-row-left"><svg class="icon" style="width:15px;height:15px"><use href="#i-sliders"/></svg>打开设置</span><span class="cmdk-row-hint">Ctrl ,</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ── 状态栏 ───────────────────────────────────────────── -->
+  <footer class="statusbar">
+    <div class="statusbar-row">
+      <div class="statusbar-metrics">
+        <span class="status-metric">
+          <span class="status-label">上下文</span>
+          <span class="status-value">3.2k / 16k</span>
+          <span class="status-mini-bar"><span class="status-mini-fill" style="transform:scaleX(0.2)"></span></span>
+        </span>
+        <span class="status-metric"><span class="status-label">模型</span><span class="status-value">deepseek-v4</span></span>
+        <span class="status-metric ok"><span class="status-label">延迟</span><span class="status-value">412 ms</span></span>
+      </div>
+      <span class="spacer"></span>
+      <button class="bar-toggle-btn" type="button"><svg class="icon" style="width:13px;height:13px"><use href="#i-terminal"/></svg>日志</button>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  const root = document.documentElement;
+  const themeIcon = document.getElementById('themeIcon');
+  const themeBtn = document.getElementById('themeBtn');
+  const themeSeg = document.querySelector('[data-theme-seg]');
+  const mq = window.matchMedia('(prefers-color-scheme: dark)');
+
+  function applyTheme(mode) {
+    const resolved = mode === 'system' ? (mq.matches ? 'dark' : 'light') : mode;
+    root.dataset.theme = resolved;
+    themeIcon.setAttribute('href', resolved === 'dark' ? '#i-sun' : '#i-moon');
+    if (themeSeg) {
+      themeSeg.querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.theme === mode)));
+      moveThumb(themeSeg);
+    }
+  }
+  themeBtn.addEventListener('click', () => applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+  mq.addEventListener('change', () => { if (themeSeg && themeSeg.querySelector('[aria-checked="true"]')?.dataset.theme === 'system') applyTheme('system'); });
+
+  // 侧栏切换页面
+  document.querySelectorAll('.sidebar .nav-item').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.sidebar .nav-item').forEach(b => b.removeAttribute('aria-current'));
+      btn.setAttribute('aria-current', 'page');
+      const target = btn.dataset.target || 'chat';
+      document.querySelectorAll('.pane').forEach(p => p.classList.toggle('is-active', p.dataset.pane === target));
+      document.getElementById('chatTitle').textContent = btn.dataset.title || '重构导出模块的单元测试';
+    });
+  });
+
+  // 分段控件
+  function moveThumb(seg) {
+    const thumb = seg.querySelector('.seg-thumb');
+    const active = seg.querySelector('button[aria-checked="true"]');
+    if (!thumb || !active) return;
+    const s = seg.getBoundingClientRect();
+    const a = active.getBoundingClientRect();
+    if (!a.width) return;
+    thumb.style.width = a.width + 'px';
+    thumb.style.transform = 'translateX(' + (a.left - s.left - 2) + 'px)';
+  }
+  document.querySelectorAll('.seg button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const seg = btn.closest('.seg');
+      seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', String(b === btn)));
+      moveThumb(seg);
+      if (seg.hasAttribute('data-theme-seg')) applyTheme(btn.dataset.theme);
+    });
+  });
+
+  // 预置按钮（pressed）
+  document.querySelectorAll('.presets').forEach(group => {
+    group.querySelectorAll('.preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        group.querySelectorAll('.preset').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      });
+    });
+  });
+
+  // 选项卡片
+  document.querySelectorAll('.opt-cards').forEach(group => {
+    group.querySelectorAll('.opt-card input').forEach(input => {
+      input.addEventListener('change', () => {
+        group.querySelectorAll('.opt-card').forEach(card => card.toggleAttribute('data-selected', card.querySelector('input').checked));
+      });
+    });
+  });
+
+  // 初始化：支持 ?pane=models&theme=dark 直接落到某个页面（方便截图与评审）
+  const params = new URLSearchParams(location.search);
+  const initialPane = params.get('pane');
+  if (initialPane) {
+    const navBtn = document.querySelector('.sidebar .nav-item[data-target="' + initialPane + '"]');
+    if (navBtn) {
+      document.querySelectorAll('.sidebar .nav-item').forEach(b => b.removeAttribute('aria-current'));
+      navBtn.setAttribute('aria-current', 'page');
+      document.querySelectorAll('.pane').forEach(p => p.classList.toggle('is-active', p.dataset.pane === initialPane));
+    }
+  }
+  requestAnimationFrame(() => {
+    applyTheme(params.get('theme') || 'light');
+    document.querySelectorAll('.seg').forEach(moveThumb);
+  });
+  window.addEventListener('resize', () => document.querySelectorAll('.seg').forEach(moveThumb));
+</script>
+</body>
+</html>
