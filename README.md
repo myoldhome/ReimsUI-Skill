@@ -45,6 +45,18 @@ Reims UI Kit 是一套面向桌面端与 Web 应用的纯 CSS 界面套件。其
   </tr>
 </table>
 
+### 设计体系对比：Reims Design / Ant Design / Arco Design
+
+同一份「项目工作台」页面分别使用 Arco Design、Ant Design 与 Reims UI Kit 实现，可在相同功能与示例数据下对比三套设计体系的视觉语言与交付差异，详见对比仓库 **[Reims-Ant-Arco-Design-PK](https://github.com/myoldhome/Reims-Ant-Arco-Design-PK)**。
+
+| 版本 | 实现方式 | 单文件体积 |
+| --- | --- | --- |
+| Arco Design 版（V1） | Vue 3.4.38 + Arco Design Vue，运行时与样式内联 | 约 1.76 MB |
+| Ant Design 版（V2） | React + Ant Design 5（`cssVar` 模式）+ dayjs + htm，运行时与样式内联 | 约 1.73 MB |
+| Reims Design 版（V2） | 原生 JavaScript + Reims UI Kit 样式，无框架运行时 | 约 126 KB |
+
+三个版本覆盖同一套业务流程（任务看板、任务列表、里程碑、成员、设置），均为可离线打开的单文件。Arco 与 Ant 版体现了通用企业级组件库的默认视觉语言与开箱即用的组件能力；Reims Design 版不依赖第三方运行时，单文件体积约为前两者的 7%，界面保持桌面系统工具风格。
+
 ## 1. 目录结构
 
 | 路径 | 说明 |
