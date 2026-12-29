@@ -120,14 +120,6 @@ document.documentElement.dataset.inactive = 'true'      // 窗口失焦时暂停
 
 示例应用 `examples/project-desk.html` 可直接打开，其样式引用路径为 `../styles/reims-ui.css`，修改套件样式后即时生效。
 
-### 批量生成预览截图（Windows / Edge）
-
-```powershell
-& "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new --disable-gpu `
-  --window-size=1440,900 --screenshot="$PWD\preview\chat-light.png" `
-  "file:///$($PWD.Path.Replace('\','/'))/demo.html?pane=chat"
-```
-
 ## 4. 设计规范概览
 
 完整规则见 `SKILL.md`，以下为要点：
