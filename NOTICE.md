@@ -22,6 +22,9 @@ Original to this kit (not from Reims-Go):
 - `styles/reims-ai.css` — AI chat layout extensions (`.chat`, `.msg`, `.codeblock`,
   `.tool-call`, `.composer`, …)
 - `demo.html`, `README.md`, `NOTICE.md`
+- `examples/project-desk.html` — original project-management demo app built on this kit
+  (only links `../styles/reims-ui.css`; no upstream code)
+- `preview/project-*.png` — screenshots of `examples/project-desk.html`
 - the data-table block at the end of `styles/reims-components.css`
 
 This kit is a community-style organization and is not affiliated with or endorsed by

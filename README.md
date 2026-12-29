@@ -7,6 +7,44 @@
 - 自带浅色 + 深色（`data-theme`）、简体中文专用字形栈、减弱动效 / 高对比度适配
 - 附带一套 AI 对话应用扩展件（消息流、代码块、工具调用、输入区）
 
+## 效果预览
+
+### 实战示例：项目台（项目管理网页）
+
+`examples/project-desk.html` 是用本套件搭的一个能直接用的项目管理小应用：原生 JS 单文件（只额外引了一份 `../styles/reims-ui.css`），无框架无构建，数据存在浏览器 `localStorage` 里，刷新不丢。适合对照看外壳、表格、设置行、对话框、菜单、Toast、命令面板怎么组合。
+
+- **项目**：项目清单（客户 / 状态 / 阶段 / 进度 / 负责人 / 计划完成），搜索、状态筛选，新建、编辑、删除
+- **项目详情**：项目信息、里程碑（可勾完成）、任务表；阻塞与逾期自动汇总成顶部提示条
+- **任务**：跨项目任务清单，按项目与状态筛选，点状态徽标直接切「待办 / 进行中 / 阻塞 / 已完成」
+- **排期**：按任务起止日期自动生成甘特图，竖线标记今天，可切「未完成项目 / 全部项目」
+- **其他**：`Ctrl+K` 命令面板、浅色 / 深色 / 跟随系统、导出与导入 JSON、窄屏侧栏自动收成图标栏
+
+<table>
+  <tr>
+    <td><img src="preview/project-projects-light.png" width="440" alt="项目列表（浅色）"><br><sub>项目：状态、阶段、进度与风险提示（浅色）</sub></td>
+    <td><img src="preview/project-detail-light.png" width="440" alt="项目详情（浅色）"><br><sub>项目详情：信息、里程碑与任务（浅色）</sub></td>
+  </tr>
+  <tr>
+    <td><img src="preview/project-timeline-light.png" width="440" alt="排期甘特图（浅色）"><br><sub>排期：按任务起止日期生成的甘特图（浅色）</sub></td>
+    <td><img src="preview/project-tasks-dark.png" width="440" alt="任务列表（深色）"><br><sub>任务：状态徽标、逾期标记与行操作（深色）</sub></td>
+  </tr>
+</table>
+
+### 套件样张（demo.html）
+
+四个页面都能直接打开看：对话、模型服务、设置、组件与状态。
+
+<table>
+  <tr>
+    <td><img src="preview/chat-light.png" width="440" alt="AI 对话页（浅色）"><br><sub>AI 对话页：消息流、代码块、工具调用、输入区（浅色）</sub></td>
+    <td><img src="preview/models-light.png" width="440" alt="模型服务页（浅色）"><br><sub>模型服务：卡片、提示条、数据表格（浅色）</sub></td>
+  </tr>
+  <tr>
+    <td><img src="preview/chat-dark.png" width="440" alt="AI 对话页（深色）"><br><sub>AI 对话页（深色）</sub></td>
+    <td><img src="preview/settings-dark.png" width="440" alt="设置页（深色）"><br><sub>设置页：sgroup / srow、开关、分段控件、下拉（深色）</sub></td>
+  </tr>
+</table>
+
 ## 1. 目录
 
 | 路径 | 作用 |
@@ -18,8 +56,9 @@
 | `styles/reims-components.css` | 按钮、输入、开关、分段控件、徽标、提示条、列表/设置行、对话框、菜单、Toast、命令面板、数据表格 |
 | `styles/reims-ai.css` | AI 应用扩展：`.chat` 会话流、`.codeblock`、`.tool-call`、`.composer` 输入区、空会话 |
 | `demo.html` | 可视化样张（对话 / 模型服务 / 设置 / 组件四个页面，可切深浅色） |
-| `preview/` | 样张截图 |
-| `SKILL.md` | 给 AI 编码助手读的设计规范（已同步安装到 `C:\Users\my_ol\.agents\skills\reims-ui-style\`） |
+| `examples/project-desk.html` | 实战示例「项目台」项目管理网页：单文件应用，只引 `../styles/reims-ui.css` 与原生 JS |
+| `preview/` | 截图：`demo.html` 样张 4 张 + 项目台 4 张 |
+| `SKILL.md` | 给 AI 编码助手读的设计规范（本机可作为 `reims-ui-style` 技能安装） |
 | `LICENSE` / `NOTICE.md` | Apache-2.0 全文与上游 Reims-Go 的署名说明 |
 
 ## 2. 三步接入
@@ -71,6 +110,8 @@ document.documentElement.dataset.inactive = 'true'      // 窗口失焦时暂停
 - 左侧栏切换四个页面：对话、模型服务、设置、组件与状态
 - 右上角月亮/太阳按钮切换深浅色；设置页里的「主题」分段控件也能切
 - 支持 URL 直达：`demo.html?pane=models`、`demo.html?pane=settings&theme=dark`、`demo.html?pane=components`
+
+实战示例用同样方式打开 `examples/project-desk.html`（它引用的是 `../styles/reims-ui.css`，改套件样式即刻生效）。
 
 命令行批量截样张（Edge 无头模式，Windows 自带）：
 

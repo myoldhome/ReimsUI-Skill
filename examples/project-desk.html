@@ -1,0 +1,1218 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>项目台 · 项目管理</title>
+<!-- Reims UI Kit（reims-ui-kit）：tokens + base + shell + components，以下为内联副本 -->
+<link rel="stylesheet" href="../styles/reims-ui.css">
+<style id="app-css">
+/* ============ 项目台 · 应用样式（仅使用 Reims UI Kit 令牌） ============ */
+.titlebar-right { padding-inline-end: 8px; }
+.table-toolbar { flex-wrap: wrap; }
+
+/* 表格内可点击对象 */
+.cell-link {
+  border: none; background: none; padding: 0; font: inherit; font-weight: var(--fw-medium);
+  color: var(--text); cursor: pointer; text-align: start; border-radius: var(--r-sm);
+}
+.cell-link:hover { color: var(--accent-soft-text); text-decoration: underline; }
+.cell-sub { display: block; margin-top: 1px; font-size: var(--fs-12); font-weight: var(--fw-regular); color: var(--text-3); }
+.progress-cell { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; color: var(--text-2); font-size: var(--fs-12); }
+.due-overdue { color: var(--danger-text); font-weight: var(--fw-medium); }
+.nowrap { white-space: nowrap; }
+/* 窄窗口（769–1040px）套件把侧栏收成 56px 图标栏，头部文字一并隐藏 */
+@media (max-width: 1040px) and (min-width: 769px) { .sidebar-head > span { display: none; } }
+.muted { color: var(--text-3); }
+.back-link { align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; }
+
+/* 状态徽标按钮（任务状态菜单触发器） */
+.badge-btn { border: none; cursor: pointer; font-family: inherit; gap: 2px; }
+.badge-btn:hover { filter: brightness(0.96); }
+.badge-btn .chev { width: 11px; height: 11px; margin-inline-start: 2px; opacity: 0.75; }
+.popup-btn.filter-btn { min-width: 136px; height: 30px; }
+
+/* 浮层菜单（挂载于 body，fixed 定位） */
+#floatMenu { position: fixed; z-index: 50; max-width: 320px; }
+#floatMenu .menu-label { overflow: hidden; text-overflow: ellipsis; }
+
+/* 对话框表单 */
+.dialog.form-md { width: 540px; }
+.dialog form.dialog-content { display: contents; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3) var(--sp-4); }
+.form-grid .span-2 { grid-column: 1 / -1; }
+@media (max-width: 560px) { .form-grid { grid-template-columns: 1fr; } }
+.settings-file { display: none; }
+
+/* 排期（甘特） */
+.tl-tools { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); flex-wrap: wrap; }
+.gantt-legend { font-size: var(--fs-12); color: var(--text-3); font-variant-numeric: tabular-nums; }
+.gantt { min-width: 780px; font-size: var(--fs-13); }
+.gantt-head, .gantt-group, .gantt-row { display: grid; grid-template-columns: 220px minmax(0, 1fr); align-items: center; }
+.gantt-head { height: var(--table-head-h); border-bottom: 1px solid var(--border); background: var(--surface-1); color: var(--text-3); font-size: var(--fs-12); }
+.gantt-namecol { padding: 0 14px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-2); }
+.gantt-head .gantt-namecol { font-weight: var(--fw-medium); }
+.gantt-track { position: relative; height: 100%; min-width: 0; }
+.gantt-head-track .gantt-tick {
+  position: absolute; top: 0; bottom: 0; padding-left: 6px; display: flex; align-items: center;
+  border-left: 1px solid var(--border); color: var(--text-3); font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.gantt-body { position: relative; }
+.gantt-group { height: var(--table-row-h); background: var(--surface-1); border-top: 1px solid var(--border); }
+.gantt-group .gantt-namecol { color: var(--text); font-weight: var(--fw-medium); font-size: var(--fs-12); }
+.gantt-row { height: var(--table-row-h); border-top: 1px solid var(--border); }
+.gantt-row:hover { background: var(--surface-hover); }
+.gantt-namecol.gantt-task-name { padding-left: 26px; }
+.gantt-proj-bar { position: absolute; top: 50%; height: 6px; margin-top: -3px; border-radius: 3px; background: var(--border-strong); }
+.gantt-bar { position: absolute; top: 50%; height: 16px; margin-top: -8px; border-radius: 4px; min-width: 4px; }
+.gantt-bar.is-todo { background: var(--surface-active); border: 1px solid var(--border-strong); }
+.gantt-bar.is-doing { background: var(--accent); }
+.gantt-bar.is-blocked { background: var(--danger); }
+.gantt-bar.is-done { background: var(--ok-soft); border: 1px solid color-mix(in srgb, var(--ok-text) 30%, transparent); }
+.gantt-today { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--accent); z-index: 3; pointer-events: none; }
+.gantt-head-track .gantt-today { width: 2px; margin-left: -1px; }
+</style>
+</head>
+<body>
+
+<!-- 图标雪碧：lucide 线性图标（24 网格，1.75 描边） -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-panel-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+  <symbol id="i-list-checks" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4h-7"/><path d="M10 4H3"/><path d="M21 12h-9"/><path d="M8 12H3"/><path d="M21 20h-5"/><path d="M12 20H3"/><path d="M14 2v4"/><path d="M8 10v4"/><path d="M16 18v4"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+</svg>
+
+<div class="app-shell">
+
+  <!-- ── 标题栏 ─────────────────────────────────────────── -->
+  <header class="titlebar">
+    <div class="titlebar-left-zone">
+      <button class="titlebar-icon" id="sidebarBtn" type="button" data-act="toggle-sidebar" aria-label="折叠或展开侧栏"><svg class="icon"><use href="#i-panel-left"/></svg></button>
+      <span class="titlebar-sep"></span>
+      <span class="brand">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6.5" fill="var(--accent)"/><path d="M7 8.5h10M7 12h6.5M7 15.5h10" fill="none" stroke="var(--accent-text)" stroke-width="2" stroke-linecap="round"/></svg>
+        项目台
+      </span>
+    </div>
+    <div class="titlebar-center-zone">
+      <button class="cmd-trigger" type="button" data-act="open-cmdk" aria-label="搜索或跳转 (Ctrl+K)">
+        <span class="cmd-trigger-left"><svg class="icon" style="width:13px;height:13px"><use href="#i-search"/></svg><span>搜索项目、任务或操作</span></span>
+        <kbd class="cmd-trigger-kbd">Ctrl K</kbd>
+      </button>
+    </div>
+    <div class="titlebar-right">
+      <button class="theme-toggle" id="themeBtn" type="button" data-act="toggle-theme" aria-label="切换深浅色"><svg class="icon" style="width:14px;height:14px"><use id="themeIcon" href="#i-moon"/></svg></button>
+    </div>
+  </header>
+
+  <div class="workspace" id="workspace">
+
+    <!-- ── 侧栏 ─────────────────────────────────────────── -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+    <div class="sidebar-wrap">
+      <aside class="sidebar">
+        <div class="sidebar-head">
+          <span>项目</span>
+          <button class="icon-btn sm" type="button" data-act="new-project" aria-label="新建项目"><svg class="icon" style="width:15px;height:15px"><use href="#i-plus"/></svg></button>
+        </div>
+        <nav class="nav" aria-label="主导航">
+          <div class="nav-group nav-scroll">
+            <div class="nav-section-heading">视图</div>
+            <button class="nav-item" type="button" data-href="#/projects" data-view="projects">
+              <span class="nav-icon-slot"><svg class="icon"><use href="#i-folder"/></svg></span>
+              <span class="nav-label">项目</span>
+              <span class="nav-count-pill" id="sideProjectCount">0</span>
+            </button>
+            <button class="nav-item" type="button" data-href="#/tasks" data-view="tasks">
+              <span class="nav-icon-slot"><svg class="icon"><use href="#i-list-checks"/></svg></span>
+              <span class="nav-label">任务</span>
+              <span class="nav-count-pill" id="sideTaskCount">0</span>
+            </button>
+            <button class="nav-item" type="button" data-href="#/timeline" data-view="timeline">
+              <span class="nav-icon-slot"><svg class="icon"><use href="#i-calendar"/></svg></span>
+              <span class="nav-label">排期</span>
+            </button>
+            <div class="nav-section-heading">项目列表</div>
+            <div id="sideProjects" class="nav-group"></div>
+            <button class="nav-item is-ghost" type="button" data-act="new-project">
+              <span class="nav-icon-slot"><svg class="icon"><use href="#i-plus"/></svg></span>
+              <span class="nav-label">新建项目</span>
+            </button>
+          </div>
+          <div class="nav-spacer"></div>
+          <div class="nav-group nav-footer-group">
+            <button class="nav-item" type="button" data-href="#/settings" data-view="settings">
+              <span class="nav-icon-slot"><svg class="icon"><use href="#i-sliders"/></svg></span>
+              <span class="nav-label">设置</span>
+            </button>
+          </div>
+        </nav>
+      </aside>
+    </div>
+
+    <!-- ── 主列 ─────────────────────────────────────────── -->
+    <main class="main">
+      <div class="scroll" id="scroll">
+        <div class="page page-wide" id="page"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ── 状态栏 ───────────────────────────────────────────── -->
+  <footer class="statusbar">
+    <div class="statusbar-row">
+      <div class="statusbar-metrics" id="statusMetrics"></div>
+      <span class="spacer"></span>
+      <button class="bar-toggle-btn" type="button" data-act="new-task"><svg class="icon" style="width:13px;height:13px"><use href="#i-plus"/></svg>新建任务</button>
+    </div>
+  </footer>
+
+</div>
+
+<!-- ── 浮层宿主 ───────────────────────────────────────────── -->
+<div class="menu" id="floatMenu" role="menu" hidden></div>
+<div id="dialogRoot"></div>
+<div class="toast-viewport" id="toastViewport" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ====================== 基础工具 ====================== */
+const $ = (sel, el) => (el || document).querySelector(sel);
+const root = document.documentElement;
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+const pad2 = n => String(n).padStart(2, '0');
+function ymd(d){ return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function parseD(s){ const p = String(s).split('-').map(Number); return new Date(p[0], (p[1] || 1) - 1, p[2] || 1); }
+function addDays(s, n){ const d = parseD(s); d.setDate(d.getDate() + n); return ymd(d); }
+function diffDays(a, b){ return Math.round((parseD(b) - parseD(a)) / 86400000); }
+function mondayOf(s){ const d = parseD(s); const wd = (d.getDay() + 6) % 7; d.setDate(d.getDate() - wd); return ymd(d); }
+function sundayOf(s){ const d = parseD(s); const wd = (d.getDay() + 6) % 7; d.setDate(d.getDate() + (6 - wd)); return ymd(d); }
+function fmtMD(s){ return s ? s.slice(5).replace('-', '/') : ''; }
+function uid(p){ return p + Date.now().toString(36).slice(-4) + Math.random().toString(36).slice(2, 5); }
+const TODAY = ymd(new Date());
+
+/* ====================== 字典 ====================== */
+const STATUS = {
+  active: { label: '进行中', badge: 'badge-accent', shape: 'status-running' },
+  risk:   { label: '风险',   badge: 'badge-warn',   shape: 'status-warn' },
+  paused: { label: '已暂停', badge: '',             shape: 'status-suspended' },
+  done:   { label: '已完成', badge: 'badge-ok',     shape: 'status-stopped' }
+};
+const TASK = {
+  todo:    { label: '待办',   badge: '' },
+  doing:   { label: '进行中', badge: 'badge-accent' },
+  blocked: { label: '阻塞',   badge: 'badge-danger' },
+  done:    { label: '已完成', badge: 'badge-ok' }
+};
+const STATUS_ORDER = { risk: 0, active: 1, paused: 2, done: 3 };
+const TASK_ORDER = { doing: 0, blocked: 1, todo: 2, done: 3 };
+
+/* ====================== 示例数据 ====================== */
+function defaultData(){
+  return {
+    projects: [
+      { id:'p1', name:'泰安预涂膜 · MES 一期实施', client:'福建泰安预涂膜', owner:'陈志远', status:'active', phase:'开发联调', start:'2026-11-16', due:'2027-01-29', desc:'涂布与分切工序工单、BOM 领料校验与质检追溯上线。' },
+      { id:'p2', name:'鸿龙竹业 · 生产报工与仓储改造', client:'长宁县鸿龙竹业', owner:'林晓东', status:'risk', phase:'现场联调', start:'2026-12-01', due:'2027-01-16', desc:'竹条分选线报工终端接入，原料库与成品库实现条码化管理。' },
+      { id:'p3', name:'海峡彩亮 · 设备数采与看板', client:'海峡彩亮（漳州）光电', owner:'周明', status:'active', phase:'设备接入', start:'2026-12-14', due:'2027-02-05', desc:'SMT 贴片机与回流焊数据采集，停机原因看板。' },
+      { id:'p4', name:'云星电子 · SMT 排产试点', client:'云星电子', owner:'周明', status:'done', phase:'已验收', start:'2026-10-12', due:'2026-12-19', desc:'按换线矩阵与交期约束生成周排产计划，车间看板同步展示。' }
+    ],
+    tasks: [
+      { id:'t11', projectId:'p1', title:'涂布工序 BOM 与领料规则评审', owner:'陈志远', status:'done', prio:'高', start:'2026-11-24', due:'2026-12-04' },
+      { id:'t12', projectId:'p1', title:'工单与工序任务单接口开发', owner:'陈志远', status:'done', prio:'高', start:'2026-12-03', due:'2026-12-18' },
+      { id:'t13', projectId:'p1', title:'领料数量校验（BOM / 计划 / 主管审批）联调', owner:'吴倩', status:'doing', prio:'高', start:'2026-12-21', due:'2027-01-08' },
+      { id:'t17', projectId:'p1', title:'UAT 问题清单收敛（等待客户确认批次追溯口径）', owner:'陈志远', status:'blocked', prio:'中', start:'2026-12-28', due:'2027-01-06' },
+      { id:'t14', projectId:'p1', title:'分切车间 PDA 报工验证', owner:'吴倩', status:'todo', prio:'中', start:'2027-01-04', due:'2027-01-15' },
+      { id:'t15', projectId:'p1', title:'质检追溯报表', owner:'陈志远', status:'todo', prio:'中', start:'2027-01-11', due:'2027-01-22' },
+      { id:'t16', projectId:'p1', title:'上线前用户培训（车间主管 / 仓管）', owner:'林晓东', status:'todo', prio:'低', start:'2027-01-18', due:'2027-01-27' },
+
+      { id:'t21', projectId:'p2', title:'竹条分选线终端网络布线确认', owner:'林晓东', status:'done', prio:'高', start:'2026-12-01', due:'2026-12-09' },
+      { id:'t22', projectId:'p2', title:'报工终端（扫码枪）到场与固件升级', owner:'周明', status:'blocked', prio:'高', start:'2026-12-15', due:'2026-12-29' },
+      { id:'t23', projectId:'p2', title:'原料库条码规则与库位编码', owner:'吴倩', status:'doing', prio:'高', start:'2026-12-14', due:'2027-01-05' },
+      { id:'t24', projectId:'p2', title:'成品入库接口与 ERP 对接', owner:'陈志远', status:'todo', prio:'高', start:'2027-01-04', due:'2027-01-14' },
+      { id:'t25', projectId:'p2', title:'现场联调与压力测试', owner:'周明', status:'todo', prio:'中', start:'2027-01-08', due:'2027-01-15' },
+
+      { id:'t31', projectId:'p3', title:'贴片机数据采集点位梳理', owner:'周明', status:'done', prio:'中', start:'2026-12-14', due:'2026-12-22' },
+      { id:'t35', projectId:'p3', title:'现场网络隔离与防火墙策略报备', owner:'林晓东', status:'doing', prio:'中', start:'2026-12-18', due:'2027-01-06' },
+      { id:'t32', projectId:'p3', title:'贴片机（西门子 E 系列）协议适配', owner:'周明', status:'doing', prio:'高', start:'2026-12-23', due:'2027-01-12' },
+      { id:'t33', projectId:'p3', title:'回流焊温区数据接入', owner:'陈志远', status:'todo', prio:'高', start:'2027-01-05', due:'2027-01-20' },
+      { id:'t34', projectId:'p3', title:'停机原因看板页面开发', owner:'吴倩', status:'todo', prio:'中', start:'2027-01-12', due:'2027-01-28' },
+
+      { id:'t41', projectId:'p4', title:'SMT 排产规则确认', owner:'周明', status:'done', prio:'高', start:'2026-10-12', due:'2026-10-30' },
+      { id:'t42', projectId:'p4', title:'换线时间矩阵录入与校验', owner:'吴倩', status:'done', prio:'中', start:'2026-11-02', due:'2026-11-20' },
+      { id:'t43', projectId:'p4', title:'排产结果与车间看板联调', owner:'周明', status:'done', prio:'高', start:'2026-11-23', due:'2026-12-11' },
+      { id:'t44', projectId:'p4', title:'验收会与文档归档', owner:'陈志远', status:'done', prio:'中', start:'2026-12-14', due:'2026-12-19' }
+    ],
+    milestones: [
+      { id:'m11', projectId:'p1', title:'蓝图与范围确认', due:'2026-11-27', done:true },
+      { id:'m12', projectId:'p1', title:'工单模块开发完成', due:'2026-12-18', done:true },
+      { id:'m13', projectId:'p1', title:'用户验收测试（UAT）开始', due:'2027-01-11', done:false },
+      { id:'m14', projectId:'p1', title:'上线切换', due:'2027-01-29', done:false },
+      { id:'m21', projectId:'p2', title:'现场勘查完成', due:'2026-12-09', done:true },
+      { id:'m22', projectId:'p2', title:'报工终端到货', due:'2026-12-29', done:false },
+      { id:'m23', projectId:'p2', title:'现场联调完成', due:'2027-01-15', done:false },
+      { id:'m31', projectId:'p3', title:'采集点位清单确认', due:'2026-12-22', done:true },
+      { id:'m32', projectId:'p3', title:'贴片机数据入库', due:'2027-01-12', done:false },
+      { id:'m33', projectId:'p3', title:'看板试运行', due:'2027-02-02', done:false },
+      { id:'m41', projectId:'p4', title:'项目验收通过', due:'2026-12-19', done:true }
+    ]
+  };
+}
+
+/* ====================== 状态与持久化 ====================== */
+const KEY = 'projectdesk.v1';
+const THEME_KEY = 'projectdesk.theme';
+const COLLAPSE_KEY = 'projectdesk.collapsed';
+
+function loadData(){
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      if (p && Array.isArray(p.projects) && Array.isArray(p.tasks)) {
+        return { projects: p.projects.map(normalizeProject), tasks: p.tasks.map(normalizeTask), milestones: (Array.isArray(p.milestones) ? p.milestones : []).map(normalizeMs) };
+      }
+    }
+  } catch (e) {}
+  return defaultData();
+}
+function saveData(){
+  try { localStorage.setItem(KEY, JSON.stringify({ projects: data.projects, tasks: data.tasks, milestones: data.milestones })); } catch (e) {}
+}
+function normalizeProject(p){
+  return { id: p.id || uid('p'), name: String(p.name || '未命名项目'), client: String(p.client || ''), owner: String(p.owner || ''), status: STATUS[p.status] ? p.status : 'active', phase: String(p.phase || ''), start: String(p.start || ''), due: String(p.due || ''), desc: String(p.desc || '') };
+}
+function normalizeTask(t){
+  return { id: t.id || uid('t'), projectId: String(t.projectId || ''), title: String(t.title || '未命名任务'), owner: String(t.owner || ''), status: TASK[t.status] ? t.status : 'todo', prio: ['高', '中', '低'].indexOf(t.prio) >= 0 ? t.prio : '中', start: String(t.start || ''), due: String(t.due || '') };
+}
+function normalizeMs(m){
+  return { id: m.id || uid('m'), projectId: String(m.projectId || ''), title: String(m.title || '里程碑'), due: String(m.due || ''), done: !!m.done };
+}
+
+let data = loadData();
+
+const ui = {
+  view: 'projects', projectId: null,
+  projectStatus: 'all', projectQuery: '',
+  taskStatus: 'all', taskQuery: '', taskProject: 'all',
+  detailTaskStatus: 'all', detailTaskQuery: '',
+  timelineScope: 'active'
+};
+
+/* ====================== 派生数据 ====================== */
+function sortedProjects(){ return data.projects.slice().sort((a, b) => (STATUS_ORDER[a.status] - STATUS_ORDER[b.status]) || String(a.due || '9999').localeCompare(String(b.due || '9999'))); }
+function projById(id){ return data.projects.find(p => p.id === id); }
+function projName(id){ const p = projById(id); return p ? p.name : '—'; }
+function projectTasks(id){ return data.tasks.filter(t => t.projectId === id); }
+function progressOf(id){ const ts = projectTasks(id); const done = ts.filter(t => t.status === 'done').length; return { done: done, total: ts.length, pct: ts.length ? done / ts.length : 0 }; }
+function isOverdueTask(t){ return t.status !== 'done' && t.due && t.due < TODAY; }
+function msState(m){
+  if (m.done) return { label: '已完成', cls: 'badge-ok' };
+  const d = diffDays(TODAY, m.due);
+  if (d < 0) return { label: '已逾期 ' + (-d) + ' 天', cls: 'badge-danger' };
+  if (d <= 7) return { label: '7 天内到期', cls: 'badge-warn' };
+  return { label: '待完成', cls: '' };
+}
+function statusBadge(status){ const s = STATUS[status] || STATUS.active; return '<span class="badge ' + s.badge + '"><span class="badge-dot"></span>' + s.label + '</span>'; }
+
+/* ====================== 片段 ====================== */
+function taskStatusBtn(t){
+  const s = TASK[t.status] || TASK.todo;
+  return '<button class="badge badge-btn ' + s.badge + '" type="button" data-menu-trigger="taskStatus" data-id="' + t.id + '" aria-haspopup="menu" aria-label="更改任务状态，当前 ' + s.label + '"><span class="badge-dot"></span>' + s.label + '<svg class="icon chev"><use href="#i-chevron-down"/></svg></button>';
+}
+function taskDueHTML(t){
+  if (!t.due) return '<span class="muted">—</span>';
+  if (t.status !== 'done' && t.due < TODAY) {
+    const d = diffDays(t.due, TODAY);
+    return '<span class="due-overdue">' + esc(t.due) + (d > 0 ? ' · 逾期 ' + d + ' 天' : '') + '</span>';
+  }
+  return esc(t.due);
+}
+function taskRowsHTML(list, opts){
+  opts = opts || {};
+  return list.map(t => {
+    const sub = opts.showProject ? projName(t.projectId) : ((t.start || t.due) ? (t.start || '—') + ' 至 ' + (t.due || '—') : '');
+    return '<tr>' +
+      '<td class="primary"><button class="cell-link" type="button" data-act="edit-task" data-id="' + t.id + '" title="编辑任务">' + esc(t.title) + '</button>' + (sub ? '<span class="cell-sub">' + esc(sub) + '</span>' : '') + '</td>' +
+      '<td class="nowrap">' + esc(t.owner || '—') + '</td>' +
+      '<td>' + taskStatusBtn(t) + '</td>' +
+      '<td>' + esc(t.prio || '中') + '</td>' +
+      '<td class="nowrap">' + taskDueHTML(t) + '</td>' +
+      '<td class="actions-cell">' +
+        '<button class="icon-btn sm" type="button" data-act="toggle-task" data-id="' + t.id + '" aria-label="' + (t.status === 'done' ? '恢复为待办' : '标记为已完成') + '" title="' + (t.status === 'done' ? '恢复为待办' : '标记完成') + '"><svg class="icon"><use href="#i-' + (t.status === 'done' ? 'undo' : 'check') + '"/></svg></button>' +
+        '<button class="icon-btn sm" type="button" data-act="delete-task" data-id="' + t.id + '" aria-label="删除任务" title="删除任务"><svg class="icon"><use href="#i-trash"/></svg></button>' +
+      '</td>' +
+    '</tr>';
+  }).join('');
+}
+function segHTML(name, current, vals){
+  return '<div class="seg" data-seg="' + name + '"><span class="seg-thumb"></span>' + vals.map(v => '<button type="button" role="radio" data-val="' + v[0] + '" aria-checked="' + (current === v[0]) + '">' + v[1] + '</button>').join('') + '</div>';
+}
+
+/* ====================== 视图：项目 ====================== */
+function projectRowHTML(p){
+  const prog = progressOf(p.id);
+  const od = p.status !== 'done' && p.due && p.due < TODAY;
+  return '<tr>' +
+    '<td class="primary"><button class="cell-link" type="button" data-act="open-project" data-id="' + p.id + '">' + esc(p.name) + '</button><span class="cell-sub">' + esc(p.client || '未填写客户') + '</span></td>' +
+    '<td>' + statusBadge(p.status) + '</td>' +
+    '<td class="nowrap">' + esc(p.phase || '—') + '</td>' +
+    '<td><span class="progress-cell"><span class="progress"><span class="progress-fill ' + (p.status === 'risk' ? 'warn' : '') + '" style="transform:scaleX(' + prog.pct.toFixed(3) + ')"></span></span><span class="tnum">' + prog.done + '/' + prog.total + '</span></span></td>' +
+    '<td class="nowrap">' + esc(p.owner || '—') + '</td>' +
+    '<td class="nowrap">' + (od ? '<span class="due-overdue">' + esc(p.due) + ' · 已逾期</span>' : esc(p.due || '—')) + '</td>' +
+    '<td class="actions-cell">' +
+      '<button class="icon-btn sm" type="button" data-act="open-project" data-id="' + p.id + '" aria-label="打开项目" title="打开项目"><svg class="icon"><use href="#i-chevron-right"/></svg></button>' +
+      '<button class="icon-btn sm" type="button" data-act="delete-project" data-id="' + p.id + '" aria-label="删除项目" title="删除项目"><svg class="icon"><use href="#i-trash"/></svg></button>' +
+    '</td>' +
+  '</tr>';
+}
+
+function viewProjects(){
+  const q = ui.projectQuery.trim().toLowerCase();
+  const all = sortedProjects();
+  let list = all.filter(p => ui.projectStatus === 'all' || p.status === ui.projectStatus);
+  if (q) list = list.filter(p => (p.name + ' ' + (p.client || '') + ' ' + (p.owner || '') + ' ' + (p.phase || '')).toLowerCase().indexOf(q) >= 0);
+  const riskList = all.filter(p => p.status === 'risk');
+  const activeCount = all.filter(p => p.status === 'active').length;
+  const segVals = [['all', '全部'], ['active', '进行中'], ['risk', '风险'], ['paused', '已暂停'], ['done', '已完成']];
+  const notice = (riskList.length && ui.projectStatus !== 'risk')
+    ? '<div class="notice notice-warn"><div class="notice-main"><svg class="icon notice-icon" style="width:16px;height:16px"><use href="#i-alert"/></svg><div class="notice-text"><span class="notice-title">' + riskList.length + ' 个项目处于风险状态</span><span class="notice-sub">' + riskList.map(p => esc(p.name)).join('、') + '</span></div></div><button class="link-btn" type="button" data-act="filter-risk">只看风险项目</button></div>'
+    : '';
+  const body = list.length
+    ? '<div class="table-wrap"><div class="table-scroll"><table class="table">' +
+        '<thead><tr><th>项目</th><th>状态</th><th>当前阶段</th><th>进度</th><th>负责人</th><th>计划完成</th><th class="actions-cell">操作</th></tr></thead>' +
+        '<tbody>' + list.map(projectRowHTML).join('') + '</tbody>' +
+      '</table></div>' +
+      '<div class="table-foot"><span>共 ' + list.length + ' 个项目 · 进行中 ' + activeCount + ' 个 · 风险 ' + riskList.length + ' 个</span><span>按风险与计划完成日期排序</span></div></div>'
+    : '<div class="empty-panel"><svg class="icon" style="width:22px;height:22px"><use href="#i-folder"/></svg><span>' + (all.length ? '没有符合筛选条件的项目。调整筛选条件，或新建一个项目。' : '还没有项目，点击“新建项目”开始。') + '</span></div>';
+  return '<div class="page-head"><div class="page-title"><h1>项目</h1></div><div class="actions"><button class="btn btn-primary" type="button" data-act="new-project"><svg class="icon" style="width:14px;height:14px"><use href="#i-plus"/></svg>新建项目</button></div></div>' +
+    notice +
+    '<div class="section">' +
+      '<div class="table-toolbar">' +
+        '<label class="search-box"><svg class="icon" style="width:14px;height:14px"><use href="#i-search"/></svg><input id="projectSearch" data-search="projectQuery" type="search" value="' + esc(ui.projectQuery) + '" placeholder="筛选项目、客户或负责人"></label>' +
+        segHTML('projectStatus', ui.projectStatus, segVals) +
+      '</div>' + body +
+    '</div>';
+}
+
+/* ====================== 视图：项目详情 ====================== */
+function viewProject(){
+  const p = projById(ui.projectId);
+  if (!p) return '<div class="page-head"><div class="page-title"><h1>项目</h1></div></div><div class="empty-panel"><svg class="icon" style="width:22px;height:22px"><use href="#i-folder"/></svg><span>项目不存在或已被删除。</span><button class="btn btn-sm" type="button" data-href="#/projects">返回项目列表</button></div>';
+  const ts = projectTasks(p.id);
+  const prog = progressOf(p.id);
+  const blocked = ts.filter(t => t.status === 'blocked').length;
+  const overdue = ts.filter(isOverdueTask).length;
+  const ms = data.milestones.filter(m => m.projectId === p.id).slice().sort((a, b) => String(a.due || '9999').localeCompare(String(b.due || '9999')) || (Number(!!a.done) - Number(!!b.done)));
+  const msOverdue = ms.filter(m => !m.done && m.due && m.due < TODAY).length;
+  let notice = '';
+  if (p.status !== 'done' && (blocked || overdue || msOverdue)) {
+    notice = '<div class="notice notice-warn"><div class="notice-main"><svg class="icon notice-icon" style="width:16px;height:16px"><use href="#i-alert"/></svg><div class="notice-text"><span class="notice-title">' + (p.status === 'risk' ? '项目处于风险状态' : '需要关注') + '</span><span class="notice-sub">阻塞任务 ' + blocked + ' 项 · 逾期任务 ' + overdue + ' 项 · 逾期里程碑 ' + msOverdue + ' 个</span></div></div>' + (blocked ? '<button class="link-btn" type="button" data-act="filter-detail-blocked">只看阻塞任务</button>' : '') + '</div>';
+  }
+  const periodNote = (p.start && p.due)
+    ? (p.status === 'done' ? '已按计划完成' : (p.due < TODAY ? '已超过计划完成日 ' + diffDays(p.due, TODAY) + ' 天' : '距计划完成还有 ' + diffDays(TODAY, p.due) + ' 天'))
+    : '未设置起止日期';
+
+  const dq = ui.detailTaskQuery.trim().toLowerCase();
+  let dt = ts.filter(t => ui.detailTaskStatus === 'all' || t.status === ui.detailTaskStatus);
+  if (dq) dt = dt.filter(t => (t.title + ' ' + (t.owner || '')).toLowerCase().indexOf(dq) >= 0);
+  dt = dt.slice().sort((a, b) => (TASK_ORDER[a.status] - TASK_ORDER[b.status]) || String(a.due || '9999-12-31').localeCompare(String(b.due || '9999-12-31')));
+  const segVals = [['all', '全部'], ['todo', '待办'], ['doing', '进行中'], ['blocked', '阻塞'], ['done', '已完成']];
+
+  const msHTML = ms.length
+    ? '<div class="list">' + ms.map(m => {
+        const st = msState(m);
+        return '<div class="row"><div class="row-main"><span class="row-title">' + esc(m.title) + '</span><span class="row-sub">计划 ' + esc(m.due || '—') + '</span></div>' +
+          '<div class="row-right"><span class="badge ' + st.cls + '">' + st.label + '</span>' +
+          '<button class="icon-btn sm" type="button" data-act="toggle-milestone" data-id="' + m.id + '" aria-label="' + (m.done ? '取消完成' : '标记完成') + '" title="' + (m.done ? '取消完成' : '标记完成') + '"><svg class="icon"><use href="#i-' + (m.done ? 'undo' : 'check') + '"/></svg></button></div></div>';
+      }).join('') + '</div>'
+    : '<div class="empty-panel">这个项目还没有里程碑。</div>';
+
+  const tasksHTML = dt.length
+    ? '<div class="table-wrap"><div class="table-scroll"><table class="table">' +
+        '<thead><tr><th>任务</th><th>负责人</th><th>状态</th><th>优先级</th><th>截止</th><th class="actions-cell">操作</th></tr></thead>' +
+        '<tbody>' + taskRowsHTML(dt) + '</tbody></table></div>' +
+        '<div class="table-foot"><span>共 ' + dt.length + ' 条 · 本项目任务 ' + ts.length + ' 条</span><span>点击任务标题可编辑</span></div></div>'
+    : '<div class="empty-panel"><svg class="icon" style="width:22px;height:22px"><use href="#i-list-checks"/></svg><span>' + (ts.length ? '没有符合筛选条件的任务。' : '还没有任务，点击右上角“新建任务”开始拆解。') + '</span></div>';
+
+  return '<button class="link-btn back-link" type="button" data-href="#/projects"><svg class="icon" style="width:13px;height:13px"><use href="#i-arrow-left"/></svg>项目列表</button>' +
+    '<div class="page-head">' +
+      '<div class="page-title"><h1>' + esc(p.name) + '</h1>' + statusBadge(p.status) + '</div>' +
+      '<div class="actions"><button class="btn" type="button" data-act="edit-project" data-id="' + p.id + '"><svg class="icon" style="width:14px;height:14px"><use href="#i-pencil"/></svg>编辑</button><button class="btn btn-primary" type="button" data-act="new-task" data-id="' + p.id + '"><svg class="icon" style="width:14px;height:14px"><use href="#i-plus"/></svg>新建任务</button></div>' +
+    '</div>' +
+    notice +
+    '<div class="sgroup"><h2 class="sgroup-title">项目信息</h2><div class="sgroup-list">' +
+      '<div class="srow"><div class="srow-head"><div class="srow-text"><span class="srow-title">客户</span></div><div class="srow-ctrl"><span class="srow-value">' + esc(p.client || '—') + '</span></div></div></div>' +
+      '<div class="srow"><div class="srow-head"><div class="srow-text"><span class="srow-title">负责人</span></div><div class="srow-ctrl"><span class="srow-value">' + esc(p.owner || '—') + '</span></div></div></div>' +
+      '<div class="srow"><div class="srow-head"><div class="srow-text"><span class="srow-title">当前阶段</span></div><div class="srow-ctrl"><span class="srow-value">' + esc(p.phase || '—') + '</span></div></div></div>' +
+      '<div class="srow"><div class="srow-head"><div class="srow-text"><span class="srow-title">计划周期</span><span class="srow-desc">' + periodNote + '</span></div><div class="srow-ctrl"><span class="srow-value">' + esc(p.start || '—') + ' 至 ' + esc(p.due || '—') + '</span></div></div></div>' +
+      '<div class="srow"><div class="srow-head"><div class="srow-text"><span class="srow-title">任务进度</span><span class="srow-desc">按已完成任务数自动计算</span></div><div class="srow-ctrl"><span class="progress-cell"><span class="progress"><span class="progress-fill ' + (p.status === 'risk' ? 'warn' : '') + '" style="transform:scaleX(' + prog.pct.toFixed(3) + ')"></span></span><span class="tnum">' + prog.done + '/' + prog.total + ' · ' + Math.round(prog.pct * 100) + '%</span></span></div></div></div>' +
+      (p.desc ? '<div class="srow"><div class="srow-text"><span class="srow-title">说明</span><span class="srow-desc">' + esc(p.desc) + '</span></div></div>' : '') +
+    '</div></div>' +
+    '<div class="section"><div class="section-title">里程碑 <span class="section-count">' + ms.length + '</span></div>' + msHTML + '</div>' +
+    '<div class="section">' +
+      '<div class="section-title">任务 <span class="section-count">' + dt.length + '</span></div>' +
+      '<div class="table-toolbar">' +
+        '<label class="search-box"><svg class="icon" style="width:14px;height:14px"><use href="#i-search"/></svg><input id="detailTaskSearch" data-search="detailTaskQuery" type="search" value="' + esc(ui.detailTaskQuery) + '" placeholder="筛选任务标题或负责人"></label>' +
+        segHTML('detailTaskStatus', ui.detailTaskStatus, segVals) +
+      '</div>' + tasksHTML +
+    '</div>';
+}
+
+/* ====================== 视图：全部任务 ====================== */
+function viewTasks(){
+  if (ui.taskProject !== 'all' && !projById(ui.taskProject)) ui.taskProject = 'all';
+  const q = ui.taskQuery.trim().toLowerCase();
+  let list = data.tasks.filter(t => (ui.taskProject === 'all' || t.projectId === ui.taskProject) && (ui.taskStatus === 'all' || t.status === ui.taskStatus));
+  if (q) list = list.filter(t => (t.title + ' ' + (t.owner || '') + ' ' + projName(t.projectId)).toLowerCase().indexOf(q) >= 0);
+  list = list.slice().sort((a, b) => (TASK_ORDER[a.status] - TASK_ORDER[b.status]) || String(a.due || '9999-12-31').localeCompare(String(b.due || '9999-12-31')));
+  const done = data.tasks.filter(t => t.status === 'done').length;
+  const blocked = data.tasks.filter(t => t.status === 'blocked').length;
+  const projLabel = ui.taskProject === 'all' ? '全部项目' : projName(ui.taskProject);
+  const segVals = [['all', '全部'], ['todo', '待办'], ['doing', '进行中'], ['blocked', '阻塞'], ['done', '已完成']];
+  const body = list.length
+    ? '<div class="table-wrap"><div class="table-scroll"><table class="table">' +
+        '<thead><tr><th>任务</th><th>负责人</th><th>状态</th><th>优先级</th><th>截止</th><th class="actions-cell">操作</th></tr></thead>' +
+        '<tbody>' + taskRowsHTML(list, { showProject: true }) + '</tbody></table></div>' +
+        '<div class="table-foot"><span>共 ' + list.length + ' 条 · 全部 ' + data.tasks.length + ' 条，已完成 ' + done + ' 条，阻塞 ' + blocked + ' 条</span><span>按状态与截止日期排序</span></div></div>'
+    : '<div class="empty-panel"><svg class="icon" style="width:22px;height:22px"><use href="#i-list-checks"/></svg><span>' + (data.tasks.length ? '没有符合条件的任务。调整筛选条件，或新建一条任务。' : '还没有任务，点击“新建任务”开始。') + '</span></div>';
+  return '<div class="page-head"><div class="page-title"><h1>任务</h1></div><div class="actions"><button class="btn btn-primary" type="button" data-act="new-task"><svg class="icon" style="width:14px;height:14px"><use href="#i-plus"/></svg>新建任务</button></div></div>' +
+    '<div class="section">' +
+      '<div class="table-toolbar">' +
+        '<label class="search-box"><svg class="icon" style="width:14px;height:14px"><use href="#i-search"/></svg><input id="taskSearch" data-search="taskQuery" type="search" value="' + esc(ui.taskQuery) + '" placeholder="筛选任务、负责人或项目"></label>' +
+        '<div class="hstack">' +
+          '<button class="popup-btn filter-btn" type="button" data-menu-trigger="projectFilter" aria-haspopup="menu"><span class="popup-value">' + esc(projLabel) + '</span><svg class="icon popup-chevron" style="width:13px;height:13px"><use href="#i-chevron-down"/></svg></button>' +
+          segHTML('taskStatus', ui.taskStatus, segVals) +
+        '</div>' +
+      '</div>' + body +
+    '</div>';
+}
+
+/* ====================== 视图：排期（甘特） ====================== */
+function viewTimeline(){
+  const scope = ui.timelineScope;
+  const projs = sortedProjects().filter(p => scope === 'all' || p.status !== 'done');
+  const groups = projs.map(p => ({
+    p: p,
+    ts: projectTasks(p.id).filter(t => t.start && t.due).sort((a, b) => a.start.localeCompare(b.start) || a.due.localeCompare(b.due))
+  })).filter(g => g.ts.length);
+  const head = '<div class="page-head"><div class="page-title"><h1>排期</h1></div></div>';
+  if (!groups.length) return head + '<div class="empty-panel"><svg class="icon" style="width:22px;height:22px"><use href="#i-calendar"/></svg><span>当前范围内没有带起止日期的任务。在任务里填写开始与截止日期后会出现在这里。</span></div>';
+  let minS = null, maxE = null;
+  groups.forEach(g => {
+    g.ts.forEach(t => { if (!minS || t.start < minS) minS = t.start; if (!maxE || t.due > maxE) maxE = t.due; });
+    if (g.p.start && (!minS || g.p.start < minS)) minS = g.p.start;
+    if (g.p.due && (!maxE || g.p.due > maxE)) maxE = g.p.due;
+  });
+  const rangeStart = mondayOf(minS), rangeEnd = sundayOf(maxE);
+  const totalDays = diffDays(rangeStart, rangeEnd) + 1;
+  const weeks = Math.ceil(totalDays / 7);
+  const pct = d => (diffDays(rangeStart, d) / totalDays) * 100;
+  const spanStyle = (s, e) => {
+    const l = Math.max(0, Math.min(100, pct(s)));
+    const r = Math.max(0, Math.min(100, pct(addDays(e, 1))));
+    const w = Math.max(0.8, r - l);
+    return 'left:' + l.toFixed(3) + '%;width:' + w.toFixed(3) + '%';
+  };
+  const todayFrac = (TODAY >= rangeStart && TODAY <= rangeEnd) ? diffDays(rangeStart, TODAY) / totalDays : null;
+  let ticks = '';
+  for (let i = 0; i < weeks; i++) ticks += '<div class="gantt-tick" style="left:' + (i / weeks * 100).toFixed(3) + '%">' + fmtMD(addDays(rangeStart, i * 7)) + '</div>';
+  let rows = '';
+  groups.forEach(g => {
+    const projBar = (g.p.start && g.p.due) ? '<div class="gantt-proj-bar" style="' + spanStyle(g.p.start, g.p.due) + '" title="' + esc(g.p.name) + ' 计划 ' + g.p.start + ' 至 ' + g.p.due + '"></div>' : '';
+    rows += '<div class="gantt-group"><div class="gantt-namecol" title="' + esc(g.p.name) + '">' + esc(g.p.name) + '</div><div class="gantt-track">' + projBar + '</div></div>';
+    g.ts.forEach(t => {
+      rows += '<div class="gantt-row"><div class="gantt-namecol gantt-task-name" title="' + esc(t.title) + '">' + esc(t.title) + '</div><div class="gantt-track"><div class="gantt-bar is-' + t.status + '" style="' + spanStyle(t.start, t.due) + '" title="' + esc(t.title) + ' · ' + t.start + ' 至 ' + t.due + ' · ' + TASK[t.status].label + '"></div></div></div>';
+    });
+  });
+  const todayHeader = todayFrac != null ? '<div class="gantt-today" style="left:' + (todayFrac * 100).toFixed(3) + '%"></div>' : '';
+  const todayBody = todayFrac != null ? '<div class="gantt-today" style="left:calc(220px + (100% - 220px) * ' + todayFrac.toFixed(4) + ')"></div>' : '';
+  return head +
+    '<div class="section">' +
+      '<div class="tl-tools">' +
+        segHTML('timelineScope', scope, [['active', '未完成项目'], ['all', '全部项目']]) +
+        '<span class="gantt-legend">' + rangeStart + ' 至 ' + rangeEnd + ' · 共 ' + weeks + ' 周 · ' + groups.length + ' 个项目</span>' +
+      '</div>' +
+      '<div class="table-wrap"><div class="table-scroll"><div class="gantt">' +
+        '<div class="gantt-head"><div class="gantt-namecol">项目 / 任务</div><div class="gantt-track gantt-head-track">' + ticks + todayHeader + '</div></div>' +
+        '<div class="gantt-body">' + rows + todayBody + '</div>' +
+      '</div></div></div>' +
+      '<p class="sgroup-note" style="margin:0 4px">条带按任务起止日期绘制：蓝色为进行中，红色为阻塞，灰色为待办，浅绿为已完成；项目行的灰色细条是该项目的计划周期，竖线标记今天。</p>' +
+    '</div>';
+}
+
+/* ====================== 视图：设置 ====================== */
+function viewSettings(){
+  const collapsed = localStorage.getItem(COLLAPSE_KEY) === '1';
+  return '<div class="page-head"><div class="page-title"><h1>设置</h1></div></div>' +
+    '<div class="sgroup"><h2 class="sgroup-title">外观</h2><div class="sgroup-list">' +
+      '<div class="srow"><div class="srow-head"><div class="srow-text"><span class="srow-title">主题</span><span class="srow-desc">浅色、深色或跟随系统；标题栏右侧按钮可快速切换。</span></div><div class="srow-ctrl">' +
+        segHTML('theme', themeMode, [['light', '浅色'], ['dark', '深色'], ['system', '跟随系统']]) +
+      '</div></div></div>' +
+      '<div class="srow"><div class="srow-head"><div class="srow-text"><span class="srow-title">显示侧栏</span><span class="srow-desc">关闭后隐藏左侧导航与项目列表，主区域保持全宽。</span></div><div class="srow-ctrl"><label class="switch"><input type="checkbox" data-switch="sidebar" aria-label="显示侧栏"' + (collapsed ? '' : ' checked') + '><span class="slider"></span></label></div></div></div>' +
+    '</div></div>' +
+    '<div class="sgroup"><h2 class="sgroup-title">数据</h2><div class="sgroup-list">' +
+      '<div class="srow"><div class="srow-head"><div class="srow-text"><span class="srow-title">导出为 JSON</span><span class="srow-desc">下载全部项目（' + data.projects.length + ' 个）、任务（' + data.tasks.length + ' 条）与里程碑（' + data.milestones.length + ' 个），可用于备份或迁移。</span></div><div class="srow-ctrl"><button class="btn" type="button" data-act="export-data"><svg class="icon" style="width:14px;height:14px"><use href="#i-download"/></svg>导出</button></div></div></div>' +
+      '<div class="srow"><div class="srow-head"><div class="srow-text"><span class="srow-title">从 JSON 导入</span><span class="srow-desc">读取之前导出的文件并覆盖当前全部数据。</span></div><div class="srow-ctrl"><button class="btn" type="button" data-act="pick-import"><svg class="icon" style="width:14px;height:14px"><use href="#i-upload"/></svg>选择文件…</button></div></div></div>' +
+      '<div class="srow"><div class="srow-head"><div class="srow-text"><span class="srow-title">恢复示例数据</span><span class="srow-desc">清除本机修改，恢复为内置示例项目与任务。</span></div><div class="srow-ctrl"><button class="btn btn-danger-outline" type="button" data-act="reset-data">恢复…</button></div></div></div>' +
+    '</div>' +
+    '<p class="sgroup-note">所有数据只保存在当前浏览器的 localStorage 中，不会上传。清理浏览器站点数据会一并清除。</p></div>' +
+    '<div class="sgroup"><h2 class="sgroup-title">关于</h2><div class="sgroup-list">' +
+      '<div class="srow"><div class="srow-head"><div class="srow-text"><span class="srow-title">项目台</span><span class="srow-desc">本地项目管理工具 · 版本 1.0</span></div><div class="srow-ctrl"><span class="srow-value">单文件网页</span></div></div></div>' +
+      '<div class="srow"><div class="srow-head"><div class="srow-text"><span class="srow-title">界面规范</span><span class="srow-desc">Reims UI Kit（源自 Nwflower/Reims-Go · Apache-2.0）：单一系统蓝、4px 栅格、浅 / 深双主题。</span></div><div class="srow-ctrl"><span class="srow-value">reims-ui-kit</span></div></div></div>' +
+    '</div></div>' +
+    '<input type="file" id="importFile" accept=".json,application/json" class="settings-file" aria-hidden="true" tabindex="-1">';
+}
+
+/* ====================== 主题与侧栏 ====================== */
+const mq = window.matchMedia('(prefers-color-scheme: dark)');
+let themeMode = 'light';
+try { themeMode = localStorage.getItem(THEME_KEY) || 'light'; } catch (e) {}
+const qTheme = new URLSearchParams(location.search).get('theme');
+let themeFromParam = false;
+if (qTheme && ['light', 'dark', 'system'].indexOf(qTheme) >= 0) { themeMode = qTheme; themeFromParam = true; }
+
+function applyTheme(mode, persist){
+  themeMode = mode;
+  if (persist !== false) { try { localStorage.setItem(THEME_KEY, mode); } catch (e) {} }
+  const resolved = mode === 'system' ? (mq.matches ? 'dark' : 'light') : mode;
+  root.dataset.theme = resolved;
+  const ic = document.getElementById('themeIcon');
+  if (ic) ic.setAttribute('href', resolved === 'dark' ? '#i-sun' : '#i-moon');
+  const seg = document.querySelector('.seg[data-seg="theme"]');
+  if (seg) { seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.val === mode))); moveThumb(seg); }
+}
+function toggleTheme(){ applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'); }
+mq.addEventListener('change', function(){ if (themeMode === 'system') applyTheme('system'); });
+
+const mobileMq = window.matchMedia('(max-width: 768px)');
+let sidebarOpenMobile = false;
+function syncSidebar(){
+  const ws = document.getElementById('workspace');
+  const bd = document.getElementById('sidebarBackdrop');
+  if (mobileMq.matches) {
+    ws.classList.toggle('sidebar-hidden', !sidebarOpenMobile);
+    bd.hidden = !sidebarOpenMobile;
+  } else {
+    ws.classList.toggle('sidebar-hidden', localStorage.getItem(COLLAPSE_KEY) === '1');
+    bd.hidden = true;
+  }
+}
+function toggleSidebar(){
+  if (mobileMq.matches) { sidebarOpenMobile = !sidebarOpenMobile; syncSidebar(); return; }
+  const hidden = document.getElementById('workspace').classList.contains('sidebar-hidden');
+  try { localStorage.setItem(COLLAPSE_KEY, hidden ? '0' : '1'); } catch (e) {}
+  syncSidebar();
+  if (ui.view === 'settings') render();
+}
+let lastMobile = mobileMq.matches;
+window.addEventListener('resize', function(){
+  if (mobileMq.matches !== lastMobile) {
+    lastMobile = mobileMq.matches;
+    sidebarOpenMobile = false;
+    syncSidebar();
+  }
+  document.querySelectorAll('.seg').forEach(moveThumb);
+});
+
+/* ====================== 分段控件滑块 ====================== */
+function moveThumb(seg){
+  const thumb = seg.querySelector('.seg-thumb');
+  const active = seg.querySelector('button[aria-checked="true"]');
+  if (!thumb || !active) return;
+  const s = seg.getBoundingClientRect();
+  const a = active.getBoundingClientRect();
+  if (!a.width) return;
+  thumb.style.width = a.width + 'px';
+  thumb.style.transform = 'translateX(' + (a.left - s.left - 2) + 'px)';
+}
+
+/* ====================== 渲染入口 ====================== */
+function parseHash(){
+  const h = location.hash.replace(/^#\/?/, '');
+  const parts = h.split('/');
+  const seg = parts[0];
+  if (seg === 'project' && parts[1]) return { view: 'project', projectId: decodeURIComponent(parts.slice(1).join('/')) };
+  if (['projects', 'tasks', 'timeline', 'settings'].indexOf(seg) >= 0) return { view: seg, projectId: null };
+  return { view: 'projects', projectId: null };
+}
+
+function renderSidebar(){
+  const openTasks = data.tasks.filter(t => t.status !== 'done').length;
+  document.getElementById('sideProjectCount').textContent = data.projects.length;
+  document.getElementById('sideTaskCount').textContent = openTasks;
+  document.querySelectorAll('.sidebar [data-view]').forEach(function(b){
+    const v = b.dataset.view;
+    const active = (v === ui.view) || (v === 'projects' && ui.view === 'project');
+    if (active) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
+  const host = document.getElementById('sideProjects');
+  const ps = sortedProjects();
+  host.innerHTML = ps.map(function(p){
+    const cur = (ui.view === 'project' && ui.projectId === p.id) ? ' aria-current="page"' : '';
+    return '<button class="nav-item" type="button" data-href="#/project/' + encodeURIComponent(p.id) + '" title="' + esc(p.name) + '"' + cur + '>' +
+      '<span class="nav-icon-slot"><span class="status ' + STATUS[p.status].shape + '"></span></span>' +
+      '<span class="nav-label">' + esc(p.name) + '</span></button>';
+  }).join('') || '<div class="nav-empty">还没有项目</div>';
+}
+
+function renderStatusbar(){
+  const total = data.tasks.length;
+  const done = data.tasks.filter(t => t.status === 'done').length;
+  const activeProj = data.projects.filter(p => p.status === 'active').length;
+  const riskProj = data.projects.filter(p => p.status === 'risk').length;
+  const overdue = data.tasks.filter(isOverdueTask).length;
+  const pct = total ? (done / total).toFixed(3) : 0;
+  document.getElementById('statusMetrics').innerHTML =
+    '<span class="status-metric"><span class="status-label">项目</span><span class="status-value">' + data.projects.length + ' 个 · 进行中 ' + activeProj + (riskProj ? ' · 风险 ' + riskProj : '') + '</span></span>' +
+    '<span class="status-metric"><span class="status-label">任务</span><span class="status-value">' + done + '/' + total + ' 已完成</span><span class="status-mini-bar"><span class="status-mini-fill" style="transform:scaleX(' + pct + ')"></span></span></span>' +
+    (overdue
+      ? '<span class="status-metric warn"><span class="status-label">逾期</span><span class="status-value">' + overdue + ' 条</span></span>'
+      : '<span class="status-metric"><span class="status-label">逾期</span><span class="status-value">无</span></span>');
+}
+
+function render(){
+  const ae = document.activeElement;
+  let keep = null;
+  if (ae && ae.id && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA')) {
+    try { keep = { id: ae.id, start: ae.selectionStart, end: ae.selectionEnd }; } catch (e) {}
+  }
+  renderSidebar();
+  renderStatusbar();
+  const page = document.getElementById('page');
+  page.className = 'page' + (ui.view === 'settings' ? '' : ' page-wide');
+  if (ui.view === 'projects') page.innerHTML = viewProjects();
+  else if (ui.view === 'project') page.innerHTML = viewProject();
+  else if (ui.view === 'tasks') page.innerHTML = viewTasks();
+  else if (ui.view === 'timeline') page.innerHTML = viewTimeline();
+  else page.innerHTML = viewSettings();
+  if (keep) {
+    const el = document.getElementById(keep.id);
+    if (el) {
+      try {
+        el.focus({ preventScroll: true });
+        if (typeof keep.start === 'number' && el.setSelectionRange) el.setSelectionRange(keep.start, keep.end);
+      } catch (e) {}
+    }
+  }
+  requestAnimationFrame(function(){ document.querySelectorAll('.seg').forEach(moveThumb); });
+}
+
+/* ====================== Toast ====================== */
+function toast(title, desc, kind){
+  kind = kind || 'ok';
+  const vp = document.getElementById('toastViewport');
+  const el = document.createElement('div');
+  el.className = 'toast ' + kind + ' is-open';
+  el.setAttribute('role', kind === 'error' ? 'alert' : 'status');
+  el.innerHTML = '<div class="toast-main-row"><svg class="icon" style="width:16px;height:16px"><use href="#i-' + (kind === 'ok' ? 'check-circle' : 'alert') + '"/></svg><div class="toast-text"><div class="toast-title-row"><span class="toast-title">' + esc(title) + '</span></div>' + (desc ? '<span class="toast-desc">' + esc(desc) + '</span>' : '') + '</div></div>';
+  vp.appendChild(el);
+  setTimeout(function(){
+    el.setAttribute('data-state', 'closed');
+    setTimeout(function(){ el.remove(); }, 200);
+  }, 3200);
+}
+
+/* ====================== 对话框 ====================== */
+const dialogRoot = document.getElementById('dialogRoot');
+let pendingConfirm = null;
+
+function openDialog(html){
+  dialogRoot.innerHTML = '<div class="overlay" data-act="close-dialog"></div>' + html;
+}
+function closeDialog(){
+  dialogRoot.innerHTML = '';
+  pendingConfirm = null;
+}
+
+function openConfirm(opts){
+  pendingConfirm = opts.onOk;
+  openDialog('<div class="dialog sm" role="alertdialog" aria-modal="true" aria-labelledby="cfTitle">' +
+    '<div class="dialog-head"><div><div class="dialog-title" id="cfTitle">' + esc(opts.title) + '</div><div class="dialog-desc">' + esc(opts.desc) + '</div></div><button class="icon-btn sm" type="button" data-act="close-dialog" aria-label="关闭"><svg class="icon"><use href="#i-x"/></svg></button></div>' +
+    '<div class="dialog-foot"><button class="btn" type="button" data-act="close-dialog" id="confirmCancel">取消</button><button class="btn btn-danger" type="button" id="confirmOk">' + esc(opts.confirm) + '</button></div>' +
+  '</div>');
+  const ok = document.getElementById('confirmOk');
+  ok.addEventListener('click', function(){
+    const fn = pendingConfirm;
+    closeDialog();
+    if (fn) fn();
+  });
+  document.getElementById('confirmCancel').focus();
+}
+
+function openProjectDialog(id){
+  const p = id ? projById(id) : null;
+  if (id && !p) return;
+  const v = function(k, d){ return esc(p ? (p[k] == null ? '' : p[k]) : (d || '')); };
+  const curStatus = p ? p.status : 'active';
+  openDialog('<div class="dialog form-md" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">' +
+    '<form class="dialog-content" id="projectForm" data-id="' + (p ? p.id : '') + '" novalidate>' +
+      '<div class="dialog-head"><div><div class="dialog-title" id="dlgTitle">' + (p ? '编辑项目' : '新建项目') + '</div><div class="dialog-desc">' + (p ? '修改项目基本信息，不影响已有任务与里程碑。' : '填写项目基本信息，创建后可以继续添加任务与里程碑。') + '</div></div><button class="icon-btn sm" type="button" data-act="close-dialog" aria-label="关闭"><svg class="icon"><use href="#i-x"/></svg></button></div>' +
+      '<div class="dialog-body"><div class="form-grid">' +
+        '<div class="field span-2"><label class="field-label" for="pfName">项目名称</label><input class="input" id="pfName" name="name" type="text" value="' + v('name') + '" placeholder="例如：泰安预涂膜 · MES 一期实施" maxlength="60" autocomplete="off"><span class="hint error" id="pfNameErr" hidden>请输入项目名称</span></div>' +
+        '<div class="field"><label class="field-label" for="pfClient">客户</label><input class="input" id="pfClient" name="client" type="text" value="' + v('client') + '" placeholder="客户或所属单位" maxlength="40"></div>' +
+        '<div class="field"><label class="field-label" for="pfOwner">负责人</label><input class="input" id="pfOwner" name="owner" type="text" value="' + v('owner') + '" placeholder="姓名" maxlength="20"></div>' +
+        '<div class="field"><label class="field-label" for="pfStatus">状态</label><select class="select" id="pfStatus" name="status">' + Object.keys(STATUS).map(function(k){ return '<option value="' + k + '"' + (curStatus === k ? ' selected' : '') + '>' + STATUS[k].label + '</option>'; }).join('') + '</select></div>' +
+        '<div class="field"><label class="field-label" for="pfPhase">当前阶段</label><input class="input" id="pfPhase" name="phase" type="text" value="' + v('phase') + '" placeholder="需求调研 / 开发联调 / 上线验收" maxlength="30"></div>' +
+        '<div class="field"><label class="field-label" for="pfStart">开始日期</label><input class="input" id="pfStart" name="start" type="date" value="' + v('start') + '"></div>' +
+        '<div class="field"><label class="field-label" for="pfDue">计划完成</label><input class="input" id="pfDue" name="due" type="date" value="' + v('due') + '"><span class="hint error" id="pfDateErr" hidden>计划完成不能早于开始日期</span></div>' +
+        '<div class="field span-2"><label class="field-label" for="pfDesc">说明</label><textarea class="textarea" id="pfDesc" name="desc" rows="3" placeholder="范围、交付物或关键约束（可选）">' + v('desc') + '</textarea></div>' +
+      '</div></div>' +
+      '<div class="dialog-foot"><button class="btn" type="button" data-act="close-dialog">取消</button><button class="btn btn-primary" type="submit">' + (p ? '保存修改' : '创建项目') + '</button></div>' +
+    '</form>' +
+  '</div>');
+  const nameEl = document.getElementById('pfName');
+  nameEl.focus();
+  nameEl.select();
+}
+
+function submitProjectForm(form){
+  const f = new FormData(form);
+  const name = String(f.get('name') || '').trim();
+  const start = String(f.get('start') || ''), due = String(f.get('due') || '');
+  const nameErr = document.getElementById('pfNameErr'), dateErr = document.getElementById('pfDateErr');
+  if (!name) { nameErr.hidden = false; document.getElementById('pfName').focus(); return; }
+  nameErr.hidden = true;
+  if (start && due && start > due) { dateErr.hidden = false; document.getElementById('pfDue').focus(); return; }
+  dateErr.hidden = true;
+  const rec = { name: name, client: String(f.get('client') || '').trim(), owner: String(f.get('owner') || '').trim(), status: STATUS[f.get('status')] ? f.get('status') : 'active', phase: String(f.get('phase') || '').trim(), start: start, due: due, desc: String(f.get('desc') || '').trim() };
+  const id = form.dataset.id;
+  if (id) {
+    const p = projById(id);
+    if (p) Object.assign(p, rec);
+    saveData(); closeDialog(); render();
+    toast('项目已保存', name);
+  } else {
+    const np = Object.assign({ id: uid('p') }, rec);
+    data.projects.push(np);
+    saveData(); closeDialog(); render();
+    toast('已创建项目', name + ' · ' + STATUS[np.status].label);
+  }
+}
+
+function openTaskDialog(id, presetProjectId){
+  const t = id ? data.tasks.find(x => x.id === id) : null;
+  if (id && !t) return;
+  const projects = sortedProjects();
+  if (!projects.length) { toast('需要先创建项目', '任务必须归属于一个项目', 'warning'); return; }
+  const pid = t ? t.projectId : (presetProjectId || projects[0].id);
+  const cur = t || { title: '', owner: '', status: 'todo', prio: '中', start: '', due: '' };
+  const pOptions = projects.map(function(p){ return '<option value="' + p.id + '"' + (pid === p.id ? ' selected' : '') + '>' + esc(p.name) + '</option>'; }).join('');
+  const opts = function(map, curVal){ return Object.keys(map).map(function(k){ return '<option value="' + k + '"' + (curVal === k ? ' selected' : '') + '>' + (map[k].label || map[k]) + '</option>'; }).join(''); };
+  openDialog('<div class="dialog form-md" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">' +
+    '<form class="dialog-content" id="taskForm" data-id="' + (t ? t.id : '') + '" novalidate>' +
+      '<div class="dialog-head"><div><div class="dialog-title" id="dlgTitle">' + (t ? '编辑任务' : '新建任务') + '</div><div class="dialog-desc">' + (t ? '调整任务的归属、状态、优先级或日期。' : '任务归属到具体项目，开始与截止日期会显示在排期里。') + '</div></div><button class="icon-btn sm" type="button" data-act="close-dialog" aria-label="关闭"><svg class="icon"><use href="#i-x"/></svg></button></div>' +
+      '<div class="dialog-body"><div class="form-grid">' +
+        '<div class="field span-2"><label class="field-label" for="tfTitle">任务标题</label><input class="input" id="tfTitle" name="title" type="text" value="' + esc(cur.title) + '" placeholder="例如：领料数量校验联调" maxlength="80" autocomplete="off"><span class="hint error" id="tfTitleErr" hidden>请输入任务标题</span></div>' +
+        '<div class="field"><label class="field-label" for="tfProject">所属项目</label><select class="select" id="tfProject" name="projectId">' + pOptions + '</select></div>' +
+        '<div class="field"><label class="field-label" for="tfOwner">负责人</label><input class="input" id="tfOwner" name="owner" type="text" value="' + esc(cur.owner) + '" placeholder="姓名" maxlength="20"></div>' +
+        '<div class="field"><label class="field-label" for="tfStatus">状态</label><select class="select" id="tfStatus" name="status">' + opts(TASK, cur.status) + '</select></div>' +
+        '<div class="field"><label class="field-label" for="tfPrio">优先级</label><select class="select" id="tfPrio" name="prio">' + ['高', '中', '低'].map(function(x){ return '<option value="' + x + '"' + (cur.prio === x ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select></div>' +
+        '<div class="field"><label class="field-label" for="tfStart">开始日期</label><input class="input" id="tfStart" name="start" type="date" value="' + esc(cur.start || '') + '"></div>' +
+        '<div class="field"><label class="field-label" for="tfDue">截止日期</label><input class="input" id="tfDue" name="due" type="date" value="' + esc(cur.due || '') + '"><span class="hint error" id="tfDateErr" hidden>截止日期不能早于开始日期</span></div>' +
+      '</div></div>' +
+      '<div class="dialog-foot"><button class="btn" type="button" data-act="close-dialog">取消</button><button class="btn btn-primary" type="submit">' + (t ? '保存修改' : '创建任务') + '</button></div>' +
+    '</form>' +
+  '</div>');
+  const titleEl = document.getElementById('tfTitle');
+  titleEl.focus();
+  titleEl.select();
+}
+
+function submitTaskForm(form){
+  const f = new FormData(form);
+  const title = String(f.get('title') || '').trim();
+  const projectId = String(f.get('projectId') || '');
+  const start = String(f.get('start') || ''), due = String(f.get('due') || '');
+  const titleErr = document.getElementById('tfTitleErr'), dateErr = document.getElementById('tfDateErr');
+  if (!title) { titleErr.hidden = false; document.getElementById('tfTitle').focus(); return; }
+  titleErr.hidden = true;
+  if (!projById(projectId)) { toast('请选择所属项目', '', 'error'); document.getElementById('tfProject').focus(); return; }
+  if (start && due && start > due) { dateErr.hidden = false; document.getElementById('tfDue').focus(); return; }
+  dateErr.hidden = true;
+  const rec = { projectId: projectId, title: title, owner: String(f.get('owner') || '').trim(), status: TASK[f.get('status')] ? f.get('status') : 'todo', prio: ['高', '中', '低'].indexOf(f.get('prio')) >= 0 ? f.get('prio') : '中', start: start, due: due };
+  const id = form.dataset.id;
+  if (id) {
+    const t = data.tasks.find(x => x.id === id);
+    if (t) Object.assign(t, rec);
+    saveData(); closeDialog(); render();
+    toast('任务已保存', title);
+  } else {
+    data.tasks.push(Object.assign({ id: uid('t') }, rec));
+    saveData(); closeDialog(); render();
+    toast('已新建任务', title + ' · ' + projName(projectId));
+  }
+}
+
+function askDeleteTask(id){
+  const t = data.tasks.find(x => x.id === id);
+  if (!t) return;
+  openConfirm({
+    title: '删除这条任务？', desc: '“' + t.title + '” 会从项目与排期中移除，无法恢复。', confirm: '删除任务',
+    onOk: function(){ data.tasks = data.tasks.filter(x => x.id !== id); saveData(); render(); toast('已删除任务', t.title); }
+  });
+}
+function askDeleteProject(id){
+  const p = projById(id);
+  if (!p) return;
+  const n = projectTasks(id).length, mn = data.milestones.filter(m => m.projectId === id).length;
+  openConfirm({
+    title: '删除这个项目？', desc: '“' + p.name + '” 及其 ' + n + ' 条任务、' + mn + ' 个里程碑会一并删除，无法恢复。', confirm: '删除项目',
+    onOk: function(){
+      data.projects = data.projects.filter(x => x.id !== id);
+      data.tasks = data.tasks.filter(x => x.projectId !== id);
+      data.milestones = data.milestones.filter(x => x.projectId !== id);
+      saveData();
+      if (ui.view === 'project' && ui.projectId === id) { location.hash = '#/projects'; if (location.hash === '#/projects') render(); }
+      else render();
+      toast('已删除项目', p.name);
+    }
+  });
+}
+function askReset(){
+  openConfirm({
+    title: '恢复示例数据？', desc: '当前的项目、任务与里程碑会被内置示例数据覆盖，无法撤销。建议先在设置里导出 JSON。', confirm: '恢复示例数据',
+    onOk: function(){ data = defaultData(); saveData(); render(); toast('已恢复示例数据', data.projects.length + ' 个项目 · ' + data.tasks.length + ' 条任务'); }
+  });
+}
+
+/* ====================== 数据导入 / 导出 ====================== */
+function exportData(){
+  const payload = { app: 'project-desk', version: 1, exportedAt: new Date().toISOString(), projects: data.projects, tasks: data.tasks, milestones: data.milestones };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'project-desk-' + TODAY + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  toast('已导出数据', 'project-desk-' + TODAY + '.json · ' + data.projects.length + ' 个项目 / ' + data.tasks.length + ' 条任务');
+}
+
+/* ====================== 浮层菜单 ====================== */
+const menu = document.getElementById('floatMenu');
+let menuAnchor = null;
+function openMenu(anchor, items){
+  if (menuAnchor && menuAnchor !== anchor) { menuAnchor.removeAttribute('data-state'); menuAnchor.setAttribute('aria-expanded', 'false'); }
+  menu.innerHTML = items.map(function(it){
+    return '<div class="menu-item is-check" role="menuitemradio" aria-checked="' + (!!it.checked) + '" data-menu-item data-act="' + it.act + '" data-id="' + (it.id || '') + '" data-val="' + esc(it.val || '') + '">' +
+      '<span class="menu-check">' + (it.checked ? '<svg class="icon" style="width:13px;height:13px"><use href="#i-check"/></svg>' : '') + '</span>' +
+      '<span class="menu-label">' + esc(it.label) + '</span></div>';
+  }).join('');
+  menu.hidden = false;
+  menu.setAttribute('data-state', 'open');
+  const r = anchor.getBoundingClientRect();
+  const mw = menu.offsetWidth, mh = menu.offsetHeight;
+  let left = Math.min(r.left, window.innerWidth - mw - 8); left = Math.max(8, left);
+  let top = r.bottom + 4;
+  if (top + mh > window.innerHeight - 8) top = Math.max(8, r.top - mh - 4);
+  menu.style.left = left + 'px'; menu.style.top = top + 'px';
+  menuAnchor = anchor;
+  anchor.setAttribute('data-state', 'open');
+  anchor.setAttribute('aria-expanded', 'true');
+}
+function closeMenu(){
+  if (menu.hidden) return;
+  menu.hidden = true; menu.removeAttribute('data-state'); menu.innerHTML = '';
+  if (menuAnchor) { menuAnchor.removeAttribute('data-state'); menuAnchor.setAttribute('aria-expanded', 'false'); menuAnchor = null; }
+}
+document.addEventListener('mousedown', function(e){
+  if (menu.hidden) return;
+  if (menu.contains(e.target) || e.target.closest('[data-menu-trigger]')) return;
+  closeMenu();
+});
+document.getElementById('scroll').addEventListener('scroll', closeMenu);
+
+/* ====================== 命令面板（Ctrl+K） ====================== */
+let cmdk = null;
+function openCmdk(){
+  closeMenu();
+  cmdk = { query: '', active: 0, items: [] };
+  dialogRoot.innerHTML = '<div class="overlay" data-act="close-dialog"></div>' +
+    '<div class="dialog cmdk-dialog" role="dialog" aria-modal="true" aria-label="搜索或跳转">' +
+      '<div class="cmdk-search-bar"><svg class="icon cmdk-search-ic" style="width:15px;height:15px"><use href="#i-search"/></svg><input class="cmdk-input" id="cmdkInput" type="text" placeholder="搜索项目、任务或操作" autocomplete="off" spellcheck="false"><kbd class="cmdk-kbd">Esc</kbd></div>' +
+      '<div class="cmdk-list" id="cmdkList"></div>' +
+    '</div>';
+  updateCmdkList();
+  document.getElementById('cmdkInput').focus();
+}
+function cmdkEntries(){
+  const q = cmdk.query.trim().toLowerCase();
+  const list = [];
+  function add(group, label, hint, icon, run){
+    if (!q || (label + ' ' + hint + ' ' + group).toLowerCase().indexOf(q) >= 0) list.push({ group: group, label: label, hint: hint, icon: icon, run: run });
+  }
+  add('视图', '项目', '项目列表', 'folder', function(){ location.hash = '#/projects'; });
+  add('视图', '任务', '全部任务', 'list-checks', function(){ location.hash = '#/tasks'; });
+  add('视图', '排期', '甘特图', 'calendar', function(){ location.hash = '#/timeline'; });
+  add('视图', '设置', '外观与数据', 'sliders', function(){ location.hash = '#/settings'; });
+  sortedProjects().forEach(function(p){
+    add('项目', p.name, STATUS[p.status].label + ' · ' + (p.phase || '—'), 'folder', function(){ location.hash = '#/project/' + encodeURIComponent(p.id); });
+  });
+  data.tasks.slice().sort(function(a, b){ return (TASK_ORDER[a.status] - TASK_ORDER[b.status]) || String(a.due || '9999').localeCompare(String(b.due || '9999')); }).forEach(function(t){
+    add('任务', t.title, projName(t.projectId) + ' · ' + TASK[t.status].label, 'list-checks', function(){ closeDialog(); openTaskDialog(t.id); });
+  });
+  add('操作', '新建项目', '', 'plus', function(){ closeDialog(); openProjectDialog(); });
+  add('操作', '新建任务', '', 'plus', function(){ closeDialog(); openTaskDialog(); });
+  add('操作', '导出全部数据', 'JSON', 'download', function(){ closeDialog(); exportData(); });
+  add('操作', '切换深浅色', '', 'moon', function(){ closeDialog(); toggleTheme(); });
+  return list;
+}
+function updateCmdkList(){
+  if (!cmdk) return;
+  const items = cmdkEntries();
+  cmdk.items = items;
+  if (cmdk.active >= items.length) cmdk.active = Math.max(0, items.length - 1);
+  const host = document.getElementById('cmdkList');
+  if (!host) return;
+  if (!items.length) { host.innerHTML = '<div class="cmdk-empty">没有匹配的项目、任务或操作</div>'; return; }
+  let html = '', cur = null;
+  items.forEach(function(it, i){
+    if (cur !== it.group) {
+      if (cur !== null) html += '</div>';
+      html += '<div class="cmdk-group' + (cur !== null ? ' has-sep' : '') + '"><div class="cmdk-group-title">' + esc(it.group) + '</div>';
+      cur = it.group;
+    }
+    html += '<div class="cmdk-row' + (i === cmdk.active ? ' is-active' : '') + '" data-cmdk-index="' + i + '">' +
+      '<span class="cmdk-row-left"><svg class="icon" style="width:15px;height:15px"><use href="#i-' + it.icon + '"/></svg><span class="cmdk-row-label">' + esc(it.label) + '</span></span>' +
+      '<span class="cmdk-row-hint">' + esc(it.hint) + '</span></div>';
+  });
+  if (cur !== null) html += '</div>';
+  host.innerHTML = html;
+}
+function runCmdkItem(idx){
+  if (!cmdk) return;
+  const it = cmdk.items[idx];
+  if (!it) return;
+  closeDialog();
+  it.run();
+}
+
+/* ====================== 事件：点击 ====================== */
+document.addEventListener('click', function(e){
+  // 1. 命令面板行
+  const cmdRow = e.target.closest('[data-cmdk-index]');
+  if (cmdRow && cmdk) { runCmdkItem(Number(cmdRow.dataset.cmdkIndex)); return; }
+  // 2. 浮层菜单项
+  const menuItem = e.target.closest('#floatMenu [data-menu-item]');
+  if (menuItem) { onMenuItem(menuItem); return; }
+  // 3. 分段控件
+  const segBtn = e.target.closest('.seg button[role="radio"]');
+  if (segBtn) { onSegClick(segBtn); return; }
+  // 4. 菜单触发器
+  const trig = e.target.closest('[data-menu-trigger]');
+  if (trig) { onMenuTrigger(trig); return; }
+  // 5. 导航（hash 跳转）
+  const nav = e.target.closest('[data-href]');
+  if (nav) {
+    closeMenu();
+    if (mobileMq.matches) { sidebarOpenMobile = false; syncSidebar(); }
+    const h = nav.getAttribute('data-href');
+    if (location.hash === h) { const r = parseHash(); ui.view = r.view; ui.projectId = r.projectId; render(); }
+    else location.hash = h;
+    return;
+  }
+  // 6. 普通操作
+  const actEl = e.target.closest('[data-act]');
+  if (actEl) { handleAct(actEl.dataset.act, actEl); return; }
+});
+
+document.getElementById('sidebarBackdrop').addEventListener('click', function(){ sidebarOpenMobile = false; syncSidebar(); });
+
+function onSegClick(btn){
+  const seg = btn.closest('.seg');
+  const key = seg.dataset.seg;
+  const val = btn.dataset.val;
+  if (key === 'theme') { applyTheme(val); return; }
+  seg.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-checked', String(b === btn)); });
+  moveThumb(seg);
+  if (key === 'projectStatus') ui.projectStatus = val;
+  else if (key === 'taskStatus') ui.taskStatus = val;
+  else if (key === 'detailTaskStatus') ui.detailTaskStatus = val;
+  else if (key === 'timelineScope') ui.timelineScope = val;
+  render();
+}
+
+function onMenuTrigger(anchor){
+  if (!menu.hidden && menuAnchor === anchor) { closeMenu(); return; }
+  const kind = anchor.dataset.menuTrigger;
+  if (kind === 'taskStatus') {
+    const t = data.tasks.find(x => x.id === anchor.dataset.id);
+    if (!t) return;
+    const order = ['todo', 'doing', 'blocked', 'done'];
+    openMenu(anchor, order.map(function(k){ return { act: 'set-task-status', id: t.id, val: k, label: TASK[k].label, checked: t.status === k }; }));
+  } else if (kind === 'projectFilter') {
+    const items = [{ act: 'set-task-project', val: 'all', label: '全部项目', checked: ui.taskProject === 'all' }];
+    sortedProjects().forEach(function(p){ items.push({ act: 'set-task-project', val: p.id, label: p.name, checked: ui.taskProject === p.id }); });
+    openMenu(anchor, items);
+  }
+}
+
+function onMenuItem(el){
+  const act = el.dataset.act, val = el.dataset.val, id = el.dataset.id;
+  closeMenu();
+  if (act === 'set-task-status') {
+    const t = data.tasks.find(x => x.id === id);
+    if (!t || !TASK[val]) return;
+    t.status = val; saveData(); render();
+    toast('任务状态已更新', t.title + ' → ' + TASK[val].label);
+  } else if (act === 'set-task-project') {
+    ui.taskProject = val; render();
+  }
+}
+
+function handleAct(act, el){
+  switch (act) {
+    case 'close-dialog': closeDialog(); break;
+    case 'toggle-sidebar': toggleSidebar(); break;
+    case 'toggle-theme': toggleTheme(); break;
+    case 'open-cmdk': openCmdk(); break;
+    case 'new-project': openProjectDialog(); break;
+    case 'edit-project': openProjectDialog(el.dataset.id); break;
+    case 'delete-project': askDeleteProject(el.dataset.id); break;
+    case 'open-project': location.hash = '#/project/' + encodeURIComponent(el.dataset.id); break;
+    case 'new-task': openTaskDialog(null, el.dataset.id || (ui.view === 'project' ? ui.projectId : null)); break;
+    case 'edit-task': openTaskDialog(el.dataset.id); break;
+    case 'delete-task': askDeleteTask(el.dataset.id); break;
+    case 'toggle-task': {
+      const t = data.tasks.find(x => x.id === el.dataset.id);
+      if (!t) break;
+      if (t.status === 'done') { t.status = 'todo'; toast('已恢复为待办', t.title); }
+      else { t.status = 'done'; toast('已标记完成', t.title); }
+      saveData(); render();
+      break;
+    }
+    case 'toggle-milestone': {
+      const m = data.milestones.find(x => x.id === el.dataset.id);
+      if (!m) break;
+      m.done = !m.done;
+      saveData(); render();
+      toast(m.done ? '里程碑已完成' : '里程碑已恢复为未完成', m.title);
+      break;
+    }
+    case 'filter-risk': ui.projectStatus = 'risk'; render(); break;
+    case 'filter-detail-blocked': ui.detailTaskStatus = 'blocked'; render(); break;
+    case 'export-data': exportData(); break;
+    case 'pick-import': { const inp = document.getElementById('importFile'); if (inp) inp.click(); break; }
+    case 'reset-data': askReset(); break;
+  }
+}
+
+/* ====================== 事件：输入 / 提交 / 变更 / 键盘 ====================== */
+document.addEventListener('input', function(e){
+  const t = e.target;
+  if (t.matches && t.matches('[data-search]')) {
+    ui[t.dataset.search] = t.value;
+    render();
+  } else if (t.id === 'cmdkInput' && cmdk) {
+    cmdk.query = t.value; cmdk.active = 0; updateCmdkList();
+  }
+});
+
+document.addEventListener('submit', function(e){
+  if (e.target.id === 'projectForm') { e.preventDefault(); submitProjectForm(e.target); }
+  else if (e.target.id === 'taskForm') { e.preventDefault(); submitTaskForm(e.target); }
+});
+
+document.addEventListener('change', function(e){
+  const t = e.target;
+  if (t.id === 'importFile') {
+    const file = t.files && t.files[0];
+    if (!file) return;
+    file.text().then(function(txt){
+      let obj = null;
+      try { obj = JSON.parse(txt); } catch (err) { toast('导入失败', '文件不是有效的 JSON', 'error'); return; }
+      if (!obj || !Array.isArray(obj.projects) || !Array.isArray(obj.tasks)) { toast('导入失败', '缺少 projects / tasks 字段', 'error'); return; }
+      data = {
+        projects: obj.projects.map(normalizeProject),
+        tasks: obj.tasks.map(normalizeTask),
+        milestones: (Array.isArray(obj.milestones) ? obj.milestones : []).map(normalizeMs)
+      };
+      ui.taskProject = 'all';
+      saveData(); render();
+      toast('已导入数据', data.projects.length + ' 个项目 · ' + data.tasks.length + ' 条任务');
+    }).catch(function(){ toast('导入失败', '读取文件时出错', 'error'); });
+    t.value = '';
+  } else if (t.matches && t.matches('[data-switch="sidebar"]')) {
+    try { localStorage.setItem(COLLAPSE_KEY, t.checked ? '0' : '1'); } catch (err) {}
+    if (!mobileMq.matches) syncSidebar();
+  }
+});
+
+document.addEventListener('keydown', function(e){
+  const cmdkInput = document.getElementById('cmdkInput');
+  if (cmdkInput) {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (cmdk && cmdk.items.length) {
+        const n = cmdk.items.length;
+        cmdk.active = (cmdk.active + (e.key === 'ArrowDown' ? 1 : -1) + n) % n;
+        updateCmdkList();
+        const row = document.querySelector('.cmdk-row.is-active');
+        if (row) row.scrollIntoView({ block: 'nearest' });
+      }
+      return;
+    }
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      if (cmdk) runCmdkItem(cmdk.active);
+      return;
+    }
+  }
+  if (e.key === 'Escape') {
+    if (dialogRoot.innerHTML) { closeDialog(); return; }
+    if (!menu.hidden) { closeMenu(); return; }
+    if (mobileMq.matches && sidebarOpenMobile) { sidebarOpenMobile = false; syncSidebar(); }
+    return;
+  }
+  if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) {
+    e.preventDefault();
+    if (!document.getElementById('cmdkInput')) openCmdk();
+  }
+});
+
+/* ====================== 路由与启动 ====================== */
+window.addEventListener('hashchange', function(){
+  const r = parseHash();
+  ui.view = r.view; ui.projectId = r.projectId;
+  if (ui.view === 'project') { ui.detailTaskStatus = 'all'; ui.detailTaskQuery = ''; }
+  closeMenu();
+  const sc = document.getElementById('scroll');
+  if (sc) sc.scrollTop = 0;
+  render();
+});
+
+function init(){
+  applyTheme(themeMode, !themeFromParam);
+  const r = parseHash();
+  ui.view = r.view; ui.projectId = r.projectId;
+  if (!location.hash) { try { history.replaceState(null, '', '#/projects'); } catch (e) {} }
+  sidebarOpenMobile = false;
+  syncSidebar();
+  render();
+}
+init();
+
+})();
+</script>
+</body>
+</html>
