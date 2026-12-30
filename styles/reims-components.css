@@ -1,7 +1,9 @@
 /* ==========================================================================
    Reims UI · Components（按钮 / 表单 / 列表 / 设置行 / 开关 / 分段控件 /
    徽标 / 提示条 / 对话框 / 菜单 / 气泡提示 / Toast / 表格）
-   来源：Reims-Go app-controls.css、app-panels.css、app-settings.css、app-dialogs.css
+   许可：Apache-2.0（见 LICENSE / NOTICE.md）；衍生素材，来自 Reims-Go
+   app-controls.css、app-panels.css、app-settings.css、app-dialogs.css
+   （Copyright 2026 Reims-Go contributors）
    末尾"数据表格"为本套件扩展（上游没有表格组件），沿用同一套 token。
    ========================================================================== */
 
@@ -31,12 +33,12 @@
 .btn-primary {
   background: var(--accent); border-color: transparent; color: var(--accent-text);
   font-weight: var(--fw-strong);
-  box-shadow: 0 1px 3px rgba(0, 122, 255, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--accent) 30%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 .btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: transparent; }
 .btn-danger {
-  background: var(--danger); border-color: transparent; color: #fff; font-weight: var(--fw-strong);
-  box-shadow: 0 1px 3px rgba(255, 59, 48, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  background: var(--danger); border-color: transparent; color: var(--accent-text); font-weight: var(--fw-strong);
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--danger) 28%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 .btn-danger:hover:not(:disabled) { filter: brightness(1.06); background: var(--danger); border-color: transparent; }
 .btn-ghost { background: transparent; border-color: transparent; color: var(--text-2); box-shadow: none; }
@@ -158,6 +160,8 @@ details.tech > summary:hover { color: var(--text); background: var(--surface-hov
 .srow[data-disabled] .srow-title { color: var(--text-2); }
 .srow[data-disabled] { opacity: 0.6; }
 
+/* 窄容器中行文字与右侧控件换行：.list / .sgroup-list 作为 inline-size 查询容器 */
+.list, .sgroup-list { container-type: inline-size; }
 @container (max-width: 520px) {
   .row, .srow-head { flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); }
   .row-main, .srow-text { flex: 1 1 220px; }
@@ -197,7 +201,7 @@ details.tech > summary:hover { color: var(--text); background: var(--surface-hov
 .badge-ok { background: var(--ok-soft); color: var(--ok-text); }
 .badge-warn { background: var(--warn-soft); color: var(--warn-text); }
 .badge-danger { background: var(--danger-soft); color: var(--danger-text); }
-.badge-error { background: var(--danger); color: #fff; min-width: 18px; height: 18px; padding: 0 var(--sp-1); justify-content: center; font-variant-numeric: tabular-nums; }
+.badge-error { background: var(--danger); color: var(--accent-text); min-width: 18px; height: 18px; padding: 0 var(--sp-1); justify-content: center; font-variant-numeric: tabular-nums; }
 .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; margin-inline-end: 5px; }
 
 .tile-badge { width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
@@ -217,7 +221,7 @@ details.tech > summary:hover { color: var(--text); background: var(--surface-hov
 }
 .switch .slider::before {
   content: ""; position: absolute; width: 18px; height: 18px; left: 2px; top: 2px;
-  border-radius: 999px; background: #ffffff;
+  border-radius: 999px; background: var(--v2-knob);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.24), 0 0 0 0.5px rgba(0, 0, 0, 0.06);
   transform-origin: left center;
   transition: transform var(--dur) var(--ease-spring);
@@ -462,7 +466,8 @@ details.tech > summary:hover { color: var(--text); background: var(--surface-hov
 .search-box input::placeholder { color: var(--text-3); }
 
 .table-wrap { background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--r-lg); box-shadow: var(--shadow-card); overflow: hidden; }
-.table-scroll { overflow-x: auto; }
+/* .table-scroll 同时承担横向滚动与表头吸顶的滚动容器；需要吸顶表头时给它设置 max-height */
+.table-scroll { overflow: auto; overscroll-behavior: contain; }
 .table { width: 100%; border-collapse: collapse; font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
 .table th {
   height: var(--table-head-h); padding: 0 14px; text-align: start; white-space: nowrap;

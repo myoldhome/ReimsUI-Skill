@@ -1,0 +1,10 @@
+# OS / editor junk
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*~
+
+# Dependency / build output (the kit itself has no build step)
+node_modules/
+dist/

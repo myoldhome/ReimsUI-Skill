@@ -1,12 +1,15 @@
 /* ==========================================================================
    Reims UI · Design Tokens
    --------------------------------------------------------------------------
+   许可：Apache-2.0（见仓库根目录 LICENSE / NOTICE.md）。
+   衍生素材：基于 Nwflower/Reims-Go（Copyright 2026 Reims-Go contributors, Apache-2.0）。
    来源：Nwflower/Reims-Go  frontend/src/styles/tokens.css
    锚点：2bc3b2da7cd07a9e2d3b025af9b89fb8ad6940c3（2026-12-26，Apache-2.0）
-   本文件保留上游全部取值，仅做了三件事：
+   本文件保留上游全部取值，仅做了四件事：
      1. 去掉 VM 硬件展示专用 token（显示器边框/支架）
      2. 拉丁字体改为优先本机 Inter（上游通过 @fontsource-variable/inter 打包）
-     3. 末尾追加 3 个"扩展令牌"（本套件新增，上游没有），已单独标注
+     3. 浅色 --ok-text / --warn-text 加深，保证软底上达到 WCAG AA 4.5:1（原值见行尾注释）
+     4. 末尾追加 4 个"扩展令牌"（--fs-18 与表格/对话布局 3 个），已单独标注
    改色/改圆角请改这里，不要散落在组件里写死颜色。
    ========================================================================== */
 
@@ -162,9 +165,9 @@
   --status-idle: #aeaeb2;
 
   --ok-soft: rgba(40, 205, 65, 0.13);
-  --ok-text: #188c2c;
+  --ok-text: #147426;          /* 较上游 #188c2c 加深，保证在 --ok-soft 软底上达到 WCAG AA 4.5:1 */
   --warn-soft: rgba(255, 159, 10, 0.14);
-  --warn-text: #a86200;
+  --warn-text: #965600;        /* 较上游 #a86200 加深，保证在 --warn-soft 软底上达到 WCAG AA 4.5:1 */
 
   --danger: #ff3b30;
   --danger-soft: rgba(255, 59, 48, 0.10);
@@ -192,6 +195,7 @@
   --page-max: 780px;
 
   /* ── 扩展令牌（本套件新增，上游没有）────────────────────────── */
+  --fs-18: 18px;               /* 页面标题 / 空会话标题（上游以裸值 18px 出现，这里收成令牌） */
   --table-row-h: 34px;
   --table-head-h: 32px;
   --chat-col: 760px;
@@ -285,6 +289,13 @@
     --dur: 0ms;
     --dur-modal: 0ms;
     --dur-toast: 0ms;
+  }
+  /* 组件里仍有少量硬编码时长/无限动画（spin、shimmer、caret 等），统一压到近似静止 */
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 

@@ -2,10 +2,13 @@
 
 Reims UI Kit 是一套面向桌面端与 Web 应用的纯 CSS 界面套件。其样式体系与设计令牌源自 [Nwflower/Reims-Go](https://github.com/Nwflower/Reims-Go)，将上游的界面风格整理为可直接引用的样式文件与设计规范：在不同项目、不同 AI 编码助手中引入同一份 `styles/reims-ui.css` 并遵循同一份 `SKILL.md`，即可得到一致、克制的系统工具风格界面。
 
+> 命名说明：套件名 **Reims UI Kit**；GitHub 仓库为 `ReimsUI-Skill`，Gitee 镜像为 `oldhome/reims-ui-kit`（同一份代码）；作为 AI 技能安装时目录名用 `reims-ui-style`（与 `SKILL.md` frontmatter 的 `name` 一致）。本项目是独立维护的非官方衍生套件，与 Reims-Go 作者及维护者无隶属关系。
+
 - 上游基线：`2bc3b2da7cd07a9e2d3b025af9b89fb8ad6940c3`（2026-12-26，Apache-2.0）
 - 纯 CSS 实现，无构建步骤、无框架绑定，适用于原生 HTML、React、Vue、Wails、Electron、Tauri 等
 - 内置浅色与深色主题（`data-theme`）、简体中文字形栈，并适配减弱动效与高对比度模式
 - 附带 AI 对话应用扩展样式：消息流、代码块、工具调用、输入区
+- 仓库根目录即 AI 技能目录：`SKILL.md` 里的 `styles/`、`demo.html`、`examples/` 路径均可直接使用
 
 ## 效果预览
 
@@ -62,16 +65,17 @@ Reims UI Kit 是一套面向桌面端与 Web 应用的纯 CSS 界面套件。其
 | 路径 | 说明 |
 | --- | --- |
 | `styles/reims-ui.css` | 样式入口，按顺序 `@import` 其余 5 个文件 |
-| `styles/reims-tokens.css` | 设计令牌（颜色、字号、间距、圆角、阴影、动效、布局），调整整体风格只需修改此文件 |
+| `styles/reims-tokens.css` | 设计令牌（颜色、字号、间距、圆角、阴影、动效、布局），调整整体风格只需修改此文件；含扩展令牌 `--fs-18`、`--table-row-h`、`--table-head-h`、`--chat-col` |
 | `styles/reims-base.css` | 样式复位、中文字体栈规则、滚动条、焦点环及通用工具类（`.hstack`、`.mono`、`.tnum` 等） |
 | `styles/reims-shell.css` | 应用外壳：`.titlebar`、`.sidebar`、`.main`、`.statusbar` 与导航 |
 | `styles/reims-components.css` | 按钮、输入框、开关、分段控件、徽标、提示条、列表与设置行、对话框、菜单、Toast、命令面板、数据表格 |
 | `styles/reims-ai.css` | AI 应用扩展：`.chat` 会话流、`.codeblock`、`.tool-call`、`.composer` 输入区、空会话 |
-| `demo.html` | 组件样张，包含对话、模型服务、设置、组件四个页面，支持深浅色切换 |
+| `demo.html` | 组件样张，包含对话、模型服务、设置、组件与状态四个页面，支持深浅色切换 |
 | `examples/project-desk.html` | 示例应用「项目台」，单文件项目管理页面，仅引入 `../styles/reims-ui.css` 与原生 JavaScript |
 | `preview/` | 预览截图：`demo.html` 样张 4 张、项目台 4 张 |
-| `SKILL.md` | 设计规范文档，供 AI 编码助手或开发者参考 |
-| `LICENSE` / `NOTICE.md` | Apache-2.0 许可证全文及上游 Reims-Go 的署名说明 |
+| `SKILL.md` | 设计规范文档（AI 技能入口，frontmatter `name: reims-ui-style`），供 AI 编码助手或开发者参考 |
+| `LICENSE` / `NOTICE.md` | Apache-2.0 许可证全文及上游 Reims-Go 的版权与署名说明 |
+| `CHANGELOG.md` | 版本修复与变更记录 |
 
 ## 2. 快速开始
 
@@ -111,7 +115,23 @@ Copy-Item -Recurse .\reims-ui-kit\styles  <你的项目>\src\styles\reims
 </div>
 ```
 
-### 2.3 主题切换
+### 2.3 作为 AI 编码技能（Skill）安装
+
+`SKILL.md` 位于仓库根目录，路径全部相对技能目录书写，把整个仓库克隆或复制到助手的技能目录即可直接使用：
+
+```powershell
+# 目录名与 SKILL.md 的 name 保持一致：reims-ui-style
+git clone https://github.com/myoldhome/ReimsUI-Skill.git "$env:USERPROFILE\.agents\skills\reims-ui-style"
+# 目录结构（无需额外裁剪）：
+#   reims-ui-style\SKILL.md
+#   reims-ui-style\styles\reims-ui.css ...
+#   reims-ui-style\demo.html
+#   reims-ui-style\examples\project-desk.html
+```
+
+安装后无需改动任何路径：`SKILL.md` 引用的 `styles/`、`demo.html`、`examples/project-desk.html` 都在技能目录内。
+
+### 2.4 主题切换
 
 通过根节点属性切换主题及窗口状态：
 
@@ -158,9 +178,9 @@ document.documentElement.dataset.inactive = 'true'      // 窗口失焦时暂停
 
 ## 6. 许可与归属
 
-上游 Reims-Go 采用 **Apache-2.0** 许可证。本套件是基于其样式表与设计令牌的衍生素材，分发或用于对外产品时请保留：
+上游 Reims-Go 采用 **Apache-2.0** 许可证（版权声明：`Copyright 2026 Reims-Go contributors`）。本套件是基于其样式表与设计令牌的衍生素材，分发或用于对外产品时请保留：
 
-- 注明「UI 风格源自 Reims-Go（https://github.com/Nwflower/Reims-Go，Apache-2.0）」
-- 随项目保留上游 `LICENSE` 与 `NOTICE.md` 中与前端样式相关的声明
+- 注明「UI 风格源自 Reims-Go（https://github.com/Nwflower/Reims-Go，Apache-2.0，Copyright 2026 Reims-Go contributors）」
+- 随项目保留上游 `LICENSE` 与 `NOTICE.md` 中与前端样式相关的声明（本仓库的 `LICENSE` / `NOTICE.md` 已包含上游版权声明，衍生 CSS 文件头也带有许可与来源注释）
 
-Reims UI Kit 为独立维护的 UI 套件，与 Reims-Go 作者及维护者无隶属关系。
+Reims UI Kit 为独立维护的非官方衍生 UI 套件，与 Reims-Go 作者及维护者无隶属关系，也不代表其背书。

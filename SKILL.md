@@ -10,19 +10,20 @@ description: 以 Reims-Go 视觉体系设计、改版或审查界面时使用—
 
 ## 1. 资产在哪
 
-本技能目录下 `reference/` 自带全套文件（与项目目录 `reims-ui-kit/` 内容相同）：
+本技能目录即套件仓库根目录（GitHub `myoldhome/ReimsUI-Skill` / Gitee `oldhome/reims-ui-kit`，安装后的技能目录名建议用 `reims-ui-style`，与 frontmatter 的 `name` 一致）：
 
 | 文件 | 用途 |
 | --- | --- |
-| `reference/styles/reims-ui.css` | 入口，`<link>` 或 `import` 这一个即可 |
-| `reference/styles/reims-tokens.css` | 全部设计令牌（浅/深色）。改风格只改这里 |
-| `reference/styles/reims-base.css` | 复位、中文字形规则、滚动条、焦点环、工具类 |
-| `reference/styles/reims-shell.css` | `.app-shell` `.titlebar` `.sidebar` `.main` `.scroll` `.page` `.statusbar` |
-| `reference/styles/reims-components.css` | `.btn` `.input` `.switch` `.seg` `.badge` `.notice` `.list` `.row` `.sgroup` `.srow` `.dialog` `.menu` `.toast` `.table` … |
-| `reference/styles/reims-ai.css` | `.chat` `.msg` `.codeblock` `.tool-call` `.composer` 等 AI 对话扩展件 |
-| `reference/demo.html` | 可运行样张（4 个页面 + 深浅色），也是视觉验收的对照基准 |
+| `styles/reims-ui.css` | 入口，`<link>` 或 `import` 这一个即可 |
+| `styles/reims-tokens.css` | 全部设计令牌（浅/深色）。改风格只改这里 |
+| `styles/reims-base.css` | 复位、中文字形规则、滚动条、焦点环、工具类 |
+| `styles/reims-shell.css` | `.app-shell` `.titlebar` `.sidebar` `.main` `.scroll` `.page` `.statusbar` |
+| `styles/reims-components.css` | `.btn` `.input` `.switch` `.seg` `.badge` `.notice` `.list` `.row` `.sgroup` `.srow` `.dialog` `.menu` `.toast` `.table` … |
+| `styles/reims-ai.css` | `.chat` `.msg` `.codeblock` `.tool-call` `.composer` 等 AI 对话扩展件 |
+| `demo.html` | 可运行样张（4 个页面 + 深浅色），也是视觉验收的对照基准 |
+| `examples/project-desk.html` | 基于本套件的完整示例应用「项目台」（项目管理：列表 / 详情 / 任务 / 甘特排期 / 设置） |
 
-接入步骤：把 `reference/styles` 拷进项目 → `<link rel="stylesheet" href="…/reims-ui.css">` → `<html lang="zh-CN" data-theme="light">`。
+接入步骤：把 `styles/` 拷进项目 → `<link rel="stylesheet" href="…/reims-ui.css">` → `<html lang="zh-CN" data-theme="light">`。
 **项目里已有自己的样式体系时**：不要重写令牌值，按第 3 节的令牌表把颜色/字号/圆角映射过去，再按第 5 节搬到对应组件。
 
 ## 2. 五条最高优先级规则（冲突时以此为准）
@@ -38,11 +39,11 @@ description: 以 Reims-Go 视觉体系设计、改版或审查界面时使用—
 | 类别 | 令牌 | 说明 |
 | --- | --- | --- |
 | 字体 | `--font-sans` `--font-cjk` `--font-mono` | 拉丁 Inter/system，中文 `ReimsCJK-SC` 字重补偿（仅 `:lang(zh-CN)` 挂载） |
-| 字号 | `--fs-11/12/13/14/15/16/20/24` | 正文 14，辅助 12–13，页标题 18（裸值），对话框标题 16 |
+| 字号 | `--fs-11/12/13/14/15/16/18/20/24` | 正文 14，辅助 12–13，页标题 18（`--fs-18`，扩展令牌），对话框标题 16 |
 | 字重 | `--fw-regular:450` `--fw-medium:540` `--fw-strong:640` | 可变字重；不要用 700 当标题 |
 | 行高 | `--body-lh:1.48` | 正文段落（AI 回复正文用 1.62） |
-| 间距 | `--sp-1..8` = 4/8/12/16/20/24/32 | 只用 4 的倍数 |
-| 圆角 | `--r-sm:6` `--r-md:8` `--r-lg:12` `--r-xl:16` | 控件 6–8，卡片 12，对话框 16 |
+| 间距 | `--sp-1/2/3/4/5/6/8` = 4/8/12/16/20/24/32px | 只用 4 的倍数；没有 `--sp-7` |
+| 圆角 | `--r-sm:6px` `--r-md:8px` `--r-lg:12px` `--r-xl:16px` | 控件 6–8，卡片 12，对话框 16 |
 | 表面 | `--surface-canvas` `--surface-sidebar` `--surface-1` `--surface-card-elevated` `--surface-2` `--surface-chrome` `--surface-statusbar` `--surface-input` `--surface-hover` `--surface-active` | 不要写死 `#fff`/`#f5f5f5` |
 | 描边 | `--border` `--border-strong` | 普通分隔与控件描边 |
 | 文本 | `--text` `--text-2` `--text-3` `--text-code` | 正文 / 次要 / 占位与辅助 / 代码 |
@@ -50,7 +51,7 @@ description: 以 Reims-Go 视觉体系设计、改版或审查界面时使用—
 | 语义 | `--status-running/busy/error/idle`、`--ok-soft/--ok-text`、`--warn-soft/--warn-text`、`--danger` `--danger-soft` `--danger-border` `--danger-text`、`--notice-soft` `--notice-border` | 只用于状态与提示条 |
 | 阴影 | `--shadow-btn` `--shadow-card` `--shadow-overlay` `--highlight-top` | 三档，够用 |
 | 动效 | `--ease-out` `--ease-spring` `--dur-press:80ms` `--dur-fast:120ms` `--dur:160ms` `--dur-modal:200ms` | 过渡只写这些组合 |
-| 布局 | `--titlebar-h:40px` `--sidebar-w:224px` `--page-max:780px` `--logbar-h:28px` | 扩展：`--table-row-h:34px` `--table-head-h:32px` `--chat-col:760px` |
+| 布局 | `--titlebar-h:40px` `--sidebar-w:224px` `--page-max:780px` `--logbar-h:28px` | 扩展：`--fs-18:18px` `--table-row-h:34px` `--table-head-h:32px` `--chat-col:760px` |
 
 ## 4. 版式骨架（照抄）
 
@@ -121,11 +122,11 @@ description: 以 Reims-Go 视觉体系设计、改版或审查界面时使用—
 - **徽标**：`.badge` + `.badge-accent/ok/warn/danger/error`；需要圆点时内嵌 `<span class="badge-dot"></span>`；图标块用 `.tile-badge.is-sky|indigo|amber|slate|violet`。
 - **状态形状**：`.status.status-running|stopped|busy|suspended|warn|broken`（形状+颜色双重区分，色弱可辨）。
 - **开关**：`<label class="switch"><input type="checkbox"><span class="slider"></span></label>`。
-- **分段控件**：`.seg` > `.seg-thumb` + `button[role=radio][aria-checked]`；`aria-checked="true"` 为选中；滑块位置用 JS 写 `transform/width`（见 `demo.html` 的 `moveThumb`），没有滑块元素时样式自动降级。
+- **分段控件**：`.seg[role=radiogroup][aria-label]` > `.seg-thumb` + `button[role=radio][aria-checked]`；`aria-checked="true"` 为选中；滑块位置用 JS 写 `transform/width`（见 `demo.html` 的 `moveThumb`，切换显示容器后要重新调用一次），没有滑块元素时样式自动降级。键盘左右/上下方向键切换并聚焦下一项（示例里有参考实现）。
 - **输入**：`.field` > `.field-label` + `.input`/`.select`/`.textarea` + `.hint`（错误加 `.hint.error`）；等宽输入加 `.mono`。
 - **提示条**：`.notice` + `.notice-info|warn|ok|error`，内部 `.notice-main` > `.notice-icon` + `.notice-text`（`.notice-title` + `.notice-sub`）。
-- **表格**：`.table-wrap` > `.table-scroll` > `table.table`，末列 `.actions-cell`，数字列 `th.num/td.num`，主标识列 `td.primary`，选中行 `tr[data-selected]`；上方配 `.table-toolbar`（`.search-box` + `.seg`），下方 `.table-foot`。
-- **对话框**：`.overlay` + `.dialog`（`sm=420 / md=480 / 默认 720px`）> `.dialog-head`（`.dialog-title` `.dialog-desc` + `.icon-btn.sm` 关闭）> `.dialog-body` > `.dialog-foot`。破坏性确认用 `tone="danger"` 对应 `.btn.btn-danger`。
+- **表格**：`.table-wrap` > `.table-scroll` > `table.table`，末列 `.actions-cell`，数字列 `th.num/td.num`，主标识列 `td.primary`，选中行 `tr[data-selected]`；上方配 `.table-toolbar`（`.search-box` + `.seg`），下方 `.table-foot`。表头 `th` 已设 `position:sticky`，要吸顶需给 `.table-scroll` 设置 `max-height`（它同时是横向滚动容器）。
+- **对话框**：`.overlay` + `.dialog`（`sm=420 / md=480 / 默认 720px`）> `.dialog-head`（`.dialog-title` `.dialog-desc` + `.icon-btn.sm` 关闭）> `.dialog-body` > `.dialog-foot`。破坏性确认按钮用 `.btn.btn-danger`（没有额外的 tone 属性；`role="alertdialog"` 用于确认框）。
 - **菜单**：`.menu` > `.menu-group-label` / `.menu-item`（可加 `.menu-shortcut`、`data-highlighted`、`.danger`）/ `.menu-sep`。
 - **Toast**：`.toast-viewport` > `.toast.ok|warning|error` > `.toast-main-row` > `.toast-text`（`.toast-title` + `.toast-desc`），操作按钮 `.toast-action-btn`。
 - **命令面板**：`.dialog.cmdk-dialog` > `.cmdk-search-bar` + `.cmdk-list` > `.cmdk-group` > `.cmdk-row`。
@@ -175,10 +176,10 @@ description: 以 Reims-Go 视觉体系设计、改版或审查界面时使用—
 - ❌ 渐变 Hero / 紫色蓝紫渐变背景 / 光晕、点阵、网格装饰
 - ❌ 假 KPI 卡片、假趋势图、假活动流、"较上周 +12%"之类编造数字
 - ❌ 多色装饰标签、彩虹色图标墙、emoji 当图标
-- ❌ 满屏 20px+ 大圆角卡片、玻璃拟态 `backdrop-filter`、彩色/发光阴影
+- ❌ 满屏 20px+ 大圆角卡片、玻璃拟态 `backdrop-filter`、装饰性彩色/发光阴影（主按钮/危险按钮自带的同色微投影属组件配方，不要扩散到别处）
 - ❌ 欢迎语、"早上好，今天想做什么？"、时令问候
 - ❌ 一个区域放两个及以上 `.btn-primary`
-- ❌ 硬编码颜色（`#fff`、`#333`、`rgb(...)`）或硬编码 13.5px 之类的零散字号——只能用令牌
+- ❌ 硬编码颜色（`#fff`、`#333`、`rgb(...)`）或硬编码 13.5px 之类的零散字号——只能用令牌（例外仅限令牌文件本身，以及 `reims-shell.css` 里 Windows 关闭按钮悬停色这类平台固定值）
 - ❌ 给中文句子加斜体（`:is(:lang(zh)) em, i` 已改为中等字重，别再覆盖回去）
 - ❌ 用原生 `<select>` 做弹出菜单的视觉替代（统一 `.popup-btn` + `.menu`；表单里的 `<select class="select">` 可用）
 
@@ -187,11 +188,11 @@ description: 以 Reims-Go 视觉体系设计、改版或审查界面时使用—
 1. 空画布上打开，第一眼看到的是"对象 + 状态 + 操作"，不是宣传语。
 2. 全页高饱和色只剩系统蓝（主操作/选中/焦点），其余是灰阶 + 语义状态。
 3. 圆角最大不超过 16px（胶囊除外）；阴影只有按钮/卡片/浮层三档。
-4. 切到深色（`data-theme="dark"`）后没有刺眼白块、没有对比度不足的灰字。
-5. 键盘 Tab 走一遍：每个可聚焦控件出现 3px 蓝色焦点环；图标按钮有 `aria-label`。
-6. 窄到 1040px 侧栏自动收成 56px 图标栏；768px 以下内容边距收到 16px。
-7. 系统开启"减少动态效果"时动画时长归零。
-8. 和 `reference/demo.html` 并排看：字体气质、行高、间距节奏一致，没有"更圆、更艳、更空"的漂移。
+4. 切到深色（`data-theme="dark"`）后没有刺眼白块、没有对比度不足的灰字；浅色徽标的 `--ok-text/--warn-text` 已在软底上达到 WCAG AA 4.5:1，`.btn-primary`/`.btn-danger` 白字沿用上游 Apple 系统色（约 3.5–4.0:1，属大号/强调按钮取值，正文小字不要用白字压在这两个底色上）。
+5. 键盘 Tab 走一遍：每个可聚焦控件出现 3px 蓝色焦点环（只加环、不改元素圆角）；图标按钮有 `aria-label`。
+6. 窄到 1040px 侧栏自动收成 56px 图标栏；768px 以下内容边距收到 16px；`.list` / `.sgroup-list` 容器宽度 ≤ 520px 时行内文字与右侧控件自动换行（容器查询）。
+7. 系统开启"减少动态效果"时过渡与动画时长归零（含 spin / shimmer / 光标闪烁等硬编码动画）。
+8. 和 `demo.html` 并排看：字体气质、行高、间距节奏一致，没有"更圆、更艳、更空"的漂移；表格数据用 `examples/project-desk.html` 对照。
 
 ## 9. 扩展规则
 

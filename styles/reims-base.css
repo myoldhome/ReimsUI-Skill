@@ -1,6 +1,7 @@
 /* ==========================================================================
    Reims UI · Base（复位、排版、滚动条、焦点环、通用工具类）
-   来源：Reims-Go frontend/src/styles/app-shell.css 顶部
+   许可：Apache-2.0（见 LICENSE / NOTICE.md）；衍生素材，来自 Reims-Go frontend/src/styles/app-shell.css 顶部
+   （Copyright 2026 Reims-Go contributors）
    ========================================================================== */
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -46,7 +47,8 @@ a { color: var(--accent-soft-text); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
 :focus { outline: none; }
-:focus-visible:not(.dialog):not(.menu) { box-shadow: var(--focus-ring); border-radius: var(--r-md); }
+/* 只加焦点环，不改元素自身圆角（否则胶囊徽标、分段按钮聚焦时会变形成 r-md） */
+:focus-visible:not(.dialog):not(.menu) { box-shadow: var(--focus-ring); }
 
 /* 细滚动条：轨道透明，滑块用激活态灰，hover 加深 */
 ::-webkit-scrollbar { width: 8px; height: 8px; }

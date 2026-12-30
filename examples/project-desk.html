@@ -299,14 +299,18 @@ function loadData(){
 function saveData(){
   try { localStorage.setItem(KEY, JSON.stringify({ projects: data.projects, tasks: data.tasks, milestones: data.milestones })); } catch (e) {}
 }
+function cleanId(v, prefix){
+  const s = String(v == null ? '' : v).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 64);
+  return s || uid(prefix);
+}
 function normalizeProject(p){
-  return { id: p.id || uid('p'), name: String(p.name || '未命名项目'), client: String(p.client || ''), owner: String(p.owner || ''), status: STATUS[p.status] ? p.status : 'active', phase: String(p.phase || ''), start: String(p.start || ''), due: String(p.due || ''), desc: String(p.desc || '') };
+  return { id: cleanId(p.id, 'p'), name: String(p.name || '未命名项目'), client: String(p.client || ''), owner: String(p.owner || ''), status: STATUS[p.status] ? p.status : 'active', phase: String(p.phase || ''), start: String(p.start || ''), due: String(p.due || ''), desc: String(p.desc || '') };
 }
 function normalizeTask(t){
-  return { id: t.id || uid('t'), projectId: String(t.projectId || ''), title: String(t.title || '未命名任务'), owner: String(t.owner || ''), status: TASK[t.status] ? t.status : 'todo', prio: ['高', '中', '低'].indexOf(t.prio) >= 0 ? t.prio : '中', start: String(t.start || ''), due: String(t.due || '') };
+  return { id: cleanId(t.id, 't'), projectId: cleanId(t.projectId, 'p'), title: String(t.title || '未命名任务'), owner: String(t.owner || ''), status: TASK[t.status] ? t.status : 'todo', prio: ['高', '中', '低'].indexOf(t.prio) >= 0 ? t.prio : '中', start: String(t.start || ''), due: String(t.due || '') };
 }
 function normalizeMs(m){
-  return { id: m.id || uid('m'), projectId: String(m.projectId || ''), title: String(m.title || '里程碑'), due: String(m.due || ''), done: !!m.done };
+  return { id: cleanId(m.id, 'm'), projectId: cleanId(m.projectId, 'p'), title: String(m.title || '里程碑'), due: String(m.due || ''), done: !!m.done };
 }
 
 let data = loadData();
@@ -365,8 +369,9 @@ function taskRowsHTML(list, opts){
     '</tr>';
   }).join('');
 }
+const SEG_LABELS = { projectStatus: '项目状态筛选', detailTaskStatus: '任务状态筛选', taskStatus: '任务状态筛选', timelineScope: '排期范围', theme: '主题' };
 function segHTML(name, current, vals){
-  return '<div class="seg" data-seg="' + name + '"><span class="seg-thumb"></span>' + vals.map(v => '<button type="button" role="radio" data-val="' + v[0] + '" aria-checked="' + (current === v[0]) + '">' + v[1] + '</button>').join('') + '</div>';
+  return '<div class="seg" role="radiogroup" aria-label="' + (SEG_LABELS[name] || name) + '" data-seg="' + name + '"><span class="seg-thumb"></span>' + vals.map(v => '<button type="button" role="radio" data-val="' + v[0] + '" aria-checked="' + (current === v[0]) + '">' + v[1] + '</button>').join('') + '</div>';
 }
 
 /* ====================== 视图：项目 ====================== */
@@ -539,10 +544,10 @@ function viewTimeline(){
   for (let i = 0; i < weeks; i++) ticks += '<div class="gantt-tick" style="left:' + (i / weeks * 100).toFixed(3) + '%">' + fmtMD(addDays(rangeStart, i * 7)) + '</div>';
   let rows = '';
   groups.forEach(g => {
-    const projBar = (g.p.start && g.p.due) ? '<div class="gantt-proj-bar" style="' + spanStyle(g.p.start, g.p.due) + '" title="' + esc(g.p.name) + ' 计划 ' + g.p.start + ' 至 ' + g.p.due + '"></div>' : '';
+    const projBar = (g.p.start && g.p.due) ? '<div class="gantt-proj-bar" style="' + spanStyle(g.p.start, g.p.due) + '" title="' + esc(g.p.name) + ' 计划 ' + esc(g.p.start) + ' 至 ' + esc(g.p.due) + '"></div>' : '';
     rows += '<div class="gantt-group"><div class="gantt-namecol" title="' + esc(g.p.name) + '">' + esc(g.p.name) + '</div><div class="gantt-track">' + projBar + '</div></div>';
     g.ts.forEach(t => {
-      rows += '<div class="gantt-row"><div class="gantt-namecol gantt-task-name" title="' + esc(t.title) + '">' + esc(t.title) + '</div><div class="gantt-track"><div class="gantt-bar is-' + t.status + '" style="' + spanStyle(t.start, t.due) + '" title="' + esc(t.title) + ' · ' + t.start + ' 至 ' + t.due + ' · ' + TASK[t.status].label + '"></div></div></div>';
+      rows += '<div class="gantt-row"><div class="gantt-namecol gantt-task-name" title="' + esc(t.title) + '">' + esc(t.title) + '</div><div class="gantt-track"><div class="gantt-bar is-' + t.status + '" style="' + spanStyle(t.start, t.due) + '" title="' + esc(t.title) + ' · ' + esc(t.start) + ' 至 ' + esc(t.due) + ' · ' + TASK[t.status].label + '"></div></div></div>';
     });
   });
   const todayHeader = todayFrac != null ? '<div class="gantt-today" style="left:' + (todayFrac * 100).toFixed(3) + '%"></div>' : '';
@@ -736,13 +741,20 @@ function toast(title, desc, kind){
 /* ====================== 对话框 ====================== */
 const dialogRoot = document.getElementById('dialogRoot');
 let pendingConfirm = null;
+let lastDialogFocus = null;
 
 function openDialog(html){
+  if (!dialogRoot.innerHTML) lastDialogFocus = document.activeElement;
   dialogRoot.innerHTML = '<div class="overlay" data-act="close-dialog"></div>' + html;
 }
 function closeDialog(){
+  const restore = lastDialogFocus;
+  lastDialogFocus = null;
   dialogRoot.innerHTML = '';
   pendingConfirm = null;
+  if (restore && typeof restore.focus === 'function' && document.contains(restore)) {
+    try { restore.focus({ preventScroll: true }); } catch (e) {}
+  }
 }
 
 function openConfirm(opts){
@@ -883,7 +895,7 @@ function askDeleteProject(id){
       data.tasks = data.tasks.filter(x => x.projectId !== id);
       data.milestones = data.milestones.filter(x => x.projectId !== id);
       saveData();
-      if (ui.view === 'project' && ui.projectId === id) { location.hash = '#/projects'; if (location.hash === '#/projects') render(); }
+      if (ui.view === 'project' && ui.projectId === id) location.hash = '#/projects';
       else render();
       toast('已删除项目', p.name);
     }
@@ -946,6 +958,7 @@ document.getElementById('scroll').addEventListener('scroll', closeMenu);
 let cmdk = null;
 function openCmdk(){
   closeMenu();
+  if (!dialogRoot.innerHTML) lastDialogFocus = document.activeElement;
   cmdk = { query: '', active: 0, items: [] };
   dialogRoot.innerHTML = '<div class="overlay" data-act="close-dialog"></div>' +
     '<div class="dialog cmdk-dialog" role="dialog" aria-modal="true" aria-label="搜索或跳转">' +
@@ -1159,6 +1172,41 @@ document.addEventListener('change', function(e){
 });
 
 document.addEventListener('keydown', function(e){
+  // 对话框焦点圈闭：Tab / Shift+Tab 在弹层内循环
+  if (e.key === 'Tab' && dialogRoot.innerHTML) {
+    const focusables = Array.prototype.filter.call(
+      dialogRoot.querySelectorAll('button, input, select, textarea, a[href], [tabindex]:not([tabindex="-1"])'),
+      function(el){ return !el.disabled && el.getClientRects().length > 0; }
+    );
+    if (focusables.length) {
+      const first = focusables[0], last = focusables[focusables.length - 1];
+      const inside = dialogRoot.contains(document.activeElement);
+      if (e.shiftKey && (!inside || document.activeElement === first)) { e.preventDefault(); last.focus(); return; }
+      if (!e.shiftKey && (!inside || document.activeElement === last)) { e.preventDefault(); first.focus(); return; }
+    }
+  }
+  // 分段控件（radiogroup）：方向键 / Home / End 切换
+  const radio = e.target && e.target.closest ? e.target.closest('.seg button[role="radio"]') : null;
+  if (radio && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].indexOf(e.key) >= 0) {
+    e.preventDefault();
+    const seg = radio.closest('.seg');
+    const btns = Array.prototype.slice.call(seg.querySelectorAll('button'));
+    const i = btns.indexOf(radio);
+    let next = i;
+    if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = btns.length - 1;
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (i - 1 + btns.length) % btns.length;
+    else next = (i + 1) % btns.length;
+    const segName = seg.dataset.seg;
+    btns[next].focus();
+    btns[next].click();
+    // 点击会触发重渲染（select 之后页内控件被重建），把焦点还给新选中项
+    requestAnimationFrame(function(){
+      const again = document.querySelector('.seg[data-seg="' + segName + '"] button[role="radio"][aria-checked="true"]');
+      if (again) again.focus();
+    });
+    return;
+  }
   const cmdkInput = document.getElementById('cmdkInput');
   if (cmdkInput) {
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
