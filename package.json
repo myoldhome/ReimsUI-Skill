@@ -1,0 +1,36 @@
+{
+  "name": "reims-ui-skill",
+  "version": "0.2.0",
+  "description": "Reims-Go 风格桌面端 UI 套件：纯 CSS 设计令牌 + 外壳 + 组件 + AI 对话样式，并附带可直接安装的编码技能（SKILL.md）。",
+  "license": "Apache-2.0",
+  "keywords": [
+    "reims",
+    "desktop-ui",
+    "css",
+    "design-tokens",
+    "ai-skill"
+  ],
+  "style": "./styles/reims-ui.css",
+  "exports": {
+    ".": "./styles/reims-ui.css",
+    "./styles/*": "./styles/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "styles",
+    "SKILL.md",
+    "README.md",
+    "CHANGELOG.md",
+    "NOTICE.md",
+    "demo.html",
+    "examples"
+  ],
+  "scripts": {
+    "lint": "node scripts/lint-css.mjs",
+    "test": "node scripts/lint-css.mjs && playwright test",
+    "snapshots": "playwright test --update-snapshots"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}
