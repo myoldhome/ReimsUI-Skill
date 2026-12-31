@@ -74,11 +74,12 @@ reims-ui-skill 是一套面向桌面端与 Web 应用的纯 CSS 界面套件与 
 | `styles/reims-ai.css` | AI 应用扩展：`.chat` 会话流、`.codeblock`、`.tool-call`、`.composer` 输入区、空会话 |
 | `demo.html` | 组件样张，包含对话、模型服务、设置、组件与状态四个页面，支持深浅色切换 |
 | `examples/project-desk.html` | 示例应用「项目台」，单文件项目管理页面，仅引入 `../styles/reims-ui.css` 与原生 JavaScript |
+| `examples/behaviors.js` | 两份示例页共用的参考交互（挂到 `window.ReimsUI`）：`.seg` 滑块定位 `moveThumb` / `syncSegThumbs`、radiogroup 方向键下标 `nextRadioIndex`；属示例代码，不是套件运行时 |
 | `preview/` | 预览截图：`demo.html` 样张 4 张、项目台 4 张 |
 | `SKILL.md` | 设计规范文档（AI 技能入口，frontmatter `name: reims-ui-skill`），供 AI 编码助手或开发者参考 |
 | `package.json` | 版本号（`version`）、入口导出（`style` / `exports` / `files`）与脚本（`lint` / `test` / `snapshots`） |
 | `scripts/lint-css.mjs` | 样式规范检查（零依赖）：禁止裸字号、裸字重、颜色字面量、`!important`、未定义令牌 |
-| `tests/` + `playwright.config.mjs` | Playwright 视觉回归用例与 10 张截图基线（`tests/__screenshots__/` 入库） |
+| `tests/` + `playwright.config.mjs` | Playwright 视觉回归用例（10 张截图基线入库，`tests/__screenshots__/`）与 2 条页面冒烟用例 |
 | `LICENSE` / `NOTICE.md` | Apache-2.0 许可证全文及上游 Reims-Go 的版权与署名说明 |
 | `CHANGELOG.md` | 版本修复与变更记录 |
 
@@ -244,7 +245,7 @@ reims-ui-skill 为独立维护的非官方衍生 UI 套件，与 Reims-Go 作者
 ```powershell
 npm install            # 安装唯一开发依赖 @playwright/test
 npm run lint           # 样式规范检查（零依赖脚本，直接 node scripts/lint-css.mjs）
-npm test               # 规范检查 + 10 张视觉回归基线比对（默认调用本机 Edge）
+npm test               # 规范检查 + 10 张视觉基线 + 2 条冒烟用例（默认调用本机 Edge）
 npm run snapshots      # 有意修改视觉后重新生成基线，逐张核对差异再提交
 ```
 
@@ -256,6 +257,7 @@ npm run snapshots      # 有意修改视觉后重新生成基线，逐张核对�
   5. 所有 `var(--x)` 必须在 `reims-tokens.css` 有定义。
   确有平台固定值的行，在行尾加注释 `/* lint-ok: 原因 */` 豁免（现存唯一豁免：`.win-btn.close:hover` 的 Windows 关闭按钮红）。
 - **视觉回归范围**（`tests/visual.spec.mjs`）：`demo.html` 的 chat 明/暗、models 明、settings 暗、components 明，以及 `examples/project-desk.html` 的项目/详情/任务（暗）/排期/设置（暗）。测试用 `file://` 直接打开页面，并把页面内 `Date` 固定为 2026-12-31，保证"距完成还有 N 天"与甘特图今天线不随真实日期漂移。
+- **冒烟用例**（`tests/smoke.spec.mjs`）：`demo.html` 与 `examples/project-desk.html` 加载无脚本错误、`window.ReimsUI` 行为可用、分段控件滑块在初始与路由切换后有宽度、方向键能切换选中项。
 - **换机器 / 换浏览器**：`PW_CHANNEL=chrome npm test` 可改用本机 Chrome；基线截图与操作系统、浏览器版本、字体栅格化相关，跨平台时请在目标平台执行 `npm run snapshots` 生成对应基线，或在 CI 中固定同一运行镜像。
 - **改了样式之后**：`npm run lint` 必须 0 违规；`npm test` 失败时查看 `test-results/` 里的 `-actual` / `-diff` 图，确认属于预期视觉变化后再 `npm run snapshots`，并同步更新 `CHANGELOG.md` 与受影响的文档。
 

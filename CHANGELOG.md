@@ -10,6 +10,8 @@
 - **样式规范检查**：新增零依赖脚本 `scripts/lint-css.mjs`（`npm run lint`），检查 `styles/` 下全部 CSS：字号禁止裸 px、字重禁止裸数字、颜色属性禁止字面量、组件禁止 `!important`、`var(--x)` 必须已在令牌文件定义；平台固定值可在行尾用 `/* lint-ok: 原因 */` 豁免。
 - **视觉回归基线**：新增 `playwright.config.mjs` 与 `tests/visual.spec.mjs`，覆盖 `demo.html` 五个状态与 `examples/project-desk.html` 五个页面共 10 张截图（`tests/__screenshots__/` 入库）；`npm test` = 规范检查 + 截图比对，`npm run snapshots` 更新基线。测试默认调用本机 Edge（`PW_CHANNEL=chrome` 可换 Chrome），固定脚本时钟为 2026-12-31，避免"距完成还有 N 天"与甘特图今天线随日期漂移。
 - **层叠可控**：`styles/reims-ui.css` 的全部 `@import` 改为 `layer(reims)`，套件规则整体进入 `@layer reims`；宿主项目未分层的自有样式天然覆盖套件，无需提高选择器优先级或写 `!important`。
+- **公共行为参考层**：新增 `examples/behaviors.js`（挂到 `window.ReimsUI`），提供 `moveThumb(seg)`、`syncSegThumbs(root?)` 与 `nextRadioIndex(key, index, count)`；`demo.html` 与 `examples/project-desk.html` 均改为引用它，不再各维护一份滑块定位与方向键取模逻辑。新增 `tests/smoke.spec.mjs` 2 条冒烟用例（页面无脚本错误、滑块生效、方向键切换、路由切换后重算）。
+- **图标尺寸档位类**：`styles/reims-base.css` 新增 `.icon-xs`（12px）/ `.icon-sm`（14px）/ `.icon-lg`（22px）叠加档位，默认 `.icon` 16px 不变。
 - **文档补充**：README 新增「浏览器支持与字体策略」（含自托管 `@font-face` 示例）、「开发与校验」、「跟进上游更新 checklist」三节。
 
 ### 变更
@@ -18,6 +20,7 @@
 - **字号与字重收口到令牌**：组件中残留的裸值全部改用令牌——`13.5px → var(--fs-14)`（`.row-title`、`.srow-title`）、`11.5px → var(--fs-12)`（`.badge`、`.menu-group-label`、`.codeblock-lang`、`.composer-hint`）、`12.5px → var(--fs-12)/var(--fs-13)`（`.msg-role`、`.tool-call`）、`10px/11px → var(--fs-11)`（`.cmd-trigger-kbd`、`.nav-section-heading`、`.nav-count-pill`、`.section-count`、`.cmdk-kbd`、`.cmdk-group-title`、`.conv-sub`）；`font-weight: 600/500/400 → var(--fw-strong)/var(--fw-medium)/var(--fw-regular)`。
 - **菜单高亮统一为软底**：`.menu-item[data-highlighted]` / `:hover` 由"实心蓝 + 白字"（约 4.0:1）改为 `--accent-soft` + `--accent-soft-text`，与导航选中态、`.cmdk-row` 一致；`.menu-item.danger` 文字改用 `--danger-text`，高亮改用 `--danger-soft`；`.menu-shortcut` 高亮时改为继承颜色 + 75% 不透明度。
 - **计数徽标对比度达标**：新增语义令牌 `--danger-solid: #d70015`（明暗同值，白字约 5.4:1），`.badge-error` 由 `--danger` 白字（约 3.4:1）改为 `--danger-solid` 白字。
+- **图标尺寸收口到档位类**：`demo.html`（40 处）与 `examples/project-desk.html`（26 处）的全部内联图标尺寸改用档位类，尺寸从 11/12/13/14/15/16/22 归并为 12/14/16/22 四档，并同步重新生成 10 张视觉基线。
 - `SKILL.md` 同步更新：令牌表补 `--danger-solid`，禁止清单注明可用 `npm run lint` 校验与 `lint-ok` 豁免写法，自查清单第 4 条覆盖徽标与菜单高亮，新增第 9 条"改动样式后跑过 `npm run lint` 与 `npm test`"，资产表补 `package.json`、`scripts/`、`tests/`。
 
 ### 修复

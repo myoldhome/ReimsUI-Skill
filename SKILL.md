@@ -22,8 +22,9 @@ description: 以 Reims-Go 视觉体系设计、改版或审查界面时使用—
 | `styles/reims-ai.css` | `.chat` `.msg` `.codeblock` `.tool-call` `.composer` 等 AI 对话扩展件 |
 | `demo.html` | 可运行样张（4 个页面 + 深浅色），也是视觉验收的对照基准 |
 | `examples/project-desk.html` | 基于本套件的完整示例应用「项目台」（项目管理：列表 / 详情 / 任务 / 甘特排期 / 设置） |
+| `examples/behaviors.js` | 示例页共用行为参考（`.seg` 滑块定位、radiogroup 方向键），非套件运行时 |
 | `scripts/lint-css.mjs` | 样式规范检查（`npm run lint`），`styles/` 改动的门禁 |
-| `tests/visual.spec.mjs` | 视觉回归基线（`npm test`），含 10 张截图基线 |
+| `tests/visual.spec.mjs`、`tests/smoke.spec.mjs` | 视觉回归（10 张截图基线）与 2 条页面冒烟用例（`npm test`） |
 | `package.json` | 版本号（当前 0.2.0）与脚本入口 |
 
 接入步骤：把 `styles/` 拷进项目 → `<link rel="stylesheet" href="…/reims-ui.css">` → `<html lang="zh-CN" data-theme="light">`。
@@ -126,7 +127,7 @@ description: 以 Reims-Go 视觉体系设计、改版或审查界面时使用—
 - **徽标**：`.badge` + `.badge-accent/ok/warn/danger/error`；软底徽标均配 `--*-text` 语义色，`.badge-error` 为实心 `--danger-solid` 白字（约 5.4:1）；需要圆点时内嵌 `<span class="badge-dot"></span>`；图标块用 `.tile-badge.is-sky|indigo|amber|slate|violet`。
 - **状态形状**：`.status.status-running|stopped|busy|suspended|warn|broken`（形状+颜色双重区分，色弱可辨）。
 - **开关**：`<label class="switch"><input type="checkbox"><span class="slider"></span></label>`。
-- **分段控件**：`.seg[role=radiogroup][aria-label]` > `.seg-thumb` + `button[role=radio][aria-checked]`；`aria-checked="true"` 为选中；滑块位置用 JS 写 `transform/width`（见 `demo.html` 的 `moveThumb`，切换显示容器后要重新调用一次），没有滑块元素时样式自动降级。键盘左右/上下方向键切换并聚焦下一项（示例里有参考实现）。
+- **分段控件**：`.seg[role=radiogroup][aria-label]` > `.seg-thumb` + `button[role=radio][aria-checked]`；`aria-checked="true"` 为选中；滑块位置用 JS 写 `transform/width`（参考 `examples/behaviors.js` 的 `ReimsUI.moveThumb` / `syncSegThumbs`，切换显示容器后要重新调用一次），没有滑块元素时样式自动降级。键盘左右/上下方向键切换并聚焦下一项（示例里有参考实现）。
 - **输入**：`.field` > `.field-label` + `.input`/`.select`/`.textarea` + `.hint`（错误加 `.hint.error`）；等宽输入加 `.mono`。
 - **提示条**：`.notice` + `.notice-info|warn|ok|error`，内部 `.notice-main` > `.notice-icon` + `.notice-text`（`.notice-title` + `.notice-sub`）。
 - **表格**：`.table-wrap` > `.table-scroll` > `table.table`，末列 `.actions-cell`，数字列 `th.num/td.num`，主标识列 `td.primary`，选中行 `tr[data-selected]`；上方配 `.table-toolbar`（`.search-box` + `.seg`），下方 `.table-foot`。表头 `th` 已设 `position:sticky`，要吸顶需给 `.table-scroll` 设置 `max-height`（它同时是横向滚动容器）。
@@ -134,7 +135,7 @@ description: 以 Reims-Go 视觉体系设计、改版或审查界面时使用—
 - **菜单**：`.menu` > `.menu-group-label` / `.menu-item`（可加 `.menu-shortcut`、`data-highlighted`、`.danger`）/ `.menu-sep`；高亮/悬停为软底 `--accent-soft` + `--accent-soft-text`（`.danger` 项为 `--danger-soft` + `--danger-text`），不要改成实心色底白字。
 - **Toast**：`.toast-viewport` > `.toast.ok|warning|error` > `.toast-main-row` > `.toast-text`（`.toast-title` + `.toast-desc`），操作按钮 `.toast-action-btn`。
 - **命令面板**：`.dialog.cmdk-dialog` > `.cmdk-search-bar` + `.cmdk-list` > `.cmdk-group` > `.cmdk-row`。
-- **图标**：lucide 线性图标，尺寸 14–16px，描边 1.75（`.icon` 类已内置），颜色继承 `currentColor`。
+- **图标**：lucide 线性图标，描边 1.75（`.icon` 类已内置），颜色继承 `currentColor`；尺寸用档位类叠加：`.icon-xs`（12px，行内/极小关闭）、`.icon-sm`（14px，按钮与菜单）、默认 `.icon`（16px，提示条与空态小图）、`.icon-lg`（22px，空态大图），不要写内联 `style="width:…"`。
 
 ## 6. AI 对话应用配方（`reims-ai.css`）
 
@@ -197,7 +198,7 @@ description: 以 Reims-Go 视觉体系设计、改版或审查界面时使用—
 6. 窄到 1040px 侧栏自动收成 56px 图标栏；768px 以下内容边距收到 16px；`.list` / `.sgroup-list` 容器宽度 ≤ 520px 时行内文字与右侧控件自动换行（容器查询）。
 7. 系统开启"减少动态效果"时过渡与动画时长归零（含 spin / shimmer / 光标闪烁等硬编码动画）。
 8. 和 `demo.html` 并排看：字体气质、行高、间距节奏一致，没有"更圆、更艳、更空"的漂移；表格数据用 `examples/project-desk.html` 对照。
-9. 改过 `styles/`、`demo.html` 或示例页后跑过 `npm run lint`（0 违规）与 `npm test`（10 张视觉基线通过）；有意改视觉则 `npm run snapshots` 后逐张核对差异。
+9. 改过 `styles/`、`demo.html` 或示例页后跑过 `npm run lint`（0 违规）与 `npm test`（12 条用例：10 张视觉基线 + 2 条冒烟全过）；有意改视觉则 `npm run snapshots` 后逐张核对差异。
 
 ## 9. 扩展规则
 
