@@ -66,12 +66,11 @@ for (const file of files) {
       report(file, ln, '组件样式里不允许 !important（放进 @layer reims 后宿主样式天然可覆盖）');
     }
   }
-  // 逐个声明扫描：prop: value;
-  for (const m of css.matchAll(/(^|[{;])\s*([a-zA-Z-]+)\s*:\s*([^;{}]+);/g)) {
-    const prop = m[2].toLowerCase();
-    const value = m[3].trim();
-    const start = m.index + m[0].indexOf(m[2]);
-    const ln = lineOf(css, start);
+  // 逐个声明扫描：prop: value; 或 prop: value} （值允许带引号的字符串，遇到 ; } { 结束）
+  for (const m of css.matchAll(/([a-zA-Z-]+)\s*:\s*((?:[^;{}"']|"[^"]*"|'[^']*')+?)\s*(?=[;}])/g)) {
+    const prop = m[1].toLowerCase();
+    const value = m[2].trim();
+    const ln = lineOf(css, m.index);
     const exempt = (rawLines[ln - 1] || '').includes('lint-ok:');
 
     // 5. 令牌引用必须已定义（含令牌文件本身）
