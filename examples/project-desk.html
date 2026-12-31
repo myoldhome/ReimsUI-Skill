@@ -115,12 +115,12 @@
     </div>
     <div class="titlebar-center-zone">
       <button class="cmd-trigger" type="button" data-act="open-cmdk" aria-label="搜索或跳转 (Ctrl+K)">
-        <span class="cmd-trigger-left"><svg class="icon" style="width:13px;height:13px"><use href="#i-search"/></svg><span>搜索项目、任务或操作</span></span>
+        <span class="cmd-trigger-left"><svg class="icon icon-sm"><use href="#i-search"/></svg><span>搜索项目、任务或操作</span></span>
         <kbd class="cmd-trigger-kbd">Ctrl K</kbd>
       </button>
     </div>
     <div class="titlebar-right">
-      <button class="theme-toggle" id="themeBtn" type="button" data-act="toggle-theme" aria-label="切换深浅色"><svg class="icon" style="width:14px;height:14px"><use id="themeIcon" href="#i-moon"/></svg></button>
+      <button class="theme-toggle" id="themeBtn" type="button" data-act="toggle-theme" aria-label="切换深浅色"><svg class="icon icon-sm"><use id="themeIcon" href="#i-moon"/></svg></button>
     </div>
   </header>
 
@@ -132,7 +132,7 @@
       <aside class="sidebar">
         <div class="sidebar-head">
           <span>项目</span>
-          <button class="icon-btn sm" type="button" data-act="new-project" aria-label="新建项目"><svg class="icon" style="width:15px;height:15px"><use href="#i-plus"/></svg></button>
+          <button class="icon-btn sm" type="button" data-act="new-project" aria-label="新建项目"><svg class="icon icon-sm"><use href="#i-plus"/></svg></button>
         </div>
         <nav class="nav" aria-label="主导航">
           <div class="nav-group nav-scroll">
@@ -182,7 +182,7 @@
     <div class="statusbar-row">
       <div class="statusbar-metrics" id="statusMetrics"></div>
       <span class="spacer"></span>
-      <button class="bar-toggle-btn" type="button" data-act="new-task"><svg class="icon" style="width:13px;height:13px"><use href="#i-plus"/></svg>新建任务</button>
+      <button class="bar-toggle-btn" type="button" data-act="new-task"><svg class="icon icon-sm"><use href="#i-plus"/></svg>新建任务</button>
     </div>
   </footer>
 
@@ -193,6 +193,7 @@
 <div id="dialogRoot"></div>
 <div class="toast-viewport" id="toastViewport" aria-live="polite"></div>
 
+<script src="behaviors.js"></script>
 <script>
 (function(){
 'use strict';
@@ -401,7 +402,7 @@ function viewProjects(){
   const activeCount = all.filter(p => p.status === 'active').length;
   const segVals = [['all', '全部'], ['active', '进行中'], ['risk', '风险'], ['paused', '已暂停'], ['done', '已完成']];
   const notice = (riskList.length && ui.projectStatus !== 'risk')
-    ? '<div class="notice notice-warn"><div class="notice-main"><svg class="icon notice-icon" style="width:16px;height:16px"><use href="#i-alert"/></svg><div class="notice-text"><span class="notice-title">' + riskList.length + ' 个项目处于风险状态</span><span class="notice-sub">' + riskList.map(p => esc(p.name)).join('、') + '</span></div></div><button class="link-btn" type="button" data-act="filter-risk">只看风险项目</button></div>'
+    ? '<div class="notice notice-warn"><div class="notice-main"><svg class="icon notice-icon"><use href="#i-alert"/></svg><div class="notice-text"><span class="notice-title">' + riskList.length + ' 个项目处于风险状态</span><span class="notice-sub">' + riskList.map(p => esc(p.name)).join('、') + '</span></div></div><button class="link-btn" type="button" data-act="filter-risk">只看风险项目</button></div>'
     : '';
   const body = list.length
     ? '<div class="table-wrap"><div class="table-scroll"><table class="table">' +
@@ -409,12 +410,12 @@ function viewProjects(){
         '<tbody>' + list.map(projectRowHTML).join('') + '</tbody>' +
       '</table></div>' +
       '<div class="table-foot"><span>共 ' + list.length + ' 个项目 · 进行中 ' + activeCount + ' 个 · 风险 ' + riskList.length + ' 个</span><span>按风险与计划完成日期排序</span></div></div>'
-    : '<div class="empty-panel"><svg class="icon" style="width:22px;height:22px"><use href="#i-folder"/></svg><span>' + (all.length ? '没有符合筛选条件的项目。调整筛选条件，或新建一个项目。' : '还没有项目，点击“新建项目”开始。') + '</span></div>';
-  return '<div class="page-head"><div class="page-title"><h1>项目</h1></div><div class="actions"><button class="btn btn-primary" type="button" data-act="new-project"><svg class="icon" style="width:14px;height:14px"><use href="#i-plus"/></svg>新建项目</button></div></div>' +
+    : '<div class="empty-panel"><svg class="icon icon-lg"><use href="#i-folder"/></svg><span>' + (all.length ? '没有符合筛选条件的项目。调整筛选条件，或新建一个项目。' : '还没有项目，点击“新建项目”开始。') + '</span></div>';
+  return '<div class="page-head"><div class="page-title"><h1>项目</h1></div><div class="actions"><button class="btn btn-primary" type="button" data-act="new-project"><svg class="icon icon-sm"><use href="#i-plus"/></svg>新建项目</button></div></div>' +
     notice +
     '<div class="section">' +
       '<div class="table-toolbar">' +
-        '<label class="search-box"><svg class="icon" style="width:14px;height:14px"><use href="#i-search"/></svg><input id="projectSearch" data-search="projectQuery" type="search" value="' + esc(ui.projectQuery) + '" placeholder="筛选项目、客户或负责人"></label>' +
+        '<label class="search-box"><svg class="icon icon-sm"><use href="#i-search"/></svg><input id="projectSearch" data-search="projectQuery" type="search" value="' + esc(ui.projectQuery) + '" placeholder="筛选项目、客户或负责人"></label>' +
         segHTML('projectStatus', ui.projectStatus, segVals) +
       '</div>' + body +
     '</div>';
@@ -423,7 +424,7 @@ function viewProjects(){
 /* ====================== 视图：项目详情 ====================== */
 function viewProject(){
   const p = projById(ui.projectId);
-  if (!p) return '<div class="page-head"><div class="page-title"><h1>项目</h1></div></div><div class="empty-panel"><svg class="icon" style="width:22px;height:22px"><use href="#i-folder"/></svg><span>项目不存在或已被删除。</span><button class="btn btn-sm" type="button" data-href="#/projects">返回项目列表</button></div>';
+  if (!p) return '<div class="page-head"><div class="page-title"><h1>项目</h1></div></div><div class="empty-panel"><svg class="icon icon-lg"><use href="#i-folder"/></svg><span>项目不存在或已被删除。</span><button class="btn btn-sm" type="button" data-href="#/projects">返回项目列表</button></div>';
   const ts = projectTasks(p.id);
   const prog = progressOf(p.id);
   const blocked = ts.filter(t => t.status === 'blocked').length;
@@ -432,7 +433,7 @@ function viewProject(){
   const msOverdue = ms.filter(m => !m.done && m.due && m.due < TODAY).length;
   let notice = '';
   if (p.status !== 'done' && (blocked || overdue || msOverdue)) {
-    notice = '<div class="notice notice-warn"><div class="notice-main"><svg class="icon notice-icon" style="width:16px;height:16px"><use href="#i-alert"/></svg><div class="notice-text"><span class="notice-title">' + (p.status === 'risk' ? '项目处于风险状态' : '需要关注') + '</span><span class="notice-sub">阻塞任务 ' + blocked + ' 项 · 逾期任务 ' + overdue + ' 项 · 逾期里程碑 ' + msOverdue + ' 个</span></div></div>' + (blocked ? '<button class="link-btn" type="button" data-act="filter-detail-blocked">只看阻塞任务</button>' : '') + '</div>';
+    notice = '<div class="notice notice-warn"><div class="notice-main"><svg class="icon notice-icon"><use href="#i-alert"/></svg><div class="notice-text"><span class="notice-title">' + (p.status === 'risk' ? '项目处于风险状态' : '需要关注') + '</span><span class="notice-sub">阻塞任务 ' + blocked + ' 项 · 逾期任务 ' + overdue + ' 项 · 逾期里程碑 ' + msOverdue + ' 个</span></div></div>' + (blocked ? '<button class="link-btn" type="button" data-act="filter-detail-blocked">只看阻塞任务</button>' : '') + '</div>';
   }
   const periodNote = (p.start && p.due)
     ? (p.status === 'done' ? '已按计划完成' : (p.due < TODAY ? '已超过计划完成日 ' + diffDays(p.due, TODAY) + ' 天' : '距计划完成还有 ' + diffDays(TODAY, p.due) + ' 天'))
@@ -458,12 +459,12 @@ function viewProject(){
         '<thead><tr><th>任务</th><th>负责人</th><th>状态</th><th>优先级</th><th>截止</th><th class="actions-cell">操作</th></tr></thead>' +
         '<tbody>' + taskRowsHTML(dt) + '</tbody></table></div>' +
         '<div class="table-foot"><span>共 ' + dt.length + ' 条 · 本项目任务 ' + ts.length + ' 条</span><span>点击任务标题可编辑</span></div></div>'
-    : '<div class="empty-panel"><svg class="icon" style="width:22px;height:22px"><use href="#i-list-checks"/></svg><span>' + (ts.length ? '没有符合筛选条件的任务。' : '还没有任务，点击右上角“新建任务”开始拆解。') + '</span></div>';
+    : '<div class="empty-panel"><svg class="icon icon-lg"><use href="#i-list-checks"/></svg><span>' + (ts.length ? '没有符合筛选条件的任务。' : '还没有任务，点击右上角“新建任务”开始拆解。') + '</span></div>';
 
-  return '<button class="link-btn back-link" type="button" data-href="#/projects"><svg class="icon" style="width:13px;height:13px"><use href="#i-arrow-left"/></svg>项目列表</button>' +
+  return '<button class="link-btn back-link" type="button" data-href="#/projects"><svg class="icon icon-sm"><use href="#i-arrow-left"/></svg>项目列表</button>' +
     '<div class="page-head">' +
       '<div class="page-title"><h1>' + esc(p.name) + '</h1>' + statusBadge(p.status) + '</div>' +
-      '<div class="actions"><button class="btn" type="button" data-act="edit-project" data-id="' + p.id + '"><svg class="icon" style="width:14px;height:14px"><use href="#i-pencil"/></svg>编辑</button><button class="btn btn-primary" type="button" data-act="new-task" data-id="' + p.id + '"><svg class="icon" style="width:14px;height:14px"><use href="#i-plus"/></svg>新建任务</button></div>' +
+      '<div class="actions"><button class="btn" type="button" data-act="edit-project" data-id="' + p.id + '"><svg class="icon icon-sm"><use href="#i-pencil"/></svg>编辑</button><button class="btn btn-primary" type="button" data-act="new-task" data-id="' + p.id + '"><svg class="icon icon-sm"><use href="#i-plus"/></svg>新建任务</button></div>' +
     '</div>' +
     notice +
     '<div class="sgroup"><h2 class="sgroup-title">项目信息</h2><div class="sgroup-list">' +
@@ -478,7 +479,7 @@ function viewProject(){
     '<div class="section">' +
       '<div class="section-title">任务 <span class="section-count">' + dt.length + '</span></div>' +
       '<div class="table-toolbar">' +
-        '<label class="search-box"><svg class="icon" style="width:14px;height:14px"><use href="#i-search"/></svg><input id="detailTaskSearch" data-search="detailTaskQuery" type="search" value="' + esc(ui.detailTaskQuery) + '" placeholder="筛选任务标题或负责人"></label>' +
+        '<label class="search-box"><svg class="icon icon-sm"><use href="#i-search"/></svg><input id="detailTaskSearch" data-search="detailTaskQuery" type="search" value="' + esc(ui.detailTaskQuery) + '" placeholder="筛选任务标题或负责人"></label>' +
         segHTML('detailTaskStatus', ui.detailTaskStatus, segVals) +
       '</div>' + tasksHTML +
     '</div>';
@@ -500,13 +501,13 @@ function viewTasks(){
         '<thead><tr><th>任务</th><th>负责人</th><th>状态</th><th>优先级</th><th>截止</th><th class="actions-cell">操作</th></tr></thead>' +
         '<tbody>' + taskRowsHTML(list, { showProject: true }) + '</tbody></table></div>' +
         '<div class="table-foot"><span>共 ' + list.length + ' 条 · 全部 ' + data.tasks.length + ' 条，已完成 ' + done + ' 条，阻塞 ' + blocked + ' 条</span><span>按状态与截止日期排序</span></div></div>'
-    : '<div class="empty-panel"><svg class="icon" style="width:22px;height:22px"><use href="#i-list-checks"/></svg><span>' + (data.tasks.length ? '没有符合条件的任务。调整筛选条件，或新建一条任务。' : '还没有任务，点击“新建任务”开始。') + '</span></div>';
-  return '<div class="page-head"><div class="page-title"><h1>任务</h1></div><div class="actions"><button class="btn btn-primary" type="button" data-act="new-task"><svg class="icon" style="width:14px;height:14px"><use href="#i-plus"/></svg>新建任务</button></div></div>' +
+    : '<div class="empty-panel"><svg class="icon icon-lg"><use href="#i-list-checks"/></svg><span>' + (data.tasks.length ? '没有符合条件的任务。调整筛选条件，或新建一条任务。' : '还没有任务，点击“新建任务”开始。') + '</span></div>';
+  return '<div class="page-head"><div class="page-title"><h1>任务</h1></div><div class="actions"><button class="btn btn-primary" type="button" data-act="new-task"><svg class="icon icon-sm"><use href="#i-plus"/></svg>新建任务</button></div></div>' +
     '<div class="section">' +
       '<div class="table-toolbar">' +
-        '<label class="search-box"><svg class="icon" style="width:14px;height:14px"><use href="#i-search"/></svg><input id="taskSearch" data-search="taskQuery" type="search" value="' + esc(ui.taskQuery) + '" placeholder="筛选任务、负责人或项目"></label>' +
+        '<label class="search-box"><svg class="icon icon-sm"><use href="#i-search"/></svg><input id="taskSearch" data-search="taskQuery" type="search" value="' + esc(ui.taskQuery) + '" placeholder="筛选任务、负责人或项目"></label>' +
         '<div class="hstack">' +
-          '<button class="popup-btn filter-btn" type="button" data-menu-trigger="projectFilter" aria-haspopup="menu"><span class="popup-value">' + esc(projLabel) + '</span><svg class="icon popup-chevron" style="width:13px;height:13px"><use href="#i-chevron-down"/></svg></button>' +
+          '<button class="popup-btn filter-btn" type="button" data-menu-trigger="projectFilter" aria-haspopup="menu"><span class="popup-value">' + esc(projLabel) + '</span><svg class="icon popup-chevron icon-sm"><use href="#i-chevron-down"/></svg></button>' +
           segHTML('taskStatus', ui.taskStatus, segVals) +
         '</div>' +
       '</div>' + body +
@@ -522,7 +523,7 @@ function viewTimeline(){
     ts: projectTasks(p.id).filter(t => t.start && t.due).sort((a, b) => a.start.localeCompare(b.start) || a.due.localeCompare(b.due))
   })).filter(g => g.ts.length);
   const head = '<div class="page-head"><div class="page-title"><h1>排期</h1></div></div>';
-  if (!groups.length) return head + '<div class="empty-panel"><svg class="icon" style="width:22px;height:22px"><use href="#i-calendar"/></svg><span>当前范围内没有带起止日期的任务。在任务里填写开始与截止日期后会出现在这里。</span></div>';
+  if (!groups.length) return head + '<div class="empty-panel"><svg class="icon icon-lg"><use href="#i-calendar"/></svg><span>当前范围内没有带起止日期的任务。在任务里填写开始与截止日期后会出现在这里。</span></div>';
   let minS = null, maxE = null;
   groups.forEach(g => {
     g.ts.forEach(t => { if (!minS || t.start < minS) minS = t.start; if (!maxE || t.due > maxE) maxE = t.due; });
@@ -577,8 +578,8 @@ function viewSettings(){
       '<div class="srow"><div class="srow-head"><div class="srow-text"><span class="srow-title">显示侧栏</span><span class="srow-desc">关闭后隐藏左侧导航与项目列表，主区域保持全宽。</span></div><div class="srow-ctrl"><label class="switch"><input type="checkbox" data-switch="sidebar" aria-label="显示侧栏"' + (collapsed ? '' : ' checked') + '><span class="slider"></span></label></div></div></div>' +
     '</div></div>' +
     '<div class="sgroup"><h2 class="sgroup-title">数据</h2><div class="sgroup-list">' +
-      '<div class="srow"><div class="srow-head"><div class="srow-text"><span class="srow-title">导出为 JSON</span><span class="srow-desc">下载全部项目（' + data.projects.length + ' 个）、任务（' + data.tasks.length + ' 条）与里程碑（' + data.milestones.length + ' 个），可用于备份或迁移。</span></div><div class="srow-ctrl"><button class="btn" type="button" data-act="export-data"><svg class="icon" style="width:14px;height:14px"><use href="#i-download"/></svg>导出</button></div></div></div>' +
-      '<div class="srow"><div class="srow-head"><div class="srow-text"><span class="srow-title">从 JSON 导入</span><span class="srow-desc">读取之前导出的文件并覆盖当前全部数据。</span></div><div class="srow-ctrl"><button class="btn" type="button" data-act="pick-import"><svg class="icon" style="width:14px;height:14px"><use href="#i-upload"/></svg>选择文件…</button></div></div></div>' +
+      '<div class="srow"><div class="srow-head"><div class="srow-text"><span class="srow-title">导出为 JSON</span><span class="srow-desc">下载全部项目（' + data.projects.length + ' 个）、任务（' + data.tasks.length + ' 条）与里程碑（' + data.milestones.length + ' 个），可用于备份或迁移。</span></div><div class="srow-ctrl"><button class="btn" type="button" data-act="export-data"><svg class="icon icon-sm"><use href="#i-download"/></svg>导出</button></div></div></div>' +
+      '<div class="srow"><div class="srow-head"><div class="srow-text"><span class="srow-title">从 JSON 导入</span><span class="srow-desc">读取之前导出的文件并覆盖当前全部数据。</span></div><div class="srow-ctrl"><button class="btn" type="button" data-act="pick-import"><svg class="icon icon-sm"><use href="#i-upload"/></svg>选择文件…</button></div></div></div>' +
       '<div class="srow"><div class="srow-head"><div class="srow-text"><span class="srow-title">恢复示例数据</span><span class="srow-desc">清除本机修改，恢复为内置示例项目与任务。</span></div><div class="srow-ctrl"><button class="btn btn-danger-outline" type="button" data-act="reset-data">恢复…</button></div></div></div>' +
     '</div>' +
     '<p class="sgroup-note">所有数据只保存在当前浏览器的 localStorage 中，不会上传。清理浏览器站点数据会一并清除。</p></div>' +
@@ -637,20 +638,11 @@ window.addEventListener('resize', function(){
     sidebarOpenMobile = false;
     syncSidebar();
   }
-  document.querySelectorAll('.seg').forEach(moveThumb);
+  window.ReimsUI.syncSegThumbs();
 });
 
-/* ====================== 分段控件滑块 ====================== */
-function moveThumb(seg){
-  const thumb = seg.querySelector('.seg-thumb');
-  const active = seg.querySelector('button[aria-checked="true"]');
-  if (!thumb || !active) return;
-  const s = seg.getBoundingClientRect();
-  const a = active.getBoundingClientRect();
-  if (!a.width) return;
-  thumb.style.width = a.width + 'px';
-  thumb.style.transform = 'translateX(' + (a.left - s.left - 2) + 'px)';
-}
+/* ====================== 分段控件滑块（实现见 behaviors.js） ====================== */
+const moveThumb = window.ReimsUI.moveThumb;
 
 /* ====================== 渲染入口 ====================== */
 function parseHash(){
@@ -720,7 +712,7 @@ function render(){
       } catch (e) {}
     }
   }
-  requestAnimationFrame(function(){ document.querySelectorAll('.seg').forEach(moveThumb); });
+  requestAnimationFrame(function(){ window.ReimsUI.syncSegThumbs(); });
 }
 
 /* ====================== Toast ====================== */
@@ -730,7 +722,7 @@ function toast(title, desc, kind){
   const el = document.createElement('div');
   el.className = 'toast ' + kind + ' is-open';
   el.setAttribute('role', kind === 'error' ? 'alert' : 'status');
-  el.innerHTML = '<div class="toast-main-row"><svg class="icon" style="width:16px;height:16px"><use href="#i-' + (kind === 'ok' ? 'check-circle' : 'alert') + '"/></svg><div class="toast-text"><div class="toast-title-row"><span class="toast-title">' + esc(title) + '</span></div>' + (desc ? '<span class="toast-desc">' + esc(desc) + '</span>' : '') + '</div></div>';
+  el.innerHTML = '<div class="toast-main-row"><svg class="icon"><use href="#i-' + (kind === 'ok' ? 'check-circle' : 'alert') + '"/></svg><div class="toast-text"><div class="toast-title-row"><span class="toast-title">' + esc(title) + '</span></div>' + (desc ? '<span class="toast-desc">' + esc(desc) + '</span>' : '') + '</div></div>';
   vp.appendChild(el);
   setTimeout(function(){
     el.setAttribute('data-state', 'closed');
@@ -927,7 +919,7 @@ function openMenu(anchor, items){
   if (menuAnchor && menuAnchor !== anchor) { menuAnchor.removeAttribute('data-state'); menuAnchor.setAttribute('aria-expanded', 'false'); }
   menu.innerHTML = items.map(function(it){
     return '<div class="menu-item is-check" role="menuitemradio" aria-checked="' + (!!it.checked) + '" data-menu-item data-act="' + it.act + '" data-id="' + (it.id || '') + '" data-val="' + esc(it.val || '') + '">' +
-      '<span class="menu-check">' + (it.checked ? '<svg class="icon" style="width:13px;height:13px"><use href="#i-check"/></svg>' : '') + '</span>' +
+      '<span class="menu-check">' + (it.checked ? '<svg class="icon icon-sm"><use href="#i-check"/></svg>' : '') + '</span>' +
       '<span class="menu-label">' + esc(it.label) + '</span></div>';
   }).join('');
   menu.hidden = false;
@@ -962,7 +954,7 @@ function openCmdk(){
   cmdk = { query: '', active: 0, items: [] };
   dialogRoot.innerHTML = '<div class="overlay" data-act="close-dialog"></div>' +
     '<div class="dialog cmdk-dialog" role="dialog" aria-modal="true" aria-label="搜索或跳转">' +
-      '<div class="cmdk-search-bar"><svg class="icon cmdk-search-ic" style="width:15px;height:15px"><use href="#i-search"/></svg><input class="cmdk-input" id="cmdkInput" type="text" placeholder="搜索项目、任务或操作" autocomplete="off" spellcheck="false"><kbd class="cmdk-kbd">Esc</kbd></div>' +
+      '<div class="cmdk-search-bar"><svg class="icon cmdk-search-ic icon-sm"><use href="#i-search"/></svg><input class="cmdk-input" id="cmdkInput" type="text" placeholder="搜索项目、任务或操作" autocomplete="off" spellcheck="false"><kbd class="cmdk-kbd">Esc</kbd></div>' +
       '<div class="cmdk-list" id="cmdkList"></div>' +
     '</div>';
   updateCmdkList();
@@ -1006,7 +998,7 @@ function updateCmdkList(){
       cur = it.group;
     }
     html += '<div class="cmdk-row' + (i === cmdk.active ? ' is-active' : '') + '" data-cmdk-index="' + i + '">' +
-      '<span class="cmdk-row-left"><svg class="icon" style="width:15px;height:15px"><use href="#i-' + it.icon + '"/></svg><span class="cmdk-row-label">' + esc(it.label) + '</span></span>' +
+      '<span class="cmdk-row-left"><svg class="icon icon-sm"><use href="#i-' + it.icon + '"/></svg><span class="cmdk-row-label">' + esc(it.label) + '</span></span>' +
       '<span class="cmdk-row-hint">' + esc(it.hint) + '</span></div>';
   });
   if (cur !== null) html += '</div>';
@@ -1191,12 +1183,8 @@ document.addEventListener('keydown', function(e){
     e.preventDefault();
     const seg = radio.closest('.seg');
     const btns = Array.prototype.slice.call(seg.querySelectorAll('button'));
-    const i = btns.indexOf(radio);
-    let next = i;
-    if (e.key === 'Home') next = 0;
-    else if (e.key === 'End') next = btns.length - 1;
-    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (i - 1 + btns.length) % btns.length;
-    else next = (i + 1) % btns.length;
+    const next = window.ReimsUI.nextRadioIndex(e.key, btns.indexOf(radio), btns.length);
+    if (next < 0) return;
     const segName = seg.dataset.seg;
     btns[next].focus();
     btns[next].click();

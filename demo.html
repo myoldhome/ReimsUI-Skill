@@ -66,16 +66,16 @@
     </div>
     <div class="titlebar-center-zone">
       <button class="cmd-trigger" type="button" aria-label="搜索或跳转 (Ctrl+K)">
-        <span class="cmd-trigger-left"><svg class="icon" style="width:13px;height:13px"><use href="#i-search"/></svg><span>搜索或跳转</span></span>
+        <span class="cmd-trigger-left"><svg class="icon icon-sm"><use href="#i-search"/></svg><span>搜索或跳转</span></span>
         <kbd class="cmd-trigger-kbd">Ctrl K</kbd>
       </button>
     </div>
     <div class="titlebar-right">
-      <button class="theme-toggle" id="themeBtn" type="button" aria-label="切换深浅色"><svg class="icon" style="width:14px;height:14px"><use id="themeIcon" href="#i-moon"/></svg></button>
+      <button class="theme-toggle" id="themeBtn" type="button" aria-label="切换深浅色"><svg class="icon icon-sm"><use id="themeIcon" href="#i-moon"/></svg></button>
       <div class="win-controls">
-        <button class="win-btn" type="button" aria-label="最小化"><svg class="icon" style="width:14px;height:14px"><use href="#i-minus"/></svg></button>
-        <button class="win-btn" type="button" aria-label="最大化"><svg class="icon" style="width:12px;height:12px"><use href="#i-square"/></svg></button>
-        <button class="win-btn close" type="button" aria-label="关闭"><svg class="icon" style="width:15px;height:15px"><use href="#i-x"/></svg></button>
+        <button class="win-btn" type="button" aria-label="最小化"><svg class="icon icon-sm"><use href="#i-minus"/></svg></button>
+        <button class="win-btn" type="button" aria-label="最大化"><svg class="icon icon-xs"><use href="#i-square"/></svg></button>
+        <button class="win-btn close" type="button" aria-label="关闭"><svg class="icon icon-sm"><use href="#i-x"/></svg></button>
       </div>
     </div>
   </header>
@@ -87,7 +87,7 @@
       <aside class="sidebar">
         <div class="sidebar-head">
           <span>工作区</span>
-          <button class="icon-btn sm" type="button" aria-label="新建会话"><svg class="icon" style="width:15px;height:15px"><use href="#i-plus"/></svg></button>
+          <button class="icon-btn sm" type="button" aria-label="新建会话"><svg class="icon icon-sm"><use href="#i-plus"/></svg></button>
         </div>
         <nav class="nav" aria-label="主导航">
           <div class="nav-group nav-scroll">
@@ -139,7 +139,7 @@
           </div>
           <div class="chat-head-meta hstack">
             <span class="badge badge-ok"><span class="badge-dot"></span>在线</span>
-            <button class="icon-btn sm" type="button" aria-label="分享会话"><svg class="icon" style="width:15px;height:15px"><use href="#i-copy"/></svg></button>
+            <button class="icon-btn sm" type="button" aria-label="分享会话"><svg class="icon icon-sm"><use href="#i-copy"/></svg></button>
           </div>
         </header>
 
@@ -152,7 +152,7 @@
                 <span class="msg-role">你</span>
                 <span class="msg-time">14:20</span>
                 <span class="msg-actions">
-                  <button class="icon-btn sm" type="button" aria-label="复制"><svg class="icon" style="width:14px;height:14px"><use href="#i-copy"/></svg></button>
+                  <button class="icon-btn sm" type="button" aria-label="复制"><svg class="icon icon-sm"><use href="#i-copy"/></svg></button>
                 </span>
               </header>
               <div class="msg-body">
@@ -166,13 +166,13 @@
                 <span class="msg-role">助手</span>
                 <span class="msg-time">14:20</span>
                 <span class="msg-actions">
-                  <button class="icon-btn sm" type="button" aria-label="复制回复"><svg class="icon" style="width:14px;height:14px"><use href="#i-copy"/></svg></button>
-                  <button class="icon-btn sm" type="button" aria-label="重新生成"><svg class="icon" style="width:14px;height:14px"><use href="#i-refresh"/></svg></button>
+                  <button class="icon-btn sm" type="button" aria-label="复制回复"><svg class="icon icon-sm"><use href="#i-copy"/></svg></button>
+                  <button class="icon-btn sm" type="button" aria-label="重新生成"><svg class="icon icon-sm"><use href="#i-refresh"/></svg></button>
                 </span>
               </header>
               <div class="msg-body">
                 <details class="reasoning">
-                  <summary><svg class="icon" style="width:13px;height:13px"><use href="#i-chevron-right"/></svg>已思考 3 秒</summary>
+                  <summary><svg class="icon icon-sm"><use href="#i-chevron-right"/></svg>已思考 3 秒</summary>
                   <div class="reasoning-body">先确认 Linux 上是否通过，再对比 Windows 的路径分隔符与临时目录清理行为。</div>
                 </details>
 
@@ -186,7 +186,7 @@
                 <div class="codeblock">
                   <div class="codeblock-head">
                     <span class="codeblock-lang">ts · export.test.ts</span>
-                    <button class="icon-btn sm" type="button" aria-label="复制代码"><svg class="icon" style="width:14px;height:14px"><use href="#i-copy"/></svg></button>
+                    <button class="icon-btn sm" type="button" aria-label="复制代码"><svg class="icon icon-sm"><use href="#i-copy"/></svg></button>
                   </div>
 <pre><code>const out = path.join(tmp, 'out', 'export.csv')
 await exportCsv(rows, out)
@@ -199,7 +199,7 @@ expect(toPosix(out)).toBe('out/export.csv')   // 断言前统一成 POSIX 分隔
                     <span class="tool-call-name">运行测试</span>
                     <span class="tool-call-args">pnpm vitest run export.test.ts</span>
                     <span class="tool-call-dur">1.8 s</span>
-                    <svg class="icon tool-call-chevron" style="width:14px;height:14px"><use href="#i-chevron-right"/></svg>
+                    <svg class="icon tool-call-chevron icon-sm"><use href="#i-chevron-right"/></svg>
                   </summary>
                   <div class="tool-call-body">✓ export.test.ts (12)
   ✓ 写入表头与转义字段 4ms
@@ -231,14 +231,14 @@ Test Files  1 passed (1)</div>
           <form class="composer" onsubmit="return false">
             <div class="composer-box">
               <div class="composer-attachments">
-                <span class="attachment-chip"><svg class="icon" style="width:13px;height:13px"><use href="#i-file"/></svg><span>export.test.ts</span><button class="attachment-x" type="button" aria-label="移除附件"><svg class="icon" style="width:11px;height:11px"><use href="#i-x"/></svg></button></span>
+                <span class="attachment-chip"><svg class="icon icon-sm"><use href="#i-file"/></svg><span>export.test.ts</span><button class="attachment-x" type="button" aria-label="移除附件"><svg class="icon icon-xs"><use href="#i-x"/></svg></button></span>
               </div>
               <textarea class="composer-input" rows="1" placeholder="给助手发消息，Enter 发送，Shift+Enter 换行"></textarea>
               <div class="composer-row">
                 <button class="icon-btn sm" type="button" aria-label="添加附件"><svg class="icon"><use href="#i-paperclip"/></svg></button>
                 <button class="popup-btn" type="button" aria-haspopup="menu">
                   <span class="popup-value">deepseek-v4 <span class="popup-detail">128K</span></span>
-                  <svg class="icon popup-chevron" style="width:13px;height:13px"><use href="#i-chevron-down"/></svg>
+                  <svg class="icon popup-chevron icon-sm"><use href="#i-chevron-down"/></svg>
                 </button>
                 <button class="btn btn-primary composer-send" type="submit" aria-label="发送"><svg class="icon"><use href="#i-arrow-up"/></svg></button>
               </div>
@@ -255,8 +255,8 @@ Test Files  1 passed (1)</div>
           <div class="page-head">
             <div class="page-title"><h1>模型服务</h1></div>
             <div class="actions">
-              <button class="btn" type="button"><svg class="icon" style="width:14px;height:14px"><use href="#i-refresh"/></svg>检测延迟</button>
-              <button class="btn btn-primary" type="button"><svg class="icon" style="width:14px;height:14px"><use href="#i-plus"/></svg>添加服务商</button>
+              <button class="btn" type="button"><svg class="icon icon-sm"><use href="#i-refresh"/></svg>检测延迟</button>
+              <button class="btn btn-primary" type="button"><svg class="icon icon-sm"><use href="#i-plus"/></svg>添加服务商</button>
             </div>
           </div>
 
@@ -300,7 +300,7 @@ Test Files  1 passed (1)</div>
 
           <div class="notice notice-info">
             <div class="notice-main">
-              <svg class="icon notice-icon" style="width:16px;height:16px"><use href="#i-info"/></svg>
+              <svg class="icon notice-icon"><use href="#i-info"/></svg>
               <div class="notice-text">
                 <span class="notice-title">密钥不写入配置文件</span>
                 <span class="notice-sub">统一存放在系统凭据库，按服务商隔离读取。</span>
@@ -313,7 +313,7 @@ Test Files  1 passed (1)</div>
             <div class="section-title">模型清单 <span class="section-count">4</span></div>
             <div class="table-toolbar">
               <label class="search-box">
-                <svg class="icon" style="width:14px;height:14px"><use href="#i-search"/></svg>
+                <svg class="icon icon-sm"><use href="#i-search"/></svg>
                 <input type="search" placeholder="筛选模型或服务商">
               </label>
               <div class="seg" role="radiogroup" aria-label="模型筛选">
@@ -346,7 +346,7 @@ Test Files  1 passed (1)</div>
                       <td class="num">¥2.00</td>
                       <td class="num">¥8.00</td>
                       <td><span class="badge badge-ok"><span class="badge-dot"></span>已启用</span></td>
-                      <td class="actions-cell"><button class="icon-btn sm" type="button" aria-label="复制模型名"><svg class="icon" style="width:14px;height:14px"><use href="#i-copy"/></svg></button></td>
+                      <td class="actions-cell"><button class="icon-btn sm" type="button" aria-label="复制模型名"><svg class="icon icon-sm"><use href="#i-copy"/></svg></button></td>
                     </tr>
                     <tr>
                       <td class="primary">deepseek-lite</td>
@@ -355,7 +355,7 @@ Test Files  1 passed (1)</div>
                       <td class="num">¥1.00</td>
                       <td class="num">¥4.00</td>
                       <td><span class="badge badge-ok"><span class="badge-dot"></span>已启用</span></td>
-                      <td class="actions-cell"><button class="icon-btn sm" type="button" aria-label="复制模型名"><svg class="icon" style="width:14px;height:14px"><use href="#i-copy"/></svg></button></td>
+                      <td class="actions-cell"><button class="icon-btn sm" type="button" aria-label="复制模型名"><svg class="icon icon-sm"><use href="#i-copy"/></svg></button></td>
                     </tr>
                     <tr>
                       <td class="primary">qwen3-32b</td>
@@ -364,7 +364,7 @@ Test Files  1 passed (1)</div>
                       <td class="num">—</td>
                       <td class="num">—</td>
                       <td><span class="badge badge-ok"><span class="badge-dot"></span>已启用</span></td>
-                      <td class="actions-cell"><button class="icon-btn sm" type="button" aria-label="复制模型名"><svg class="icon" style="width:14px;height:14px"><use href="#i-copy"/></svg></button></td>
+                      <td class="actions-cell"><button class="icon-btn sm" type="button" aria-label="复制模型名"><svg class="icon icon-sm"><use href="#i-copy"/></svg></button></td>
                     </tr>
                     <tr data-selected>
                       <td class="primary">glm-5-air</td>
@@ -435,7 +435,7 @@ Test Files  1 passed (1)</div>
                   <div class="srow-ctrl">
                     <button class="popup-btn" type="button" aria-haspopup="menu">
                       <span class="popup-value">deepseek-v4</span>
-                      <svg class="icon popup-chevron" style="width:13px;height:13px"><use href="#i-chevron-down"/></svg>
+                      <svg class="icon popup-chevron icon-sm"><use href="#i-chevron-down"/></svg>
                     </button>
                   </div>
                 </div>
@@ -588,17 +588,17 @@ Test Files  1 passed (1)</div>
             <div class="section-title">提示条</div>
             <div class="demo-stack">
               <div class="notice notice-info">
-                <div class="notice-main"><svg class="icon notice-icon" style="width:16px;height:16px"><use href="#i-info"/></svg><div class="notice-text"><span class="notice-title">发现新版本 0.4.2</span><span class="notice-sub">更新包含对话导出与更低的空闲内存占用。</span></div></div>
+                <div class="notice-main"><svg class="icon notice-icon"><use href="#i-info"/></svg><div class="notice-text"><span class="notice-title">发现新版本 0.4.2</span><span class="notice-sub">更新包含对话导出与更低的空闲内存占用。</span></div></div>
                 <button class="btn btn-sm" type="button">查看更新</button>
               </div>
               <div class="notice notice-warn">
-                <div class="notice-main"><svg class="icon notice-icon" style="width:16px;height:16px"><use href="#i-alert"/></svg><div class="notice-text"><span class="notice-title">Ollama 本地服务未启动</span></div></div>
+                <div class="notice-main"><svg class="icon notice-icon"><use href="#i-alert"/></svg><div class="notice-text"><span class="notice-title">Ollama 本地服务未启动</span></div></div>
               </div>
               <div class="notice notice-ok">
-                <div class="notice-main"><svg class="icon notice-icon" style="width:16px;height:16px"><use href="#i-check-circle"/></svg><div class="notice-text"><span class="notice-title">已导出 1 个会话到 exports/</span></div></div>
+                <div class="notice-main"><svg class="icon notice-icon"><use href="#i-check-circle"/></svg><div class="notice-text"><span class="notice-title">已导出 1 个会话到 exports/</span></div></div>
               </div>
               <div class="notice notice-error">
-                <div class="notice-main"><svg class="icon notice-icon" style="width:16px;height:16px"><use href="#i-alert"/></svg><div class="notice-text"><span class="notice-title">请求被拒绝（401）：密钥已失效，请到模型服务页更新。</span></div></div>
+                <div class="notice-main"><svg class="icon notice-icon"><use href="#i-alert"/></svg><div class="notice-text"><span class="notice-title">请求被拒绝（401）：密钥已失效，请到模型服务页更新。</span></div></div>
               </div>
             </div>
           </div>
@@ -626,17 +626,17 @@ Test Files  1 passed (1)</div>
 
               <div class="menu is-open" role="menu">
                 <div class="menu-group-label">会话</div>
-                <div class="menu-item" role="menuitem"><svg class="icon" style="width:15px;height:15px"><use href="#i-refresh"/></svg><span class="menu-label">重新生成标题</span><span class="menu-shortcut">F2</span></div>
-                <div class="menu-item" role="menuitem" data-highlighted><svg class="icon" style="width:15px;height:15px"><use href="#i-copy"/></svg><span class="menu-label">复制为 Markdown</span><span class="menu-shortcut">Ctrl C</span></div>
-                <div class="menu-item" role="menuitem"><svg class="icon" style="width:15px;height:15px"><use href="#i-file"/></svg><span class="menu-label">导出会话…</span><span class="menu-shortcut">Ctrl E</span></div>
+                <div class="menu-item" role="menuitem"><svg class="icon icon-sm"><use href="#i-refresh"/></svg><span class="menu-label">重新生成标题</span><span class="menu-shortcut">F2</span></div>
+                <div class="menu-item" role="menuitem" data-highlighted><svg class="icon icon-sm"><use href="#i-copy"/></svg><span class="menu-label">复制为 Markdown</span><span class="menu-shortcut">Ctrl C</span></div>
+                <div class="menu-item" role="menuitem"><svg class="icon icon-sm"><use href="#i-file"/></svg><span class="menu-label">导出会话…</span><span class="menu-shortcut">Ctrl E</span></div>
                 <div class="menu-sep"></div>
-                <div class="menu-item danger" role="menuitem"><svg class="icon" style="width:15px;height:15px"><use href="#i-trash"/></svg><span class="menu-label">删除会话</span><span class="menu-shortcut">Del</span></div>
+                <div class="menu-item danger" role="menuitem"><svg class="icon icon-sm"><use href="#i-trash"/></svg><span class="menu-label">删除会话</span><span class="menu-shortcut">Del</span></div>
               </div>
 
               <div class="demo-stack">
                 <div class="toast ok is-open" role="status">
                   <div class="toast-main-row">
-                    <svg class="icon" style="width:16px;height:16px"><use href="#i-check-circle"/></svg>
+                    <svg class="icon"><use href="#i-check-circle"/></svg>
                     <div class="toast-text">
                       <div class="toast-title-row"><span class="toast-title">已导出会话</span></div>
                       <span class="toast-desc">exports/2026-12-30-session.md · 218 KB</span>
@@ -645,7 +645,7 @@ Test Files  1 passed (1)</div>
                 </div>
                 <div class="toast error is-open" role="alert">
                   <div class="toast-main-row">
-                    <svg class="icon" style="width:16px;height:16px"><use href="#i-alert"/></svg>
+                    <svg class="icon"><use href="#i-alert"/></svg>
                     <div class="toast-text">
                       <div class="toast-title-row"><span class="toast-title">连接中断</span><span class="toast-code">ECONNRESET</span></div>
                       <span class="toast-desc">上游服务在流式输出时断开，已保留已生成内容。</span>
@@ -663,7 +663,7 @@ Test Files  1 passed (1)</div>
             <div class="section-title">空状态、骨架与表单</div>
             <div class="demo-grid">
               <div class="empty-panel">
-                <svg class="icon" style="width:22px;height:22px"><use href="#i-chat"/></svg>
+                <svg class="icon icon-lg"><use href="#i-chat"/></svg>
                 <span>还没有会话，点击左上角 ＋ 开始第一个任务。</span>
               </div>
               <div class="skeleton-list">
@@ -694,19 +694,19 @@ Test Files  1 passed (1)</div>
             <div class="section-title">命令面板（静态示意）</div>
             <div class="dialog cmdk-dialog demo-inline" style="position:relative;left:auto;top:auto;transform:none;width:560px;animation:none">
               <div class="cmdk-search-bar">
-                <svg class="icon cmdk-search-ic" style="width:15px;height:15px"><use href="#i-search"/></svg>
+                <svg class="icon cmdk-search-ic icon-sm"><use href="#i-search"/></svg>
                 <input class="cmdk-input" type="text" placeholder="搜索会话、模型或命令">
                 <kbd class="cmdk-kbd">Esc</kbd>
               </div>
               <div class="cmdk-list">
                 <div class="cmdk-group">
                   <div class="cmdk-group-title">会话</div>
-                  <div class="cmdk-row is-active"><span class="cmdk-row-left"><svg class="icon" style="width:15px;height:15px"><use href="#i-chat"/></svg>重构导出模块的单元测试</span><span class="cmdk-row-hint">今天 14:20</span></div>
-                  <div class="cmdk-row"><span class="cmdk-row-left"><svg class="icon" style="width:15px;height:15px"><use href="#i-chat"/></svg>整理 Q4 客户回访纪要</span><span class="cmdk-row-hint">昨天 09:41</span></div>
+                  <div class="cmdk-row is-active"><span class="cmdk-row-left"><svg class="icon icon-sm"><use href="#i-chat"/></svg>重构导出模块的单元测试</span><span class="cmdk-row-hint">今天 14:20</span></div>
+                  <div class="cmdk-row"><span class="cmdk-row-left"><svg class="icon icon-sm"><use href="#i-chat"/></svg>整理 Q4 客户回访纪要</span><span class="cmdk-row-hint">昨天 09:41</span></div>
                 </div>
                 <div class="cmdk-group has-sep">
                   <div class="cmdk-group-title">命令</div>
-                  <div class="cmdk-row"><span class="cmdk-row-left"><svg class="icon" style="width:15px;height:15px"><use href="#i-sliders"/></svg>打开设置</span><span class="cmdk-row-hint">Ctrl ,</span></div>
+                  <div class="cmdk-row"><span class="cmdk-row-left"><svg class="icon icon-sm"><use href="#i-sliders"/></svg>打开设置</span><span class="cmdk-row-hint">Ctrl ,</span></div>
                 </div>
               </div>
             </div>
@@ -731,13 +731,15 @@ Test Files  1 passed (1)</div>
         <span class="status-metric ok"><span class="status-label">延迟</span><span class="status-value">412 ms</span></span>
       </div>
       <span class="spacer"></span>
-      <button class="bar-toggle-btn" type="button"><svg class="icon" style="width:13px;height:13px"><use href="#i-terminal"/></svg>日志</button>
+      <button class="bar-toggle-btn" type="button"><svg class="icon icon-sm"><use href="#i-terminal"/></svg>日志</button>
     </div>
   </footer>
 
 </div>
 
+<script src="examples/behaviors.js"></script>
 <script>
+  const { moveThumb, syncSegThumbs, nextRadioIndex } = window.ReimsUI;
   const root = document.documentElement;
   const themeIcon = document.getElementById('themeIcon');
   const themeBtn = document.getElementById('themeBtn');
@@ -765,21 +767,11 @@ Test Files  1 passed (1)</div>
       document.querySelectorAll('.pane').forEach(p => p.classList.toggle('is-active', p.dataset.pane === target));
       document.getElementById('chatTitle').textContent = btn.dataset.title || '重构导出模块的单元测试';
       // 刚显示出来的 pane 里，.seg 滑块此前宽度为 0，需要重新量一次
-      requestAnimationFrame(() => document.querySelectorAll('.seg').forEach(moveThumb));
+      requestAnimationFrame(() => syncSegThumbs());
     });
   });
 
-  // 分段控件
-  function moveThumb(seg) {
-    const thumb = seg.querySelector('.seg-thumb');
-    const active = seg.querySelector('button[aria-checked="true"]');
-    if (!thumb || !active) return;
-    const s = seg.getBoundingClientRect();
-    const a = active.getBoundingClientRect();
-    if (!a.width) return;
-    thumb.style.width = a.width + 'px';
-    thumb.style.transform = 'translateX(' + (a.left - s.left - 2) + 'px)';
-  }
+  // 分段控件（滑块定位见 examples/behaviors.js）
   document.querySelectorAll('.seg button').forEach(btn => {
     btn.addEventListener('click', () => {
       const seg = btn.closest('.seg');
@@ -791,17 +783,10 @@ Test Files  1 passed (1)</div>
   // radiogroup 键盘约定：左右／上下方向键切换并聚焦
   document.querySelectorAll('.seg').forEach(seg => {
     seg.addEventListener('keydown', e => {
-      const keys = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'];
-      if (!keys.includes(e.key)) return;
       const btns = [...seg.querySelectorAll('button')];
-      const i = btns.indexOf(document.activeElement);
-      if (i < 0) return;
+      const next = nextRadioIndex(e.key, btns.indexOf(document.activeElement), btns.length);
+      if (next < 0) return;
       e.preventDefault();
-      let next = i;
-      if (e.key === 'Home') next = 0;
-      else if (e.key === 'End') next = btns.length - 1;
-      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (i - 1 + btns.length) % btns.length;
-      else next = (i + 1) % btns.length;
       btns[next].focus();
       btns[next].click();
     });
@@ -841,9 +826,9 @@ Test Files  1 passed (1)</div>
   const initialTheme = params.get('theme');
   requestAnimationFrame(() => {
     applyTheme(['light', 'dark', 'system'].includes(initialTheme) ? initialTheme : 'light');
-    document.querySelectorAll('.seg').forEach(moveThumb);
+    syncSegThumbs();
   });
-  window.addEventListener('resize', () => document.querySelectorAll('.seg').forEach(moveThumb));
+  window.addEventListener('resize', () => syncSegThumbs());
 </script>
 </body>
 </html>
