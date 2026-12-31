@@ -66,7 +66,7 @@
 .cmd-trigger-kbd {
   height: 18px; padding: 0 5px; display: inline-flex; align-items: center; border-radius: 4px;
   border: 1px solid var(--border); background: var(--v2-raised); font-family: var(--font-mono);
-  font-size: 10px; color: var(--text-3);
+  font-size: var(--fs-11); color: var(--text-3);
 }
 .cmd-trigger-compact { display: none; }
 @media (max-width: 1040px) {
@@ -92,7 +92,7 @@
   transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
 .win-btn:hover { background: var(--surface-hover); color: var(--text); }
-.win-btn.close:hover { background: #e81123; color: #fff; }
+.win-btn.close:hover { background: #e81123; color: #fff; } /* lint-ok: Windows 关闭按钮悬停色为平台固定值（SKILL.md 例外条款） */
 .win-btn:focus-visible { border-radius: 0; }
 
 /* ── 工作区与侧栏 ───────────────────────────────────────── */
@@ -122,7 +122,7 @@
 .nav-spacer { flex: 1 1 auto; min-height: 12px; }
 .nav-section-heading {
   height: 24px; padding: 10px 10px 0; display: flex; align-items: center;
-  font-size: 11px; font-weight: 600; color: var(--text-3);
+  font-size: var(--fs-11); font-weight: var(--fw-strong); color: var(--text-3);
   letter-spacing: 0; white-space: nowrap;
 }
 .nav-footer-group { flex-shrink: 0; padding-top: 8px; border-top: 1px solid var(--border); }
@@ -133,14 +133,14 @@
   display: flex; align-items: center; gap: 8px;
   border: none; border-radius: 6px; border-color: transparent;
   background: transparent; color: var(--text);
-  font-size: var(--fs-13); font-weight: 500; text-align: start; cursor: pointer;
+  font-size: var(--fs-13); font-weight: var(--fw-medium); text-align: start; cursor: pointer;
   transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform var(--dur-press) var(--ease-out);
 }
 .nav-item:hover { background: var(--surface-hover); }
 .nav-item:active { transform: scale(0.99); }
-.nav-item.is-parent { font-weight: 600; }
+.nav-item.is-parent { font-weight: var(--fw-strong); }
 .nav-item[aria-selected="true"], .nav-item[aria-current="page"] {
-  background: var(--v2-nav-active); color: var(--v2-nav-active-fg); font-weight: 600;
+  background: var(--v2-nav-active); color: var(--v2-nav-active-fg); font-weight: var(--fw-strong);
 }
 .nav-item:focus-visible { border-radius: 6px; }
 
@@ -154,11 +154,11 @@
 .nav-count-pill {
   height: 18px; min-width: 18px; padding: 0 6px; border-radius: 999px; display: inline-flex;
   align-items: center; justify-content: center; background: var(--surface-active);
-  color: var(--text-2); font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+  color: var(--text-2); font-family: var(--font-mono); font-size: var(--fs-11); font-weight: var(--fw-strong);
   font-variant-numeric: tabular-nums;
 }
 .nav-item-trailing { display: inline-flex; align-items: center; flex-shrink: 0; }
-.nav-item.is-ghost { margin-top: 4px; color: var(--text-3); font-weight: 400; }
+.nav-item.is-ghost { margin-top: 4px; color: var(--text-3); font-weight: var(--fw-regular); }
 .nav-item.is-ghost:hover { color: var(--text); }
 .nav-item.is-ghost .nav-icon-slot { color: inherit; }
 

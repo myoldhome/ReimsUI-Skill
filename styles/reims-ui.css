@@ -2,9 +2,13 @@
    reims-ui-skill · 入口（按顺序引入即可，勿调换顺序：后面的文件会覆盖前面的同名规则）
    用法：<link rel="stylesheet" href="styles/reims-ui.css">
    只要外壳/组件、不需要 AI 对话扩展时，删掉最后一行 @import 即可。
+
+   层叠说明：所有规则都放进 @layer reims。项目里未分层的自有样式（普通 <style> /
+   引入的其它 CSS）会自然覆盖本套件，无需提高优先级或写 !important；如需继续
+   叠加自己的分层，按 @layer 声明顺序放在 reims 之后即可。
    ========================================================================== */
-@import url("./reims-tokens.css");
-@import url("./reims-base.css");
-@import url("./reims-shell.css");
-@import url("./reims-components.css");
-@import url("./reims-ai.css");
+@import url("./reims-tokens.css") layer(reims);
+@import url("./reims-base.css") layer(reims);
+@import url("./reims-shell.css") layer(reims);
+@import url("./reims-components.css") layer(reims);
+@import url("./reims-ai.css") layer(reims);

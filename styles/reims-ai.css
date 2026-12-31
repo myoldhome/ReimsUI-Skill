@@ -26,7 +26,7 @@
 /* 单条消息 */
 .msg { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .msg-head { display: flex; align-items: center; gap: 8px; min-height: 20px; font-size: var(--fs-12); color: var(--text-3); }
-.msg-role { font-size: 12.5px; font-weight: var(--fw-medium); color: var(--text-2); }
+.msg-role { font-size: var(--fs-12); font-weight: var(--fw-medium); color: var(--text-2); }
 .msg-time { font-variant-numeric: tabular-nums; }
 .msg-actions { margin-inline-start: auto; display: inline-flex; align-items: center; gap: 2px; opacity: 0; transition: opacity var(--dur-fast) var(--ease-out); }
 .msg:hover .msg-actions, .msg:focus-within .msg-actions { opacity: 1; }
@@ -58,12 +58,12 @@
   height: 32px; padding: 0 6px 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
   border-bottom: 1px solid var(--border); font-size: var(--fs-12); color: var(--text-3);
 }
-.codeblock-lang { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.02em; }
+.codeblock-lang { font-family: var(--font-mono); font-size: var(--fs-12); letter-spacing: 0.02em; }
 .codeblock pre { margin: 0; padding: 12px 14px; overflow-x: auto; font-family: var(--font-mono); font-size: var(--fs-12); line-height: 1.6; color: var(--text-code); user-select: text; tab-size: 2; }
 .codeblock code { font-family: inherit; background: none; padding: 0; color: inherit; }
 
 /* 工具调用 / 子任务：可展开的真实记录行 */
-.tool-call { margin-top: 10px; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface-1); overflow: hidden; font-size: 12.5px; }
+.tool-call { margin-top: 10px; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface-1); overflow: hidden; font-size: var(--fs-13); }
 .tool-call > summary { list-style: none; display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 10px; cursor: pointer; user-select: none; }
 .tool-call > summary::-webkit-details-marker { display: none; }
 .tool-call > summary:hover { background: var(--surface-hover); }
@@ -137,13 +137,13 @@
 .composer-row .popup-btn { height: 28px; min-width: 0; }
 .composer-send { width: 30px; height: 30px; padding: 0; border-radius: var(--r-md); margin-inline-start: auto; }
 .composer-send:disabled { opacity: 0.4; box-shadow: none; }
-.composer-hint { margin-top: 6px; text-align: center; font-size: 11.5px; color: var(--text-3); }
+.composer-hint { margin-top: 6px; text-align: center; font-size: var(--fs-12); color: var(--text-3); }
 
 /* 侧栏里的会话条目：沿用 .nav-item，只补一行时间/计数的排版 */
 .conv-item { height: auto; min-height: 32px; padding: 6px 10px; align-items: flex-start; }
 .conv-item .nav-label { display: flex; flex-direction: column; gap: 2px; white-space: normal; }
 .conv-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.conv-sub { font-size: 11px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.conv-sub { font-size: var(--fs-11); color: var(--text-3); font-variant-numeric: tabular-nums; }
 .conv-item[aria-selected="true"] .conv-sub { color: inherit; opacity: 0.75; }
 
 @media (max-width: 768px) {

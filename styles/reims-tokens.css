@@ -173,6 +173,7 @@
   --danger-soft: rgba(255, 59, 48, 0.10);
   --danger-border: rgba(255, 59, 48, 0.28);
   --danger-text: #d70015;
+  --danger-solid: #d70015;     /* 实心危险底（计数徽标等）：白字对比度约 5.4:1，达到 WCAG AA */
   --notice-soft: rgba(255, 159, 10, 0.10);
   --notice-border: rgba(255, 159, 10, 0.28);
 
@@ -269,6 +270,7 @@
   --danger-soft: rgba(255, 69, 58, 0.15);
   --danger-border: rgba(255, 69, 58, 0.34);
   --danger-text: #ff8b83;
+  --danger-solid: #d70015;     /* 与浅色同值：白字压在实心危险底上，不随主题变浅 */
   --notice-soft: rgba(255, 214, 10, 0.10);
   --notice-border: rgba(255, 214, 10, 0.28);
 
