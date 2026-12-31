@@ -6,7 +6,9 @@ reims-ui-skill 是一套面向桌面端与 Web 应用的纯 CSS 界面套件与 
 
 - 上游基线：`2bc3b2da7cd07a9e2d3b025af9b89fb8ad6940c3`（2026-12-26，Apache-2.0）
 - 纯 CSS 实现，无构建步骤、无框架绑定，适用于原生 HTML、React、Vue、Wails、Electron、Tauri 等
+- 全部规则位于 `@layer reims`：宿主项目未分层的自有样式天然覆盖套件，无需提高优先级或写 `!important`
 - 内置浅色与深色主题（`data-theme`）、简体中文字形栈，并适配减弱动效与高对比度模式
+- 带样式规范检查（`npm run lint`）与 10 张视觉回归基线（`npm test`），改样式有据可查
 - 附带 AI 对话应用扩展样式：消息流、代码块、工具调用、输入区
 - 仓库根目录即 AI 技能目录：`SKILL.md` 里的 `styles/`、`demo.html`、`examples/` 路径均可直接使用
 
@@ -64,7 +66,7 @@ reims-ui-skill 是一套面向桌面端与 Web 应用的纯 CSS 界面套件与 
 
 | 路径 | 说明 |
 | --- | --- |
-| `styles/reims-ui.css` | 样式入口，按顺序 `@import` 其余 5 个文件 |
+| `styles/reims-ui.css` | 样式入口，按顺序 `@import` 其余 5 个文件，并统一放入 `layer(reims)` |
 | `styles/reims-tokens.css` | 设计令牌（颜色、字号、间距、圆角、阴影、动效、布局），调整整体风格只需修改此文件；含扩展令牌 `--fs-18`、`--table-row-h`、`--table-head-h`、`--chat-col` |
 | `styles/reims-base.css` | 样式复位、中文字体栈规则、滚动条、焦点环及通用工具类（`.hstack`、`.mono`、`.tnum` 等） |
 | `styles/reims-shell.css` | 应用外壳：`.titlebar`、`.sidebar`、`.main`、`.statusbar` 与导航 |
@@ -74,6 +76,9 @@ reims-ui-skill 是一套面向桌面端与 Web 应用的纯 CSS 界面套件与 
 | `examples/project-desk.html` | 示例应用「项目台」，单文件项目管理页面，仅引入 `../styles/reims-ui.css` 与原生 JavaScript |
 | `preview/` | 预览截图：`demo.html` 样张 4 张、项目台 4 张 |
 | `SKILL.md` | 设计规范文档（AI 技能入口，frontmatter `name: reims-ui-skill`），供 AI 编码助手或开发者参考 |
+| `package.json` | 版本号（`version`）、入口导出（`style` / `exports` / `files`）与脚本（`lint` / `test` / `snapshots`） |
+| `scripts/lint-css.mjs` | 样式规范检查（零依赖）：禁止裸字号、裸字重、颜色字面量、`!important`、未定义令牌 |
+| `tests/` + `playwright.config.mjs` | Playwright 视觉回归用例与 10 张截图基线（`tests/__screenshots__/` 入库） |
 | `LICENSE` / `NOTICE.md` | Apache-2.0 许可证全文及上游 Reims-Go 的版权与署名说明 |
 | `CHANGELOG.md` | 版本修复与变更记录 |
 
@@ -84,15 +89,26 @@ reims-ui-skill 是一套面向桌面端与 Web 应用的纯 CSS 界面套件与 
 ```powershell
 # Gitee：https://gitee.com/oldhome/reims-ui-skill.git
 # GitHub：https://github.com/myoldhome/reims-ui-skill.git
-git clone https://gitee.com/oldhome/reims-ui-skill.git
+
+# 按版本获取（推荐，当前 v0.2.0；版本记录见 CHANGELOG.md）
+git clone --branch v0.2.0 --depth 1 https://gitee.com/oldhome/reims-ui-skill.git
+
+# 或从 GitHub 作为前端工程依赖安装（包入口即 styles/reims-ui.css）
+npm install github:myoldhome/reims-ui-skill#v0.2.0
+
+# 手动拷贝样式目录
 Copy-Item -Recurse .\reims-ui-skill\styles  <你的项目>\src\styles\reims
 ```
 
 ```html
 <!-- 在入口 HTML 或 main.tsx 中引入；lang 决定中文字形栈 -->
-<!-- <link rel="stylesheet" href="./styles/reims-ui.css"> -->
+<link rel="stylesheet" href="./styles/reims-ui.css">
+```
+```html
 <html lang="zh-CN" data-theme="light">
 ```
+
+> **层叠说明**：套件的全部规则都在 `@layer reims` 里。项目里未分层的自有样式（普通 `<style>`、其它 CSS 文件）会自然覆盖套件，不需要提高选择器优先级或写 `!important`；请勿删掉 `@import` 末尾的 `layer(reims)`，否则套件会退回普通级联、与宿主样式按选择器优先级硬碰硬。npm 引入时在入口脚本里写 `import 'reims-ui-skill';` 即可（`exports["."]` 指向 `styles/reims-ui.css`），也可按路径引用 `reims-ui-skill/styles/reims-ui.css`。
 
 ### 2.2 最小外壳结构
 
@@ -140,7 +156,7 @@ document.documentElement.dataset.theme = 'dark'         // 'light' | 'dark'
 document.documentElement.dataset.inactive = 'true'      // 窗口失焦时暂停动画（可选）
 ```
 
-> 如项目需要整页滚动（例如文档页、营销页），将 `reims-base.css` 中的 `body { overflow: hidden }` 覆盖为 `auto` 即可。
+> 如项目需要整页滚动（例如文档页、营销页），在自有样式里写 `body { overflow: auto }` 即可覆盖（套件在 `@layer reims` 内，未分层的宿主样式天然优先）。
 
 ## 3. 预览与截图
 
@@ -169,7 +185,7 @@ document.documentElement.dataset.inactive = 'true'      // 窗口失焦时暂停
 
 | 套件文件 | 上游来源（`frontend/src/`） | 说明 |
 | --- | --- | --- |
-| `reims-tokens.css` | `styles/tokens.css` | 保留全部取值；移除 VM 显示器边框与支架相关令牌；拉丁字体优先使用本机 Inter；末尾追加 3 个扩展令牌 |
+| `reims-tokens.css` | `styles/tokens.css` | 保留全部取值；移除 VM 显示器边框与支架相关令牌；拉丁字体优先使用本机 Inter；追加 4 个扩展令牌（`--fs-18`、`--table-row-h`、`--table-head-h`、`--chat-col`）与 1 个补充语义令牌 `--danger-solid`（实心危险底，白字约 5.4:1） |
 | `reims-base.css` | `styles/app-shell.css` 顶部 | 保留样式复位、滚动条、焦点环与工具类；拆出关键帧 |
 | `reims-shell.css` | `styles/app-shell.css`、`app-panels.css` 状态栏部分 | 移除 VM 屏幕、更新胶囊与关于页相关样式；`.logs`→`.statusbar`、`.logbar`→`.statusbar-row`、`.nav-new-vm-ghost`→`.nav-item.is-ghost` |
 | `reims-components.css` | `app-controls.css`、`app-panels.css`、`app-settings.css`、`app-dialogs.css` | 迁移通用组件；末尾新增「数据表格」扩展（上游无表格样式） |
@@ -184,3 +200,70 @@ document.documentElement.dataset.inactive = 'true'      // 窗口失焦时暂停
 - 随项目保留上游 `LICENSE` 与 `NOTICE.md` 中与前端样式相关的声明（本仓库的 `LICENSE` / `NOTICE.md` 已包含上游版权声明，衍生 CSS 文件头也带有许可与来源注释）
 
 reims-ui-skill 为独立维护的非官方衍生 UI 套件，与 Reims-Go 作者及维护者无隶属关系，也不代表其背书。
+
+## 7. 浏览器支持与字体策略
+
+### 7.1 浏览器基线
+
+| 特性 | 用途 | 最低版本 |
+| --- | --- | --- |
+| `@layer` + `@import … layer()` | 整包进入 `reims` 层 | Chromium / Electron 99+、Safari 15.4+、Firefox 97+ |
+| `:has()` | Toast 图标对齐、分段控件降级判断 | Chromium 105+、Safari 15.4+、Firefox 121+ |
+| 容器查询 `@container` | `.list` / `.sgroup-list` 窄容器换行 | Chromium 105+、Safari 16+、Firefox 110+ |
+| `color-mix()` | 按钮投影随主题变色 | Chromium 111+、Safari 16.2+、Firefox 113+ |
+
+结论基线：**Chromium / Electron ≥ 111、Safari ≥ 16.2、Firefox ≥ 121**（即 2023 年后的现代内核）。低于该基线时 `@import … layer()` 会被整体忽略，页面将完全无样式，请勿在旧内核（如老旧 WebView2）中使用；`text-autospace` 为渐进增强，不支持的内核仅字间距略紧，不影响布局。
+
+### 7.2 字体策略
+
+套件默认**不内嵌字体**，由 `--font-sans` / `--font-cjk` / `--font-mono` 按 `local()` 顺序选用本机已安装字体：
+
+- 拉丁：Inter → 系统 UI 字体（macOS 为 SF Pro / `-apple-system`，Windows 回退到 Segoe UI）
+- 中文：`ReimsCJK-SC`（PingFang SC → HarmonyOS Sans SC → MiSans → Noto Sans SC）→ 微软雅黑等系统默认
+- 等宽：JetBrains Mono → SF Mono → Cascadia Code → Consolas
+
+因此**同一套样式在装有 Inter + PingFang 的 macOS 与标准 Windows 上观感会有差异**：Windows 缺少 Inter 与 PingFang，`ReimsCJK-SC` 的字重补偿规则不生效，中文回退到微软雅黑。若需要对内产品跨机一致，可自托管字体，把下面这段写在引入 `reims-ui.css` 之前（或之后的未分层样式里），并确保字体文件已随站点分发（注意 Inter 为 OFL、思源黑体/Noto Sans SC 为 OFL，可商用；PingFang / MiSans 等系统字体不可自行分发）：
+
+```css
+@font-face {
+  font-family: "Inter";
+  src: url("./fonts/InterVariable.woff2") format("woff2");
+  font-weight: 100 900; font-display: swap;
+}
+@font-face {
+  font-family: "ReimsCJK-SC";
+  src: url("./fonts/NotoSansSC-VF.woff2") format("woff2");
+  font-weight: 100 900; font-display: swap;
+}
+```
+
+## 8. 开发与校验
+
+需要 Node 18+（仅开发校验用，套件本身运行时零依赖）。
+
+```powershell
+npm install            # 安装唯一开发依赖 @playwright/test
+npm run lint           # 样式规范检查（零依赖脚本，直接 node scripts/lint-css.mjs）
+npm test               # 规范检查 + 10 张视觉回归基线比对（默认调用本机 Edge）
+npm run snapshots      # 有意修改视觉后重新生成基线，逐张核对差异再提交
+```
+
+- **规范检查范围**（`scripts/lint-css.mjs`，只读 `styles/*.css`，`reims-tokens.css` 免检字号/字重/颜色/`!important`）：
+  1. `font-size` 不允许裸 px，必须用 `--fs-*`；
+  2. `font-weight` 不允许裸数字，必须用 `--fw-regular` / `--fw-medium` / `--fw-strong`；
+  3. 颜色属性（`color`、`background*`、`border*-color`、`outline-color`、`fill`、`stroke` 等）不允许 `#hex` / `rgb()` / `hsl()` 字面量；
+  4. 组件里不允许 `!important`；
+  5. 所有 `var(--x)` 必须在 `reims-tokens.css` 有定义。
+  确有平台固定值的行，在行尾加注释 `/* lint-ok: 原因 */` 豁免（现存唯一豁免：`.win-btn.close:hover` 的 Windows 关闭按钮红）。
+- **视觉回归范围**（`tests/visual.spec.mjs`）：`demo.html` 的 chat 明/暗、models 明、settings 暗、components 明，以及 `examples/project-desk.html` 的项目/详情/任务（暗）/排期/设置（暗）。测试用 `file://` 直接打开页面，并把页面内 `Date` 固定为 2026-12-31，保证"距完成还有 N 天"与甘特图今天线不随真实日期漂移。
+- **换机器 / 换浏览器**：`PW_CHANNEL=chrome npm test` 可改用本机 Chrome；基线截图与操作系统、浏览器版本、字体栅格化相关，跨平台时请在目标平台执行 `npm run snapshots` 生成对应基线，或在 CI 中固定同一运行镜像。
+- **改了样式之后**：`npm run lint` 必须 0 违规；`npm test` 失败时查看 `test-results/` 里的 `-actual` / `-diff` 图，确认属于预期视觉变化后再 `npm run snapshots`，并同步更新 `CHANGELOG.md` 与受影响的文档。
+
+## 9. 跟进上游 Reims-Go 更新（checklist）
+
+1. 拉取上游 `https://github.com/Nwflower/Reims-Go`，记录新的 anchor commit，与旧 anchor（见文首与 `NOTICE.md`）做 diff：
+   `git diff <旧anchor>..<新anchor> -- frontend/src/styles`
+2. 按第 5 节映射表把改动分派到 `reims-tokens.css` / `reims-base.css` / `reims-shell.css` / `reims-components.css`；`reims-ai.css` 为原创，无需对照。
+3. 令牌取值有变更时，在 `reims-tokens.css` 顶部注释写明"改了什么、为什么、日期"；若涉及对比度，确认仍满足 WCAG AA。
+4. 跑 `npm run lint`，再跑 `npm run snapshots` 逐张核对视觉差异，确认无意外回归后 `npm test`。
+5. 更新 `README.md` 文首的上游基线 commit、`NOTICE.md` 的 anchor 与日期、`CHANGELOG.md` 的对应条目，一起提交。
