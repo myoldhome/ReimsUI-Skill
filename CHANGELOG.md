@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 未发布
+
+### 变更
+
+- **项目更名**：项目、介绍与仓库统一更名为 `reims-ui-skill`；GitHub 仓库由 `ReimsUI-Skill` 更名为 `reims-ui-skill`，Gitee 仓库由 `reims-ui-kit` 更名为 `reims-ui-skill`，`SKILL.md` frontmatter 的 `name` 由 `reims-ui-style` 改为 `reims-ui-skill`（技能安装目录名同步调整），README、NOTICE、示例页与样式注释中的名称和克隆地址一并更新。
+
 ## 2026-12-31
 
 ### 修复

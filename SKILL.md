@@ -1,5 +1,5 @@
 ---
-name: reims-ui-style
+name: reims-ui-skill
 description: 以 Reims-Go 视觉体系设计、改版或审查界面时使用——桌面端工具、AI 对话应用、管理后台、客户端、设置页、数据列表页都适用。提供可直接引用的设计令牌与组件 CSS（浅/深色、标题栏/侧栏/状态栏、按钮/表单/列表/表格/对话框/Toast、AI 对话布局），以及必须遵守的红线、组件配方与交付前验收清单；用来避免渐变 Hero、假 KPI、多色标签、满屏大圆角卡片等"AI 味"界面。
 ---
 
@@ -10,7 +10,7 @@ description: 以 Reims-Go 视觉体系设计、改版或审查界面时使用—
 
 ## 1. 资产在哪
 
-本技能目录即套件仓库根目录（GitHub `myoldhome/ReimsUI-Skill` / Gitee `oldhome/reims-ui-kit`，安装后的技能目录名建议用 `reims-ui-style`，与 frontmatter 的 `name` 一致）：
+本技能目录即套件仓库根目录（GitHub `myoldhome/reims-ui-skill` / Gitee `oldhome/reims-ui-skill`，安装后的技能目录名建议用 `reims-ui-skill`，与 frontmatter 的 `name` 一致）：
 
 | 文件 | 用途 |
 | --- | --- |

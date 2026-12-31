@@ -1,6 +1,6 @@
 # NOTICE
 
-Reims UI Kit is a derivative work of [Nwflower/Reims-Go](https://github.com/Nwflower/Reims-Go)
+reims-ui-skill is a derivative work of [Nwflower/Reims-Go](https://github.com/Nwflower/Reims-Go)
 (`frontend/src/styles/*`, `frontend/src/ui/*`, README screenshots), licensed under the
 Apache License, Version 2.0 (see `LICENSE`).
 

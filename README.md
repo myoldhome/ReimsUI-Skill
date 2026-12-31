@@ -1,8 +1,8 @@
-# Reims UI Kit
+# reims-ui-skill
 
-Reims UI Kit 是一套面向桌面端与 Web 应用的纯 CSS 界面套件。其样式体系与设计令牌源自 [Nwflower/Reims-Go](https://github.com/Nwflower/Reims-Go)，将上游的界面风格整理为可直接引用的样式文件与设计规范：在不同项目、不同 AI 编码助手中引入同一份 `styles/reims-ui.css` 并遵循同一份 `SKILL.md`，即可得到一致、克制的系统工具风格界面。
+reims-ui-skill 是一套面向桌面端与 Web 应用的纯 CSS 界面套件与 AI 编码技能。其样式体系与设计令牌源自 [Nwflower/Reims-Go](https://github.com/Nwflower/Reims-Go)，将上游的界面风格整理为可直接引用的样式文件与设计规范：在不同项目、不同 AI 编码助手中引入同一份 `styles/reims-ui.css` 并遵循同一份 `SKILL.md`，即可得到一致、克制的系统工具风格界面。
 
-> 命名说明：套件名 **Reims UI Kit**；GitHub 仓库为 `ReimsUI-Skill`，Gitee 镜像为 `oldhome/reims-ui-kit`（同一份代码）；作为 AI 技能安装时目录名用 `reims-ui-style`（与 `SKILL.md` frontmatter 的 `name` 一致）。本项目是独立维护的非官方衍生套件，与 Reims-Go 作者及维护者无隶属关系。
+> 命名说明：项目、GitHub 仓库与 Gitee 镜像统一命名为 **reims-ui-skill**（[GitHub](https://github.com/myoldhome/reims-ui-skill) / [Gitee](https://gitee.com/oldhome/reims-ui-skill)），作为 AI 技能安装时的目录名同样为 `reims-ui-skill`（与 `SKILL.md` frontmatter 的 `name` 一致）。本项目是独立维护的非官方衍生套件，与 Reims-Go 作者及维护者无隶属关系。
 
 - 上游基线：`2bc3b2da7cd07a9e2d3b025af9b89fb8ad6940c3`（2026-12-26，Apache-2.0）
 - 纯 CSS 实现，无构建步骤、无框架绑定，适用于原生 HTML、React、Vue、Wails、Electron、Tauri 等
@@ -50,13 +50,13 @@ Reims UI Kit 是一套面向桌面端与 Web 应用的纯 CSS 界面套件。其
 
 ### 设计体系对比：Reims Design / Ant Design / Arco Design
 
-同一份「项目工作台」页面分别使用 Arco Design、Ant Design 与 Reims UI Kit 实现，可在相同功能与示例数据下对比三套设计体系的视觉语言与交付差异，详见对比仓库 **[Reims-Ant-Arco-Design-PK](https://github.com/myoldhome/Reims-Ant-Arco-Design-PK)**。
+同一份「项目工作台」页面分别使用 Arco Design、Ant Design 与 reims-ui-skill 实现，可在相同功能与示例数据下对比三套设计体系的视觉语言与交付差异，详见对比仓库 **[Reims-Ant-Arco-Design-PK](https://github.com/myoldhome/Reims-Ant-Arco-Design-PK)**。
 
 | 版本 | 实现方式 | 单文件体积 |
 | --- | --- | --- |
 | Arco Design 版（V1） | Vue 3.4.38 + Arco Design Vue，运行时与样式内联 | 约 1.76 MB |
 | Ant Design 版（V2） | React + Ant Design 5（`cssVar` 模式）+ dayjs + htm，运行时与样式内联 | 约 1.73 MB |
-| Reims Design 版（V2） | 原生 JavaScript + Reims UI Kit 样式，无框架运行时 | 约 126 KB |
+| Reims Design 版（V2） | 原生 JavaScript + reims-ui-skill 样式，无框架运行时 | 约 126 KB |
 
 三个版本覆盖同一套业务流程（任务看板、任务列表、里程碑、成员、设置），均为可离线打开的单文件。Arco 与 Ant 版体现了通用企业级组件库的默认视觉语言与开箱即用的组件能力；Reims Design 版不依赖第三方运行时，单文件体积约为前两者的 7%，界面保持桌面系统工具风格。
 
@@ -73,7 +73,7 @@ Reims UI Kit 是一套面向桌面端与 Web 应用的纯 CSS 界面套件。其
 | `demo.html` | 组件样张，包含对话、模型服务、设置、组件与状态四个页面，支持深浅色切换 |
 | `examples/project-desk.html` | 示例应用「项目台」，单文件项目管理页面，仅引入 `../styles/reims-ui.css` 与原生 JavaScript |
 | `preview/` | 预览截图：`demo.html` 样张 4 张、项目台 4 张 |
-| `SKILL.md` | 设计规范文档（AI 技能入口，frontmatter `name: reims-ui-style`），供 AI 编码助手或开发者参考 |
+| `SKILL.md` | 设计规范文档（AI 技能入口，frontmatter `name: reims-ui-skill`），供 AI 编码助手或开发者参考 |
 | `LICENSE` / `NOTICE.md` | Apache-2.0 许可证全文及上游 Reims-Go 的版权与署名说明 |
 | `CHANGELOG.md` | 版本修复与变更记录 |
 
@@ -82,10 +82,10 @@ Reims UI Kit 是一套面向桌面端与 Web 应用的纯 CSS 界面套件。其
 ### 2.1 获取与引入样式
 
 ```powershell
-# Gitee：https://gitee.com/oldhome/reims-ui-kit.git
-# GitHub：https://github.com/myoldhome/ReimsUI-Skill.git
-git clone https://gitee.com/oldhome/reims-ui-kit.git
-Copy-Item -Recurse .\reims-ui-kit\styles  <你的项目>\src\styles\reims
+# Gitee：https://gitee.com/oldhome/reims-ui-skill.git
+# GitHub：https://github.com/myoldhome/reims-ui-skill.git
+git clone https://gitee.com/oldhome/reims-ui-skill.git
+Copy-Item -Recurse .\reims-ui-skill\styles  <你的项目>\src\styles\reims
 ```
 
 ```html
@@ -120,13 +120,13 @@ Copy-Item -Recurse .\reims-ui-kit\styles  <你的项目>\src\styles\reims
 `SKILL.md` 位于仓库根目录，路径全部相对技能目录书写，把整个仓库克隆或复制到助手的技能目录即可直接使用：
 
 ```powershell
-# 目录名与 SKILL.md 的 name 保持一致：reims-ui-style
-git clone https://github.com/myoldhome/ReimsUI-Skill.git "$env:USERPROFILE\.agents\skills\reims-ui-style"
+# 目录名与 SKILL.md 的 name 保持一致：reims-ui-skill
+git clone https://github.com/myoldhome/reims-ui-skill.git "$env:USERPROFILE\.agents\skills\reims-ui-skill"
 # 目录结构（无需额外裁剪）：
-#   reims-ui-style\SKILL.md
-#   reims-ui-style\styles\reims-ui.css ...
-#   reims-ui-style\demo.html
-#   reims-ui-style\examples\project-desk.html
+#   reims-ui-skill\SKILL.md
+#   reims-ui-skill\styles\reims-ui.css ...
+#   reims-ui-skill\demo.html
+#   reims-ui-skill\examples\project-desk.html
 ```
 
 安装后无需改动任何路径：`SKILL.md` 引用的 `styles/`、`demo.html`、`examples/project-desk.html` 都在技能目录内。
@@ -183,4 +183,4 @@ document.documentElement.dataset.inactive = 'true'      // 窗口失焦时暂停
 - 注明「UI 风格源自 Reims-Go（https://github.com/Nwflower/Reims-Go，Apache-2.0，Copyright 2026 Reims-Go contributors）」
 - 随项目保留上游 `LICENSE` 与 `NOTICE.md` 中与前端样式相关的声明（本仓库的 `LICENSE` / `NOTICE.md` 已包含上游版权声明，衍生 CSS 文件头也带有许可与来源注释）
 
-Reims UI Kit 为独立维护的非官方衍生 UI 套件，与 Reims-Go 作者及维护者无隶属关系，也不代表其背书。
+reims-ui-skill 为独立维护的非官方衍生 UI 套件，与 Reims-Go 作者及维护者无隶属关系，也不代表其背书。
